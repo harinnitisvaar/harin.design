@@ -453,6 +453,7 @@ html.np-lock { overflow: hidden; }
 @keyframes tileIn { from { opacity: 0; transform: translateY(14px) scale(0.985); } }
 .tbox {
   position: relative; overflow: hidden; border-radius: 26px; background: var(--tile);
+  clip-path: inset(0 round 26px); -webkit-mask-image: -webkit-radial-gradient(white, black); /* Safari drops the radius on boxes holding video or blend modes */
   isolation: isolate; /* keeps the radius clipping videos and blend modes in Safari */
   transition: transform 0.5s var(--spring);
 }
@@ -602,9 +603,9 @@ html.np-lock { overflow: hidden; }
   .cs .cs-top-title { display: none; }
   .cs .cs-close {
     position: fixed; z-index: 4; width: 46px; height: 46px; padding: 0; justify-content: center; border-radius: 50%; border: 0; color: var(--ink);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0.2) 100%), rgba(232, 239, 250, 0.6);
-    -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
     opacity: 0; transform: scale(0.85); transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), background 0.2s ease, color 0.2s ease;
   }
   .cs .cs-close svg.cs-close-x { width: 16px; height: 16px; }
@@ -690,7 +691,7 @@ html.np-lock { overflow: hidden; }
   .tcap { font-size: 11px; height: 40px; padding: 0 16px; }
   .tile-play > .tcap { height: auto; padding: 8px 4px 0; }
   .tcap i:not(:last-child) { display: none; }
-  .tbox { border-radius: 22px; }
+  .tbox { border-radius: 22px; clip-path: inset(0 round 22px); }
 }
 @media (prefers-reduced-motion: reduce) { .tile.in { animation: none; } }
 
@@ -839,7 +840,7 @@ html.np-lock { overflow: hidden; }
   text-wrap: pretty; overflow-wrap: anywhere; transform-origin: 0 100%;
   animation: cbIn 0.5s var(--spring) both;
 }
-.grp.me .cb { background: var(--white, #fff); color: var(--g700); }
+.grp.me .cb { background: rgba(255, 255, 255, 0.55); color: var(--g700); }
 .grp.me .cb b { font-weight: 500; color: var(--ink); }
 .grp.them .cb { background: var(--ink); color: #fff; transform-origin: 100% 100%; }
 .grp.me .cb:not(:last-child) { border-bottom-left-radius: 6px; }
@@ -860,6 +861,22 @@ html.np-lock { overflow: hidden; }
 
 /* experience, as a little card inside the reply */
 .xp { padding: 14px 14px 6px; }
+.xp-pill { display: none; }
+@media (max-width: 768px) {
+  /* on phones the experience card starts as a small pill; tap it to open the list */
+  .cb.card:has(.xp:not(.open)) { width: auto; border-radius: 999px; }
+  .xp:not(.open) { padding: 0; }
+  .xp:not(.open) .xp-h, .xp:not(.open) ol { display: none; }
+  .xp-pill { display: flex; align-items: center; gap: 9px; padding: 6px 12px 6px 6px; border: 0; background: none; font: inherit; color: var(--g700); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .xp.open .xp-pill { padding: 0 0 10px; }
+  .xp-stack { display: flex; }
+  .xp-stack img { width: 24px; height: 24px; border-radius: 7px; box-shadow: 0 0 0 2px #fff; }
+  .xp-stack img + img { margin-left: -8px; }
+  .xp-pill-t { font-size: 12.5px; white-space: nowrap; }
+  .xp-pill-t b { font-weight: 600; color: var(--ink); }
+  .xp-pill svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.35s var(--spring); }
+  .xp.open .xp-pill svg { transform: rotate(180deg); }
+}
 .xp-h { font-size: 12.5px; line-height: 1.35; color: var(--g700); margin: 0 0 12px; text-wrap: balance; }
 .xp ol { list-style: none; }
 .xp li { position: relative; display: flex; align-items: flex-start; gap: 10px; padding-bottom: 12px; animation: cbFade 0.4s ease both; animation-delay: calc(var(--i) * 60ms + 0.15s); }
@@ -942,6 +959,11 @@ html.np-lock { overflow: hidden; }
 
 /* ─── FLOATING CHAT (narrow screens): once the chat scrolls away, a pill stays at the bottom and grows into the chat ─── */
 .cfab, .cfloat, .cfloat-back { display: none; }
+@media (max-width: 860px) {
+  /* phones: the whole profile + chat panel lives in the tile at the bottom; the page opens on the work */
+  .side.chat-side { display: none; }
+  .main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
 @media (max-width: 860px) {
   /* collapsed: who, what, where, and a call button; the whole card grows into the chat */
   .cfab {
@@ -1848,8 +1870,8 @@ html { scrollbar-gutter: stable; }
 .cs-idea { position: relative; background: var(--g50); border-radius: 22px; padding: 20px; overflow: hidden; }
 .cs-idea small { font-size: 11px; color: var(--g500); }
 .cs-idea b { display: block; font-size: 20px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin-top: 2px; }
-.cs-idea img { position: absolute; width: 62%; transition: transform 0.6s var(--island); }
-.cs-idea:hover img { transform: translateY(-6px) rotate(-3deg); }
+.cs-idea img { position: absolute; width: 62%; opacity: 0.45; transition: transform 0.6s var(--island), opacity 0.4s ease; }
+.cs-idea:hover img { transform: translateY(-6px) rotate(-3deg); opacity: 1; }
 .cs-idea img.a { right: -6%; bottom: 4%; }
 .cs-idea img.b { left: 6%; bottom: -6%; width: 48%; }
 
@@ -1992,14 +2014,10 @@ html { scrollbar-gutter: stable; }
   gap: 2px;
   padding: 5px;
   isolation: isolate;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0.2) 100%),
-    rgba(232, 239, 250, 0.6);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
   border-radius: 999px;
   max-width: calc(100% - 32px);
   overflow-x: auto;
@@ -2025,7 +2043,12 @@ html { scrollbar-gutter: stable; }
 .cs-nav button:hover { color: var(--ink); }
 .cs-nav button:focus-visible { outline: 2px solid #0d99ff; outline-offset: 2px; }
 /* fallback before the elastic pill boots */
-.cs-nav:not(.enav) button.on { background: var(--ink); color: var(--white); }
+.cs-nav:not(.enav) button.on { background: #000; color: #fff; }
+.cs-nav .enav-ink { background: #000; }
+.cs-nav .enav-hover { background: rgba(0, 0, 0, 0.05); }
+.cs-close-fold { position: fixed; z-index: 10000; display: grid; place-items: center; border-radius: 50%; color: var(--ink); background: rgba(255, 255, 255, 0.72); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); pointer-events: none; }
+.cs-close-fold svg { width: 16px; height: 16px; }
+.cs-nav-fold { position: fixed; z-index: 9999; margin: 0; pointer-events: none; transform: none !important; left: 0; top: 0; }
 
 /* lightbox */
 .cs-lightbox {
@@ -2171,6 +2194,11 @@ body.cs-locked { overflow: hidden; }
 
 /* square art tiles: one big, two stacked */
 .cs-tiles { flex: none; height: 100%; display: flex; gap: 16px; padding-bottom: 22px; }
+/* illustrations are ~193px source art: keep them small so they stay crisp */
+.cs-tiles { max-height: 272px; align-self: flex-end; margin-left: auto; padding: 0 12px 18px 0; }
+.cs-tiles .cs-tile { background: transparent; transition: transform 0.5s var(--spring); }
+.cs-tiles .cs-tile:hover { transform: scale(1.03); }
+.cs-tiles-col { max-height: 272px; }
 .cs-tiles-col { height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .cs-tile { position: relative; flex: none; margin: 0; aspect-ratio: 1 / 1; height: calc(50% - 8px); border-radius: 24px; overflow: hidden; background: var(--g50); }
 .cs-tile.big { height: 100%; }
@@ -2973,7 +3001,7 @@ function makeTiles(items) {
 }
 const RATIO = { case: 1, press: 1.25, play: 16 / 9 };
 const sections = [];
-function colsFor(W) { return W >= 760 ? 3 : 2; }   // 18 tall tiles: 3 or 2 columns divide evenly, so columns end flush
+function colsFor(W) { return W >= 760 ? 3 : W >= 520 ? 2 : 1; }   // phones: one video per row   // 18 tall tiles: 3 or 2 columns divide evenly, so columns end flush
 // shortest-column masonry; ratio comes from the image itself when it has loaded
 function layoutSection(sec, animate) {
   const el = sec.el, cols = colsFor(el.clientWidth || window.innerWidth);
@@ -4058,10 +4086,10 @@ renderFeatured();
               <p class="cs-p">Simple shapes, clean forms, and just enough detail to say "this isn't easy", without making anyone feel guilty.</p>
             </div>
             <div class="cs-tiles">
-              <figure class="cs-tile big"><img src="work/tipping-widget/ill-building.png" alt="Partner looking up at a tall building" loading="lazy"><figcaption>The tall building<span>No lift, fourth floor</span></figcaption></figure>
+              <figure class="cs-tile big"><img src="work/tipping-widget/ill-building.png" alt="Partner looking up at a tall building" loading="lazy"></figure>
               <div class="cs-tiles-col">
-                <figure class="cs-tile"><img src="work/tipping-widget/ill-stairs.png" alt="Partner climbing stairs" loading="lazy"><figcaption>The stairs<span>One step at a time</span></figcaption></figure>
-                <figure class="cs-tile"><img src="work/tipping-widget/ill-rain.png" alt="Partner riding a scooter in the rain" loading="lazy"><figcaption>The rain<span>Still on time</span></figcaption></figure>
+                <figure class="cs-tile"><img src="work/tipping-widget/ill-stairs.png" alt="Partner climbing stairs" loading="lazy"></figure>
+                <figure class="cs-tile"><img src="work/tipping-widget/ill-rain.png" alt="Partner riding a scooter in the rain" loading="lazy"></figure>
               </div>
             </div>
           </div>
@@ -5164,6 +5192,29 @@ renderFeatured();
       lightbox.classList.remove('show');
       if (gallery) gallery.classList.remove('show');
       var wasVertical = document.body.classList.contains('cs-page');
+      // the chapter bar narrows from the left into the close button, then the pair fades away
+      if (!wasVertical && csNav && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var nr = csNav.getBoundingClientRect(), xb = closeBtn && closeBtn.getBoundingClientRect();
+        if (nr.width) {
+          var fold = csNav.cloneNode(true); fold.classList.add('cs-nav-fold'); fold.removeAttribute('aria-label'); fold.setAttribute('aria-hidden', 'true');
+          fold.style.width = nr.width + 'px'; fold.style.height = nr.height + 'px'; fold.style.left = nr.left + 'px'; fold.style.top = nr.top + 'px'; fold.style.bottom = 'auto';
+          document.body.appendChild(fold);
+          var keep = nr.width - nr.height, dx = xb ? (xb.left + xb.width / 2) - (nr.right - nr.height / 2) : 0;
+          var fa = fold.animate([
+            { clipPath: 'inset(0 0 0 0 round 999px)', transform: 'translateX(0)', opacity: 1 },
+            { clipPath: 'inset(0 0 0 ' + keep + 'px round 999px)', transform: 'translateX(0)', opacity: 1, offset: 0.62 },
+            { clipPath: 'inset(0 0 0 ' + keep + 'px round 999px)', transform: 'translateX(' + dx + 'px) scale(0.6)', opacity: 0 }
+          ], { duration: 520, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' });
+          fa.onfinish = function () { fold.remove(); };
+          if (xb) {
+            var xf = document.createElement('span'); xf.className = 'cs-close-fold'; xf.setAttribute('aria-hidden', 'true'); var xsvg = closeBtn.querySelector('.cs-close-x'); if (xsvg) xf.appendChild(xsvg.cloneNode(true));
+            xf.style.cssText = 'left:' + xb.left + 'px;top:' + xb.top + 'px;width:' + xb.width + 'px;height:' + xb.height + 'px';
+            document.body.appendChild(xf);
+            var xa = xf.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1)', opacity: 1, offset: 0.55 }, { transform: 'scale(0.6)', opacity: 0 }], { duration: 520, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' });
+            xa.onfinish = function () { xf.remove(); };
+          }
+        }
+      }
       var lc = cs._lifted; cs._lifted = null;
       xpClear();
       if (!wasVertical && window.NavMorph) {
@@ -5503,7 +5554,11 @@ document.querySelectorAll('.cs-nav').forEach(function (n) { ElasticNav(n, [].sli
   // SAMPLE roles, places and dates: replace with the real ones
   var XP = [['cred', 'Product Designer', 'CRED · Bengaluru', '2024 · Present'], ['zepto', 'Product Designer', 'Zepto · Mumbai', '2023 · 2024'],
     ['swiggy', 'Product Designer', 'Swiggy · Bengaluru', '2022 · 2023'], ['dunzo', 'Visual Designer', 'Dunzo · Bengaluru', '2021 · 2022'], ['meesho', 'Design Intern', 'Meesho · Bengaluru', '2020 · 2021']];
-  var xpCard = { card: '<div class="xp"><p class="xp-h">I was fortunate enough to design for these apps</p><ol>' + XP.map(function (r, i) {
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.xp-pill'); if (!b) return;
+    var x = b.parentElement, on = x.classList.toggle('open'); b.setAttribute('aria-expanded', on ? 'true' : 'false');
+  });
+  var xpCard = { card: '<div class="xp"><button class="xp-pill" type="button" aria-expanded="false"><span class="xp-stack">' + XP.map(function (r) { return '<img src="logos/' + r[0] + '.png" alt="">'; }).join('') + '</span><span class="xp-pill-t"><b>5 apps</b> · 6 years</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button><p class="xp-h">I was fortunate enough to design for these apps</p><ol>' + XP.map(function (r, i) {
     return '<li style="--i:' + i + '"><img src="logos/' + r[0] + '.png" alt=""><div><b>' + r[1] + '</b><span>' + r[2] + '</span><em>' + r[3] + '</em></div></li>';
   }).join('') + '</ol></div>' };
   var resume = { card: '<a class="cfile" href="resume.pdf" download="Harin Nitisvaar Resume.pdf"><span class="cfile-ico">PDF</span><span><b>Harin Nitisvaar Resume.pdf</b><small>Tap to download</small></span>' + arrow + '</a>' };
@@ -5930,7 +5985,7 @@ document.querySelectorAll('.cs-nav').forEach(function (n) { ElasticNav(n, [].sli
   io.observe(chat);
   addEventListener('scroll', function () {
     var y = scrollY, d = y - lastY;
-    if (Math.abs(d) > 6) { hidden = d > 0 && y > 200; lastY = y; sync(); }
+    if (Math.abs(d) > 6) { hidden = false; lastY = y; sync(); }   // the tile stays put: it is the only way into the chat on phones
   }, { passive: true });
   mq.addEventListener('change', function () { if (!mq.matches && isOpen) close(true); sync(); });
 
