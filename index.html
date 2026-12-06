@@ -283,9 +283,18 @@ body { background: var(--canvas); padding: 0; }
 /* landing page is plain white; surfaces on it flip to the soft grey */
 body:not(.cs-page) { background: #fff; }
 .lay, .mhero { --canvas: #ffffff; --tile: #ffffff; }
-.lay .grp.me .cb { background: #fcfcfc; }
-.lay .grp.me .cb.card { border: 1px solid rgba(0, 0, 0, 0.02); }
-.lay .chat-box, .lay .chat-pills button, .lay .paper-cta { background: #f4f5f7; }
+.lay .grp.me .cb { background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.02); }
+.lay .grp.me .cb.card { border: 1px solid rgba(0, 0, 0, 0.02); box-shadow: none; }
+.lay .paper-cta { background: #f4f5f7; }
+/* glass: a frosted, slightly lit surface with a bright top rim; all inner light, no drop shadow */
+.lay .chat-box, .lay .chat-pills .qpill {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(242, 244, 247, 0.6));
+  -webkit-backdrop-filter: blur(18px) saturate(1.8); backdrop-filter: blur(18px) saturate(1.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(15, 29, 58, 0.04), inset 0 0 0 1px rgba(15, 29, 58, 0.07);
+}
+.lay .chat-pills .qpill:hover { background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(232, 236, 245, 0.75)); }
+.lay .chat-box:focus-within { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1.5px rgba(15, 29, 58, 0.2); }
+.lay .chat-call { background: linear-gradient(180deg, #5ad77a, #2fbf53); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 6px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(0, 0, 0, 0.04); }
 /* explorations on white: the video fills its box, so the caption sits right under it */
 .lay .tile-play.framed { --vk: 1; }
 .lay .tile-play:not(.framed) { --vk: 1.08; }   /* these recordings carry their own white margins; on a white page scaling up only trims white */
@@ -293,6 +302,9 @@ body:not(.cs-page) { background: #fff; }
 .lay .tile-play > .tcap { padding-top: 10px; }
 /* videos at 70% of the column, centred, with the caption the same width under them */
 .lay .tile-play > .tbox, .lay .tile-play > .tcap { width: 70%; margin-left: auto; margin-right: auto; }
+/* each exploration sits in a white container with a 1% grey outline */
+.lay .tile-play { background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.01); border-radius: 28px; padding: 22px 0 16px; }
+.lay .tile-play.framed .tbox, .lay .tile-play.framed .card-media { background: transparent; }
 /* work cards: white with a soft grey outline */
 .lay .sw-card { background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.02); }
 .lay { --side: 312px; display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh; }
@@ -630,7 +642,7 @@ html.np-lock { overflow: hidden; }
   .cs .cs-close svg.cs-close-x { width: 16px; height: 16px; }
   .cs .cs-close .cs-close-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .cs.is-open .cs-close.placed { opacity: 1; transform: none; }
-  .cs .cs-close:hover { background: var(--ink); color: var(--white); }
+  .cs .cs-close:hover { background: #000; color: #fff; }
   .cs .cs-top { transform: none; }
 
   /* card-expand: the first slide waits under the travelling card, then takes over */
@@ -1442,14 +1454,20 @@ html.pm-lock { overflow: hidden; }
 html { scrollbar-gutter: stable; }
 .story { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 40px; pointer-events: none; visibility: hidden; transition: visibility 0s linear 0.4s; }
 .story.open { pointer-events: auto; visibility: visible; transition: none; }
-.story-backdrop { position: absolute; inset: 0; will-change: opacity; background: rgba(15,29,58,0.15); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; transition: opacity 0.3s ease-out; }
+.story-backdrop { position: absolute; inset: 0; will-change: opacity; background: rgba(15,29,58,0.15); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; transition: opacity 0.22s ease-in; }
+.story.open .story-backdrop { transition: opacity 0.3s ease-out; }
 /* morph: the card grows out of the tile it came from, then the text blurs in one line at a time */
-.story.morph .story-card { transition: none; opacity: 1; transform: none; }
+.story.morph .story-card { transition: none; opacity: 1; transform: none; background: transparent; }
+/* the card's white sheet lives on its own layer: during the morph it only fades and scales, so the GPU does all the work */
+.story-card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--white); pointer-events: none; }
+.story.morph .story-card::before { will-change: transform, opacity; }
+.story.morph .story-media { will-change: transform; }
 .story.closing { pointer-events: none; }
 .story.closing .story-backdrop { opacity: 0; }
 .story.open .story-backdrop { opacity: 1; }
-.story-card { position: relative; display: flex; gap: 32px; align-items: stretch; background: var(--white); border-radius: 32px; padding: 16px 40px 16px 16px; max-width: 820px; width: 100%; opacity: 0; transform: translateY(20px) scale(0.97); transition: opacity 0.22s ease-out, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform, opacity; backface-visibility: hidden; }
-.story.open .story-card { opacity: 1; transform: none; }
+.story-card { position: relative; display: flex; gap: 32px; align-items: stretch; background: var(--white); border-radius: 32px; padding: 16px 40px 16px 16px; max-width: 820px; width: 100%; opacity: 0; transform: translateY(16px) scale(0.98); transition: opacity 0.18s ease-in, transform 0.22s ease-in; will-change: transform, opacity; backface-visibility: hidden; }
+/* open: fade and rise in on a soft ease-out; closing (above) is quicker and eases in */
+.story.open .story-card { opacity: 1; transform: none; transition: opacity 0.26s ease-out, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
 .story-media { flex: none; height: min(640px, calc(100vh - 112px)); aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: var(--g50, #f5f5f7); }
 .story-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .story-media { position: relative; background: var(--white); }
@@ -1481,7 +1499,8 @@ html { scrollbar-gutter: stable; }
 @media (max-width: 768px) {
   .story { padding: 0; align-items: flex-end; }
   .story-card { flex-direction: column; gap: 16px; padding: 12px 12px calc(20px + env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; max-width: none; width: 100%; max-height: 94vh; overflow-y: auto; transform: translateY(40px); }
-  .story-media { height: auto; width: 62%; align-self: center; max-height: 56vh; }
+  /* size from the height so the box keeps the 9:16 video shape and nothing gets cropped */
+  .story-media { height: min(56vh, 110vw); width: auto; aspect-ratio: 9 / 16; align-self: center; max-height: none; }
   .story-text { padding: 0 8px; }
   .story-title { font-size: 21.5px; }
   .story-p { font-size: 13.5px; }
@@ -1829,7 +1848,7 @@ html { scrollbar-gutter: stable; }
 }
 
 .cs-close svg { width: 11px; height: 11px; }
-.cs-close:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.cs-close:hover { background: #000; color: #fff; border-color: #000; }
 .cs-close:active { transform: scale(0.96); transition-duration: 0.1s; }
 
 /* the canvas */
@@ -3197,10 +3216,18 @@ function render() {
     }
   };
 
+  // play only what is actually on screen; browsers pause muted videos that start off screen,
+  // so starting early (in a margin) left them paused once they scrolled in
+  const onScreen = new Set();
+  const overlayOpen = () => {
+    const st = document.getElementById('story');
+    return (st && st.classList.contains('open')) || document.body.classList.contains('cs-locked') || document.body.classList.contains('cs-page');
+  };
   const playObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       const vid = entry.target;
       const card = vid.closest('.card');
+      if (entry.isIntersecting) onScreen.add(vid); else onScreen.delete(vid);
       if (entry.isIntersecting) {
         // Load source if needed
         const source = vid.querySelector('source[data-src]');
@@ -3214,7 +3241,7 @@ function render() {
           markReady(vid);
         }
         vid.muted = true;
-        tryAutoplay(vid);
+        if (!overlayOpen()) tryAutoplay(vid);
       } else {
         // Pause and mute when leaving viewport
         vid.pause();
@@ -3222,12 +3249,16 @@ function render() {
         if (card) { card.classList.remove('is-unmuted'); card.classList.remove('is-playing'); }
       }
     });
-  }, { threshold: 0.01, rootMargin: '200px 0px' });
+  }, { threshold: 0.15 });
+  // if the browser pauses a video that is still on screen (power saving, tab switch), start it again
+  const nudge = () => { if (document.hidden || overlayOpen()) return; onScreen.forEach(v => { if (v.paused && !v.dataset.userPaused) tryAutoplay(v); }); };
+  document.addEventListener('visibilitychange', nudge);
+  window.addEventListener('scroll', () => { clearTimeout(nudge.t); nudge.t = setTimeout(nudge, 150); }, { passive: true });
 
   document.querySelectorAll('video[data-idx]').forEach(v => {
     const idx = v.getAttribute('data-idx');
     v.addEventListener('play', () => updateCardPlayIcon(idx));
-    v.addEventListener('pause', () => updateCardPlayIcon(idx));
+    v.addEventListener('pause', () => { updateCardPlayIcon(idx); if (onScreen.has(v) && !v.dataset.userPaused && !document.hidden && !overlayOpen()) setTimeout(() => { if (v.paused && onScreen.has(v) && !v.dataset.userPaused && !overlayOpen()) tryAutoplay(v); }, 300); });
     v.addEventListener('loadeddata', () => markReady(v));
     v.addEventListener('playing', () => markReady(v));
     v.addEventListener('timeupdate', () => { if (v.currentTime > 0) markReady(v); }, { once: true });
@@ -3340,7 +3371,9 @@ function handleCardClick(idx) {
     lastFocus = document.activeElement;
     gridVid = document.querySelector('video[data-idx="' + i + '"]');
     // pause every playing grid video: they sit behind a blurred backdrop, and decoding them halves the frame rate of the open
+    var pending = bgPlaying || [];
     bgPlaying = [].slice.call(document.querySelectorAll('#grid video')).filter(function (v) { return !v.paused; });
+    pending.forEach(function (v) { if (bgPlaying.indexOf(v) < 0) bgPlaying.push(v); });
     bgPlaying.forEach(function (v) { v.pause(); });
     if (gridVid) gridVid.pause();
     el.querySelector('.story-title').textContent = w.title;
@@ -3379,24 +3412,25 @@ function handleCardClick(idx) {
     return {
       clip: 'inset(' + (t.top - c.top) + 'px ' + (c.right - t.right) + 'px ' + (c.bottom - t.bottom) + 'px ' + (t.left - c.left) + 'px round ' + r + 'px)',
       full: 'inset(0px 0px 0px 0px round ' + getComputedStyle(cardEl).borderTopLeftRadius + ')',
+      sheet: 'translate(' + ((t.left + t.width / 2) - (c.left + c.width / 2)) * 0.6 + 'px, ' + ((t.top + t.height / 2) - (c.top + c.height / 2)) * 0.6 + 'px) scale(0.9)',
       media: 'translate(' + (tm.left - m.left) + 'px, ' + (tm.top - m.top) + 'px) scale(' + (tm.width / m.width) + ', ' + (tm.height / m.height) + ')'
     };
   }
   function morphIn() {
     tile = gridVid && (gridVid.closest('.tbox') || gridVid.closest('.tile') || gridVid.parentElement);
     var items = textItems(), x = el.querySelector('.story-x');
-    if (reduceMotion.matches || !tile || !cardEl.animate) { tile = null; return; }
+    // the tile morph is switched off: the card just fades and rises in with CSS, which behaves the same everywhere
+    tile = null; return;
     el.classList.add('morph');
     var g = geometry();
     tile.style.visibility = 'hidden';
     mediaEl.style.transformOrigin = '0 0';
-    track(cardEl.animate([{ clipPath: g.clip }, { clipPath: g.full }], { duration: MORPH_MS, easing: SPRING }));
+    // transform and opacity only: the video flies from its tile, the white sheet grows in behind it
+    track(cardEl.animate([{ opacity: 0, transform: g.sheet }, { opacity: 1, transform: 'none' }], { duration: MORPH_MS, easing: SPRING, pseudoElement: '::before' }));
     track(mediaEl.animate([{ transform: g.media }, { transform: 'none' }], { duration: MORPH_MS, easing: SPRING }));
-    track(x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 250, easing: 'ease-out', fill: 'backwards' }));
+    track(x.animate([{ opacity: 0, transform: 'scale(0.8)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 180, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }));
     items.forEach(function (n, i) {
-      var d = 100 + i * 60;
-      track(n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, delay: d, easing: 'ease-out', fill: 'backwards' }));
-      track(n.animate([{ filter: 'blur(8px)', transform: 'translateY(10px)' }, { filter: 'blur(0px)', transform: 'none' }], { duration: 500, delay: d, easing: 'cubic-bezier(0.25, 1, 0.5, 1)', fill: 'backwards' }));
+      track(n.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 120 + i * 50, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }));
     });
   }
   function morphOut(done) {
@@ -3407,9 +3441,9 @@ function handleCardClick(idx) {
     var g = geometry(), items = textItems();
     tile.style.visibility = 'hidden';
     items.concat(el.querySelector('.story-x')).forEach(function (n) {
-      track(n.animate([{ opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(8px)' }], { duration: 120, easing: 'ease-out', fill: 'forwards' }));
+      track(n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, easing: 'ease-out', fill: 'forwards' }));
     });
-    track(cardEl.animate([{ clipPath: g.full }, { clipPath: g.clip }], { duration: MORPH_MS, easing: SPRING, fill: 'forwards' }));
+    track(cardEl.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: g.sheet }], { duration: MORPH_MS * 0.75, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards', pseudoElement: '::before' }));
     var last = track(mediaEl.animate([{ transform: 'none' }, { transform: g.media }], { duration: MORPH_MS, easing: SPRING, fill: 'forwards' }));
     var mine = running;
     last.finished.then(function () {
@@ -3423,16 +3457,24 @@ function handleCardClick(idx) {
     if (!el.classList.contains('open') || el.classList.contains('closing')) return;
     openToken++;
     el.setAttribute('aria-hidden', 'true');
+    // only pause now: unloading the video, unlocking scroll and restarting the grid videos all cost frames,
+    // so they wait until the card has folded back into its tile
+    vid.pause();
+    var resume = bgPlaying, gv = gridVid, token = openToken;
+    if (gv) resume = resume.concat(gv);
+    bgPlaying = resume; // if the story reopens before this lands, openStory keeps these paused and resumes them on its own close
+    function settle() {
+      if (token !== openToken) return;
+      bgPlaying = [];
+      vid.removeAttribute('src'); vid.load();
+      bar.style.setProperty('--p', 0);
+      document.documentElement.style.overflow = '';
+      resume.forEach(function (v) { if (!v.dataset.userPaused) v.play().catch(function(){}); });
+    }
     if (el.classList.contains('morph')) {
       el.classList.add('closing');
-      morphOut(function () { el.classList.remove('open', 'closing'); });
-    } else el.classList.remove('open');
-    vid.pause(); vid.removeAttribute('src'); vid.load();
-    bar.style.setProperty('--p', 0);
-    document.documentElement.style.overflow = '';
-    bgPlaying.forEach(function (v) { if (v !== gridVid && !v.dataset.userPaused) v.play().catch(function(){}); });
-    bgPlaying = [];
-    if (gridVid && !gridVid.dataset.userPaused) gridVid.play().catch(function(){});
+      morphOut(function () { el.classList.remove('open', 'closing'); settle(); });
+    } else { el.classList.remove('open'); setTimeout(settle, 260); }
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
   el.querySelectorAll('[data-story-close]').forEach(function (b) { b.addEventListener('click', close); });
