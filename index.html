@@ -2730,6 +2730,28 @@ a.cs-pill { text-decoration: none; }
 .ts-clean i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #f2f2f7; }
 .ts-clean b { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
 @media (prefers-reduced-motion: reduce) { .ts-flow ol::after { animation: none; } }
+
+/* ─── EXPLORATIONS: a Pinterest-style board ─── */
+.lay .tile-play, .tile-play { background: none; box-shadow: none; border-radius: 0; padding: 0; }
+.lay .tile-play > .tbox, .lay .tile-play > .tcap { width: 100%; }
+.tile-play .tbox { background: var(--white, #fff); border-radius: 22px; clip-path: inset(0 round 22px); }
+.tile-play .tbox::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.07); pointer-events: none; }
+.tile-play.shape-p45 .card-media { aspect-ratio: 4 / 5; }
+.tile-play.shape-p34 .card-media { aspect-ratio: 3 / 4; }
+/* cropped tiles: the top of the phone, running off the bottom edge */
+.tile-play.shape-p45 .card-media video, .tile-play.shape-p45 .card-media .card-poster,
+.tile-play.shape-p34 .card-media video, .tile-play.shape-p34 .card-media .card-poster { object-fit: cover; object-position: 50% 0; transform-origin: 50% 0; transform: translateY(6%) scale(0.98); }
+.tile-play.shape-p45:hover .card-media video, .tile-play.shape-p45:hover .card-media .card-poster,
+.tile-play.shape-p34:hover .card-media video, .tile-play.shape-p34:hover .card-media .card-poster { transform: translateY(4%) scale(0.98); }
+.tile-play > .tcap { padding: 9px 4px 0; font-size: 13px; }
+.tile-play > .tcap b { font-weight: 500; }
+@media (max-width: 860px) {
+  .masonry { gap: 10px; }
+  .m-col { gap: 18px; }
+  .tile-play .tbox { border-radius: 18px; clip-path: inset(0 round 18px); }
+  .tile-play > .tcap { padding: 7px 2px 0; font-size: 12px; }
+  .tile-play > .tcap i { display: none; }
+}
 </style>
 </head>
 <body>
@@ -3086,13 +3108,21 @@ function tileHTML(t) {
   if (t.kind === 'press') { const f = t.f; return `<a class="tile tile-press${f.inset ? ' inset' : ''}" data-kind="press" href="${f.url}" target="_blank" rel="noopener" aria-label="${f.name} (opens in a new tab)">
       <div class="tbox"><img src="${f.img}" alt="" loading="lazy">${cap(f.name)}</div>
     </a>`; }
-  const w = t.w, i = t.i;
-  return `<div class="tile tile-play${w.framed ? ' framed' : ''}" data-kind="play" data-idx="${i}" role="button" tabindex="0" aria-label="${w.title}: read the story" style="${w.framed ? '' : `--vs:${w.big ? 1.04 : w.scale ? Math.min(0.96, w.scale + 0.15) : 0.96}`}">
+  const w = t.w, i = t.i, shape = playShape(w, i);
+  return `<div class="tile tile-play${w.framed ? ' framed' : ''} shape-${shape}" data-shape="${shape}" data-kind="play" data-idx="${i}" role="button" tabindex="0" aria-label="${w.title}: read the story" style="${w.framed ? '' : `--vs:${w.big ? 1.04 : w.scale ? Math.min(0.96, w.scale + 0.15) : 0.96}`}">
       <div class="tbox"><div class="card-media">
         <video playsinline muted loop preload="none" data-idx="${i}" data-src="${w.video}"><source data-src="${w.video}" type="video/mp4"></video>
         <img class="card-poster" src="${w.poster}" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div></div>${cap(w.title, '', w.context)}
     </div>`;
+}
+// Pinterest-style board: full-bleed recordings stay tall; phone recordings rotate between the whole
+// phone and a crop of its top running off the tile, so the columns stagger
+const SHAPES = { tall: 16 / 9, p45: 5 / 4, p34: 4 / 3 };
+function playShape(w, i) {
+  if (w.framed) return 'tall';
+  const k = works.slice(0, i).filter(x => !x.framed).length;
+  return ['p34', 'tall', 'p45', 'tall', 'p45', 'p34'][k % 6];
 }
 function makeTiles(items) {
   const holder = document.createElement('div');
@@ -3101,7 +3131,7 @@ function makeTiles(items) {
 }
 const RATIO = { case: 1, press: 1.25, play: 16 / 9 };
 const sections = [];
-function colsFor(W) { return W >= 760 ? 3 : W >= 520 ? 2 : 1; }   // phones: one video per row   // 18 tall tiles: 3 or 2 columns divide evenly, so columns end flush
+function colsFor(W) { return W >= 760 ? 3 : 2; }   // phones: one video per row   // 18 tall tiles: 3 or 2 columns divide evenly, so columns end flush
 // shortest-column masonry; ratio comes from the image itself when it has loaded
 function layoutSection(sec, animate) {
   const el = sec.el, cols = colsFor(el.clientWidth || window.innerWidth);
@@ -3113,10 +3143,10 @@ function layoutSection(sec, animate) {
     let k = 0; for (let c = 1; c < cols; c++) if (heights[c] < heights[k] - 0.01) k = c;
     colEls[k].appendChild(t);
     const img = t.dataset.kind === 'press' && t.querySelector('img');
-    const r = img && img.naturalWidth ? img.naturalHeight / img.naturalWidth : t.classList.contains('framed') ? 16 / 9 : RATIO[t.dataset.kind];
+    const r = img && img.naturalWidth ? img.naturalHeight / img.naturalWidth : t.dataset.shape ? SHAPES[t.dataset.shape] + 0.12 : RATIO[t.dataset.kind];
     heights[k] += r + 0.04;
   });
-  balanceColumns(colEls);
+  if (!sec.tiles.some(t => t.dataset.shape)) balanceColumns(colEls);   // the board keeps its ragged ends
   animateIn(sec.tiles, animate);
   sec.tiles.forEach(t => { const v = t.querySelector('video'); if (v && v.src && !v.dataset.userPaused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
 }
