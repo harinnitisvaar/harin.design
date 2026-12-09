@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Harin Nitisvaar · Interaction Design</title>
 <meta name="description" content="Interaction designer. Currently at CRED. Previously Swiggy, Zepto, Meesho, Dunzo.">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harin.design/">
+<meta property="og:title" content="Harin Nitisvaar · Interaction Design">
+<meta property="og:description" content="Interaction designer. Currently at CRED. Previously Swiggy, Zepto, Meesho, Dunzo.">
+<meta property="og:image" content="https://harin.design/share.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://harin.design/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -605,7 +615,7 @@ html.np-lock { overflow: hidden; }
 }
 /* ─── CASE STUDY: floating slides over the page colour (desktop) ─── */
 @media (min-width: 769px) {
-  .cs .cs-backdrop { background: var(--canvas); -webkit-backdrop-filter: none; backdrop-filter: none; transition: opacity 0.32s ease-out; }
+  .cs .cs-backdrop { background: var(--canvas); -webkit-backdrop-filter: none; backdrop-filter: none; transition: opacity 0.26s ease-out; }
   .cs.to-card .cs-backdrop { transition: opacity 0.46s ease-in 0.08s; }
   .cs .cs-sheet { inset: 0; border-radius: 0; background: transparent; transform: none; transition: none; }
   .cs.is-open .cs-sheet { transform: none; }
@@ -615,7 +625,7 @@ html.np-lock { overflow: hidden; }
   .cs .cs-track > * { opacity: 0; transform: translateY(46px) scale(0.965); }
   .cs.is-open .cs-track > * { animation: slideIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(0.08s + var(--si, 0) * 0.07s); }
   @keyframes slideIn { from { opacity: 0; transform: translateY(46px) scale(0.965); } to { opacity: 1; transform: none; } }
-  .cs.closing .cs-track > * { animation: slideOut 0.35s cubic-bezier(0.4, 0, 1, 1) both; animation-delay: 0s; }
+  .cs.closing .cs-track > * { animation: slideOut 0.26s cubic-bezier(0.4, 0, 1, 1) both; animation-delay: 0s; }
   @keyframes slideOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(24px) scale(0.98); } }
   .cs.closing { visibility: visible; }
   .cs.closing .cs-backdrop { opacity: 0; }
@@ -2113,6 +2123,8 @@ html { scrollbar-gutter: stable; }
   scrollbar-width: none;
 }
 .cs-nav::-webkit-scrollbar { display: none; }
+/* once close is clicked the section pill and close button are gone at once, never seen over the homepage */
+.cs:not(.is-open) .cs-nav, .cs:not(.is-open) .cs-close, .cs:not(.is-open) .cs-pn { opacity: 0 !important; visibility: hidden !important; transition: none !important; animation: none !important; }
 .cs-nav button {
   flex: none;
   padding: 8px 14px;
@@ -3404,7 +3416,7 @@ function handleCardClick(idx) {
     el.querySelector('.story-p').textContent = w.story || '';
     el.querySelector('.story-media').classList.toggle('framed', !!w.framed);
     vid.poster = w.poster;
-    var t = gridVid && gridVid.currentTime ? gridVid.currentTime : 0;
+    var t = 0; // the story always plays from the beginning
     var token = ++openToken;
     // load and play only after the card has landed, so decoding doesn't steal frames from the open animation
     setTimeout(function () {
@@ -3487,13 +3499,17 @@ function handleCardClick(idx) {
     var resume = bgPlaying, gv = gridVid, token = openToken;
     if (gv) resume = resume.concat(gv);
     bgPlaying = resume; // if the story reopens before this lands, openStory keeps these paused and resumes them on its own close
+    // the page is usable the moment you close: scroll unlocks now, the heavy work trickles in after
+    document.documentElement.style.overflow = '';
     function settle() {
       if (token !== openToken) return;
       bgPlaying = [];
       vid.removeAttribute('src'); vid.load();
       bar.style.setProperty('--p', 0);
-      document.documentElement.style.overflow = '';
-      resume.forEach(function (v) { if (!v.dataset.userPaused) v.play().catch(function(){}); });
+      // restart only the videos on screen, one at a time, so decoders don't all wake on the same frame
+      var vh = innerHeight;
+      resume.filter(function (v) { var r = v.getBoundingClientRect(); return !v.dataset.userPaused && r.bottom > 0 && r.top < vh; })
+        .forEach(function (v, i) { setTimeout(function () { if (token === openToken) v.play().catch(function(){}); }, i * 70); });
     }
     if (el.classList.contains('morph')) {
       el.classList.add('closing');
@@ -5339,41 +5355,18 @@ renderFeatured();
       lightbox.classList.remove('show');
       if (gallery) gallery.classList.remove('show');
       var wasVertical = document.body.classList.contains('cs-page');
-      // the chapter bar narrows from the left into the close button, then the pair fades away
-      if (!wasVertical && csNav && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var nr = csNav.getBoundingClientRect(), xb = closeBtn && closeBtn.getBoundingClientRect();
-        if (nr.width) {
-          var fold = csNav.cloneNode(true); fold.classList.add('cs-nav-fold'); fold.removeAttribute('aria-label'); fold.setAttribute('aria-hidden', 'true');
-          fold.style.width = nr.width + 'px'; fold.style.height = nr.height + 'px'; fold.style.left = nr.left + 'px'; fold.style.top = nr.top + 'px'; fold.style.bottom = 'auto';
-          document.body.appendChild(fold);
-          var keep = nr.width - nr.height, dx = xb ? (xb.left + xb.width / 2) - (nr.right - nr.height / 2) : 0;
-          var fa = fold.animate([
-            { clipPath: 'inset(0 0 0 0 round 999px)', transform: 'translateX(0)', opacity: 1 },
-            { clipPath: 'inset(0 0 0 ' + keep + 'px round 999px)', transform: 'translateX(0)', opacity: 1, offset: 0.62 },
-            { clipPath: 'inset(0 0 0 ' + keep + 'px round 999px)', transform: 'translateX(' + dx + 'px) scale(0.6)', opacity: 0 }
-          ], { duration: 520, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' });
-          fa.onfinish = function () { fold.remove(); };
-          if (xb) {
-            var xf = document.createElement('span'); xf.className = 'cs-close-fold'; xf.setAttribute('aria-hidden', 'true'); var xsvg = closeBtn.querySelector('.cs-close-x'); if (xsvg) xf.appendChild(xsvg.cloneNode(true));
-            xf.style.cssText = 'left:' + xb.left + 'px;top:' + xb.top + 'px;width:' + xb.width + 'px;height:' + xb.height + 'px';
-            document.body.appendChild(xf);
-            var xa = xf.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1)', opacity: 1, offset: 0.55 }, { transform: 'scale(0.6)', opacity: 0 }], { duration: 520, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' });
-            xa.onfinish = function () { xf.remove(); };
-          }
-        }
-      }
+      // a plain close: slides drop and fade with the backdrop, and the landing nav is back at once
       var lc = cs._lifted; cs._lifted = null;
       xpClear();
-      if (!wasVertical && window.NavMorph) {
+      if (lc) lc.classList.remove('lifted');
+      if (window.NavMorph) NavMorph.cancel(csNav);
+      var fn = document.getElementById('fnav');
+      if (fn) { fn.style.transition = 'opacity 0.22s ease-out'; fn.classList.remove('morph-hide'); setTimeout(function(){ fn.style.transition = ''; }, 260); }
+      if (!wasVertical) {
         cs.classList.add('closing');
-        NavMorph.shrink(csNav, cs);
         clearTimeout(cs._closeT);
-        var finish = function(){ cs.classList.remove('closing', 'to-card'); };
-        if (!(lc && collapseTo(lc, finish))) {
-          cs._closeT = setTimeout(finish, 640);
-          if (lc) setTimeout(function(){ lc.classList.remove('lifted'); }, 200);
-        }
-      } else if (lc) lc.classList.remove('lifted');
+        cs._closeT = setTimeout(function(){ cs.classList.remove('closing', 'to-card'); }, 300);
+      }
       cs.classList.remove('is-open', 'menu-open', 'from-card', 'landed', 'warm');
       if (closeBtn) closeBtn.classList.remove('placed');
       pn.classList.remove('away', 'menu-open');
@@ -5510,6 +5503,7 @@ window.NavMorph = (function () {
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
   function setOpacity(el, v, ms) { el.style.transition = ms ? 'opacity ' + ms + 'ms ease-out' : 'none'; el.style.opacity = v; }
   return {
+    cancel: function (nav) { stop(); if (nav) { nav.style.transition = ''; nav.style.opacity = ''; } },
     from: function () {
       var f = fnav(); if (!f || reduce || !f.classList.contains('is-in')) return null;
       return { nav: f.getBoundingClientRect() };
