@@ -7,7 +7,7 @@
 <meta name="description" content="Interaction designer. Currently at CRED. Previously Swiggy, Zepto, Meesho, Dunzo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <script type="importmap">
 {
   "imports": {
@@ -42,7 +42,7 @@
 html { overflow-y: scroll; scroll-behavior: smooth; }
 
 body, input, button, select, textarea {
-  font-family: "Figtree", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
 }
 
 .loader-text, .loader-bar { position: relative; z-index: 1; }
@@ -306,7 +306,7 @@ body:not(.cs-page) { background: #fff; }
 .lay .tile-play { background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.01); border-radius: 28px; padding: 22px 0 16px; }
 .lay .tile-play.framed .tbox, .lay .tile-play.framed .card-media { background: transparent; }
 /* work cards: white with a soft grey outline */
-.lay .sw-card { background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.02); }
+.lay .sw-card { background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
 .lay { --side: 312px; display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh; }
 /* the info panel floats: an inset rounded card, like the Apple TV sidebar */
 .side {
@@ -1159,8 +1159,8 @@ html.pm-lock { overflow: hidden; }
 .msec.sw .sw-card:hover { transform: none; }
 .sw-eyebrow { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: -0.005em; color: var(--ink-c); }
 .msec.sw .sw-card .case-icon { width: 22px; height: 22px; border-radius: 7px; transform: none; }
-.msec.sw .sw-card .case-title { display: block; margin-top: 10px; font-size: 24px; font-weight: 600; line-height: 1.1; letter-spacing: -0.028em; color: var(--ink); }
-.msec.sw .sw-card .case-sub { display: block; margin-top: 8px; font-size: 14.5px; line-height: 1.4; letter-spacing: -0.01em; color: var(--g500); text-wrap: pretty; }
+.msec.sw .sw-card .case-title { display: block; margin-top: 10px; font-size: 18px; font-weight: 600; line-height: 1.1; letter-spacing: -0.028em; color: var(--ink); }
+.msec.sw .sw-card .case-sub { display: block; margin-top: 8px; font-size: 11.5px; line-height: 1.6; letter-spacing: -0.01em; color: var(--g500); text-wrap: pretty; }
 .msec.sw .sw-card .case-sub b { font-weight: 600; color: var(--ink); }
 .msec.sw .sw-media {
   position: relative; inset: auto; flex: 1; min-height: 0; margin: 22px -16px 10px; border-radius: 20px; overflow: hidden;
@@ -1188,7 +1188,7 @@ html.pm-lock { overflow: hidden; }
 /* the wide card: words on the left, the screens on the right */
 .sw-slot.wide .sw-card { aspect-ratio: auto; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto auto 1fr; column-gap: 24px; padding: 30px 10px 10px 30px; }
 .sw-slot.wide .sw-eyebrow, .sw-slot.wide .case-title, .sw-slot.wide .case-sub { grid-column: 1; }
-.msec.sw .sw-slot.wide .case-title { font-size: 30px; }
+.msec.sw .sw-slot.wide .case-title { font-size: 18px; }
 .msec.sw .sw-slot.wide .sw-media { grid-column: 2; grid-row: 1 / 4; margin: 0; }
 .sw-slot.wide .sw-media.is-phone img { width: 58%; margin-top: 28px; }
 @container (max-width: 760px) {
@@ -1198,7 +1198,7 @@ html.pm-lock { overflow: hidden; }
   .sw-grid { grid-template-columns: minmax(0, 1fr); }
   .sw-slot.wide { grid-column: auto; }
   .sw-slot.wide .sw-card { display: flex; aspect-ratio: 3 / 4.1; padding: 26px 26px 0; }
-  .msec.sw .sw-slot.wide .case-title { font-size: 24px; }
+  .msec.sw .sw-slot.wide .case-title { font-size: 18px; }
   .msec.sw .sw-slot.wide .sw-media { margin: 22px -16px 10px; }
   .sw-slot.wide .sw-media.is-phone img { width: 64%; margin-top: 22px; }
   }
@@ -2639,7 +2639,7 @@ a.cs-pill { text-decoration: none; }
 .ts-x { position: absolute; left: 50%; top: 104px; width: 34px; height: 34px; margin-left: -17px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,0.9); }
 .ts-x svg { width: 12px; height: 12px; stroke: #1d1d1f; stroke-width: 1.6; stroke-linecap: round; }
 .ts-open .ts { position: absolute; left: 0; right: 0; top: 150px; bottom: 0; overflow: hidden; border-radius: 22px 22px 0 0; }
-.ts { background: #f2f2f7; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif; text-align: left; }
+.ts { background: #f2f2f7; color: #1d1d1f; font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; text-align: left; }
 .ts-grab { width: 36px; height: 5px; margin: 0 auto; border-radius: 3px; background: #c7c7cc; position: relative; top: 7px; }
 .ts-title { margin: 0; padding: 26px 20px 0; background: #fff; font-size: 25px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
 .ts .ts-grab + .ts-title { margin-top: -5px; }
@@ -2730,6 +2730,35 @@ a.cs-pill { text-decoration: none; }
 .ts-clean i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #f2f2f7; }
 .ts-clean b { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
 @media (prefers-reduced-motion: reduce) { .ts-flow ol::after { animation: none; } }
+
+/* about: a plain written intro in place of the chat */
+.ab { margin-top: 28px; padding: 0 4px; color: var(--g700); text-wrap: pretty; }
+.ab-h { font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -0.025em; color: var(--ink); margin: 0; }
+.ab-role { margin: 2px 0 14px; font-size: 11.5px; color: var(--g500); }
+.ab-p { margin: 0; font-size: 11.5px; line-height: 1.6; }
+.ab-p + .ab-p { margin-top: 10px; }
+.ab-p b { font-weight: 600; color: var(--ink); }
+.ab-l { margin: 36px 0 18px; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+/* left-aligned header: avatar, handle and socials sit on the text edge */
+.lay .side.chat-side .ph { align-items: flex-start; text-align: left; padding-left: 4px; }
+/* one pill: avatar, handle, socials */
+.lay .side.chat-side .ph-links { display: inline-flex; width: auto; flex-wrap: nowrap; justify-content: flex-start; gap: 0; padding: 4px 6px 4px 4px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(15, 29, 58, 0.08); }
+.lay .side.chat-side .ph-links .ph-handle { flex-direction: row; align-items: center; flex-basis: auto; gap: 8px; padding: 0 8px 0 0; margin-right: 2px; }
+.lay .side.chat-side .ph-handle img { width: 28px; height: 28px; }
+.lay .side.chat-side .ph-links a { width: 30px; height: 30px; }
+.lay .side.chat-side .ph-links svg { width: 15px; height: 15px; }
+.ab-xp { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+.ab-xp li { display: flex; align-items: center; gap: 14px; }
+.ab-xp img { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+.ab-r { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; line-height: 1.3; }
+.ab-r b { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.ab-r span { font-size: 11.5px; color: var(--g500); }
+.ab-xp em { font-style: normal; font-size: 11px; color: var(--g400); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* side panel sign-off, pinned to the bottom */
+.ab-foot { margin: auto 0 0; padding: 28px 4px 0; display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--g400); }
+.ab-foot svg { width: 12px; height: 12px; fill: #ff5a6e; transition: transform 0.35s var(--spring); }
+.ab-foot:hover svg { transform: scale(1.25); }
 </style>
 </head>
 <body>
@@ -2958,20 +2987,15 @@ init();
         <a style="--i:2" href="https://www.linkedin.com/in/harinnitisvaar/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.25H3V9.75zm6.5 0h3.83v1.54h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.14V21h-4v-4.95c0-1.18-.02-2.7-1.640-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4V9.75z"/></svg></a>
         </nav>
     </header>
-    <h1 class="chat-h1">Harin Nitisvaar, product designer</h1>
-    <div class="chat" id="chat">
-      <div class="chat-thread" id="chatThread" role="log" aria-live="polite" aria-label="Chat about Harin"></div>
-      <div class="chat-dock">
-        <div class="chat-pills" id="chatPills" aria-label="Suggested questions"></div>
-        <div class="chat-row">
-        <form class="chat-box" id="chatForm" autocomplete="off">
-          <input id="chatInput" type="text" placeholder="Ask me anything" aria-label="Ask Harin anything" maxlength="160">
-          <button class="chat-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
-        </form>
-        <a class="chat-call" id="chatCall" href="#" aria-label="Call Harin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
-        </div>
-      </div>
+    <div class="ab">
+      <h1 class="ab-h">Harin Nitisvaar</h1>
+      <p class="ab-role">Product designer at CRED · Bengaluru</p>
+      <p class="ab-p">I've spent <b>6 years</b> designing, and I've been fortunate enough to work on apps you probably use every day. I care about the small moments: how a screen moves, how a tap feels, how little you have to think.</p>
+      <p class="ab-p">Outside work I build little iOS experiments, a few of which are on the right.</p>
+      <h2 class="ab-l">Experience</h2>
+      <ol class="ab-xp"><li><img src="logos/cred.png" alt=""><span class="ab-r"><b>CRED</b><span>Product Designer</span></span><em>2025 · Now</em></li><li><img src="logos/zepto.png" alt=""><span class="ab-r"><b>Zepto</b><span>Product Designer</span></span><em>2024 · 25</em></li><li><img src="logos/swiggy.png" alt=""><span class="ab-r"><b>Swiggy</b><span>Product Designer</span></span><em>2022 · 24</em></li><li><img src="logos/meesho.png" alt=""><span class="ab-r"><b>Meesho</b><span>Visual Designer</span></span><em>2022</em></li><li><img src="logos/dunzo.png" alt=""><span class="ab-r"><b>Dunzo</b><span>Brand Designer</span></span><em>2020 · 22</em></li></ol>
     </div>
+    <p class="ab-foot">Made with <svg viewBox="0 0 24 24" aria-label="love" role="img"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg> in Bengaluru</p>
   </aside>
   <main class="main">
     <section class="msec" id="play" data-nav="play" aria-labelledby="h-play">
