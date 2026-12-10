@@ -8,6 +8,8 @@
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/glass/glass.css">
+<script defer src="/glass/glass.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://harin.design/">
 <meta property="og:title" content="Harin Nitisvaar · Interaction Design">
@@ -2771,6 +2773,43 @@ a.cs-pill { text-decoration: none; }
 .ab-foot { margin: auto 0 0; padding: 28px 4px 0; display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--g400); }
 .ab-foot svg { width: 12px; height: 12px; fill: #ff5a6e; transition: transform 0.35s var(--spring); }
 .ab-foot:hover svg { transform: scale(1.25); }
+
+/* ─── Liquid Glass UI (glass/glass.js, MIT): the kit's glass takes over these spots ─── */
+.lg-icon { display: inline-flex; }
+.lg-icon svg { width: 16px; height: 16px; }
+/* case study section nav → GlassTabs */
+.cs-nav.lg { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; padding: 0; overflow: visible; }
+.cs-nav.lg > :not(.lg-tabs) { display: none !important; }
+/* social pill → GlassButtonGroup */
+.lay .side.chat-side .ph-links.lg-replaced, .side .ph-links.lg-replaced { display: none !important; }
+.lg-socials { display: flex; padding: 2px 0 6px; }
+.lg-socials .lg-row { display: flex; align-items: center; gap: 10px; }
+.lg-socials .lg-circles { gap: 12px; }
+.lg-socials .lg-pill { padding: 2px !important; }
+.lg-socials .lg-handle { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.lg-socials .lg-handle img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+.lg-socials .lg-circle { width: 32px; height: 32px; min-width: 0; padding: 0 !important; color: var(--ink); }
+.lg-socials .lg-circle svg { width: 15px; height: 15px; }
+.ab-cv { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; height: 36px; padding: 0 16px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 600; text-decoration: none; box-shadow: inset 0 0 0 1px rgba(15,29,58,0.08); }
+.ab-cv svg { width: 15px; height: 15px; }
+.ab-cv[data-glass-host] { box-shadow: none; margin: 0; padding: 0 16px 0 14px; height: 36px; }
+.lg-cv { display: flex; margin-top: 24px; }
+.lg-cv a { text-decoration: none; font-size: 12.5px; color: var(--ink); }
+.lg-cv a .lg-icon svg { width: 15px; height: 15px; }
+/* close buttons → GlassButton; the original stays underneath as the placed box */
+.lg-x { padding: 0 !important; }
+.lg-x .lg-icon svg { width: 15px; height: 15px; }
+.lg-close-cs { display: none; }
+@media (min-width: 769px) {
+  .cs .cs-close.lg-under { visibility: hidden !important; pointer-events: none !important; }
+  .lg-close-cs { display: block; position: fixed; z-index: 4; width: 46px; height: 46px; opacity: 0; transition: opacity 0.4s ease; }
+  .cs.is-open .lg-close-cs.placed { opacity: 1; }
+  .cs:not(.is-open) .lg-close-cs { visibility: hidden !important; opacity: 0 !important; transition: none !important; }
+  .lg-x-cs { width: 46px !important; height: 46px !important; }
+}
+.story .story-x.lg-under { display: none; }
+.lg-close-story { position: absolute; top: 16px; right: 16px; z-index: 5; }
+.lg-x-story { width: 36px !important; height: 36px !important; }
 </style>
 </head>
 <body>
@@ -2986,7 +3025,7 @@ init();
     <h1 class="mhero-h">Product designer at CRED</h1>
     <p class="mhero-p">6 years in, and fortunate to have worked on apps you probably use every day.</p>
     <ol class="mhero-tl" aria-label="Experience"><li><img src="logos/cred.png" alt="CRED"><div><b>Product Designer</b><span>CRED · Bengaluru</span><em>2025 · Present</em></div></li><li><img src="logos/zepto.png" alt="Zepto"><div><b>Product Designer</b><span>Zepto · Bengaluru</span><em>2024 · 2025</em></div></li><li><img src="logos/swiggy.png" alt="Swiggy"><div><b>Visual Experience Designer</b><span>Swiggy · Bengaluru</span><em>2022 · 2024</em></div></li><li><img src="logos/meesho.png" alt="Meesho"><div><b>Visual Designer</b><span>Meesho · Bengaluru</span><em>2022</em></div></li><li><img src="logos/dunzo.png" alt="Dunzo"><div><b>Brand Designer</b><span>Dunzo · Bengaluru</span><em>2020 · 2022</em></div></li></ol>
-    <div class="mhero-cta"><a class="mhero-btn dark" href="#play">See my work<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="mhero-btn" href="#work">Case studies</a></div>
+    <a class="ab-cv" href="/resume.pdf" download="Harin-Nitisvaar-Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download resume</a>
   </div>
 </header>
 <div class="lay">
@@ -3006,6 +3045,7 @@ init();
       <p class="ab-p">Outside work I build little iOS experiments, a few of which are on the right.</p>
       <h2 class="ab-l">Experience</h2>
       <ol class="ab-xp"><li><img src="logos/cred.png" alt=""><span class="ab-r"><b>CRED</b><span>Product Designer</span></span><em>2025 · Now</em></li><li><img src="logos/zepto.png" alt=""><span class="ab-r"><b>Zepto</b><span>Product Designer</span></span><em>2024 · 25</em></li><li><img src="logos/swiggy.png" alt=""><span class="ab-r"><b>Swiggy</b><span>Visual Experience Designer</span></span><em>2022 · 24</em></li><li><img src="logos/meesho.png" alt=""><span class="ab-r"><b>Meesho</b><span>Visual Designer</span></span><em>2022</em></li><li><img src="logos/dunzo.png" alt=""><span class="ab-r"><b>Dunzo</b><span>Brand Designer</span></span><em>2020 · 22</em></li></ol>
+      <a class="ab-cv" href="/resume.pdf" download="Harin-Nitisvaar-Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download resume</a>
     </div>
     <p class="ab-foot">Made with <svg viewBox="0 0 24 24" aria-label="love" role="img"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg> in Bengaluru</p>
   </aside>
