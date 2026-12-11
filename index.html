@@ -314,8 +314,8 @@ body:not(.cs-page) { background: #fff; }
 .lay .tile-play > .tcap { padding-top: 10px; justify-content: center; text-align: center; }
 /* videos at 70% of the column, centred, with the caption the same width under them */
 .lay .tile-play > .tbox, .lay .tile-play > .tcap { width: 70%; margin-left: auto; margin-right: auto; }
-/* each exploration sits in a white container with a soft grey outline */
-.lay .tile-play { background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); border-radius: 28px; padding: 22px 0 16px; }
+/* explorations sit straight on the page: no container */
+.lay .tile-play { background: none; box-shadow: none; border-radius: 0; padding: 0; }
 .lay .tile-play.framed .tbox, .lay .tile-play.framed .card-media { background: transparent; }
 /* work cards: white with a soft grey outline */
 .lay .sw-card { background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
@@ -2810,6 +2810,11 @@ a.cs-pill { text-decoration: none; }
 .story .story-x.lg-under { display: none; }
 .lg-close-story { position: absolute; top: 16px; right: 16px; z-index: 5; }
 .lg-x-story { width: 36px !important; height: 36px !important; }
+
+/* desktop: the Explorations title sits on the @harin.design line and the first videos start level with the name */
+@media (min-width: 861px) {
+  .lay .msec:has(#grid) > .msec-head { padding-top: 22.7px; padding-bottom: 40.8px; }
+}
 </style>
 </head>
 <body>
@@ -3044,7 +3049,7 @@ init();
       <p class="ab-p">I've spent <b>6 years</b> designing, and I've been fortunate enough to work on apps you probably use every day. I care about the small moments: how a screen moves, how a tap feels, how little you have to think.</p>
       <p class="ab-p">Outside work I build little iOS experiments, a few of which are on the right.</p>
       <h2 class="ab-l">Experience</h2>
-      <ol class="ab-xp"><li><img src="logos/cred.png" alt=""><span class="ab-r"><b>CRED</b><span>Product Designer</span></span><em>2025 · Now</em></li><li><img src="logos/zepto.png" alt=""><span class="ab-r"><b>Zepto</b><span>Product Designer</span></span><em>2024 · 25</em></li><li><img src="logos/swiggy.png" alt=""><span class="ab-r"><b>Swiggy</b><span>Visual Experience Designer</span></span><em>2022 · 24</em></li><li><img src="logos/meesho.png" alt=""><span class="ab-r"><b>Meesho</b><span>Visual Designer</span></span><em>2022</em></li><li><img src="logos/dunzo.png" alt=""><span class="ab-r"><b>Dunzo</b><span>Brand Designer</span></span><em>2020 · 22</em></li></ol>
+      <ol class="ab-xp"><li><img src="logos/cred.png" alt=""><span class="ab-r"><b>CRED</b><span>Product Designer</span></span></li><li><img src="logos/zepto.png" alt=""><span class="ab-r"><b>Zepto</b><span>Product Designer</span></span></li><li><img src="logos/swiggy.png" alt=""><span class="ab-r"><b>Swiggy</b><span>Visual Experience Designer</span></span></li><li><img src="logos/meesho.png" alt=""><span class="ab-r"><b>Meesho</b><span>Visual Designer</span></span></li><li><img src="logos/dunzo.png" alt=""><span class="ab-r"><b>Dunzo</b><span>Brand Designer</span></span></li></ol>
       <a class="ab-cv" href="/resume.pdf" download="Harin-Nitisvaar-Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download resume</a>
     </div>
     <p class="ab-foot">Made with <svg viewBox="0 0 24 24" aria-label="love" role="img"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg> in Bengaluru</p>
@@ -3057,10 +3062,10 @@ init();
     <section class="msec sw" id="work" data-nav="work" aria-labelledby="h-work">
       <header class="msec-head"><h2 id="h-work">Proudest work so far</h2></header>
       <div class="sw-grid" id="swTrack">
-        <div class="sw-slot wide"><button class="case sw-card" type="button" id="csOpen" data-cs-open="cs" aria-haspopup="dialog" aria-controls="cs" style="--ink-c:#5a1fb0;--tint:#f1ebfb"><span class="sw-eyebrow"><img class="case-icon" src="logos/zepto.png" alt="Zepto logo"><span>Zepto</span></span><span class="case-title">Zepto Cafe</span><span class="case-sub">Cafe stores went from 40 to <b>650+</b>.</span><span class="case-hero sw-media is-phone" aria-hidden="true"><img src="work/zepto-cafe/02-cafe-home.png" alt="" loading="lazy"></span></button></div>
+        <div class="sw-slot wide"><button class="case sw-card" type="button" id="csOpen" data-cs-open="cs" aria-haspopup="dialog" aria-controls="cs" style="--ink-c:#5a1fb0;--tint:#f1ebfb"><span class="sw-eyebrow"><img class="case-icon" src="logos/zepto.png" alt="Zepto logo"><span>Zepto</span></span><span class="case-title">Zepto Cafe</span><span class="case-sub">Contributed to taking Cafe from <b>0&nbsp;to&nbsp;1</b> and growing sales, from 40 to <b>650+</b> stores.</span><span class="case-hero sw-media is-phone" aria-hidden="true"><img src="work/zepto-cafe/02-cafe-home.png" alt="" loading="lazy"></span></button></div>
         <div class="sw-slot"><a class="case sw-card" href="#tipping-widget" style="--ink-c:#d4600c;--tint:#fdf0e6"><span class="sw-eyebrow"><img class="case-icon" src="logos/swiggy.png" alt="Swiggy logo"><span>Swiggy</span></span><span class="case-title">Tipping Widget</span><span class="case-sub"><b>3% more</b> people tipped their delivery partner.</span><span class="case-hero sw-media is-card" aria-hidden="true"><img src="work/tipping-widget/tip-card.png" alt="" loading="lazy"></span></a></div>
-        <div class="sw-slot"><a class="case sw-card" href="#dunzo-visuals" style="--ink-c:#00875a;--tint:#e8f7f0"><span class="sw-eyebrow"><img class="case-icon" src="logos/dunzo.png" alt="Dunzo logo"><span>Dunzo</span></span><span class="case-title">Dunzo Visuals</span><span class="case-sub"><b>3 flows</b> in one illustration style.</span><span class="case-hero sw-media is-phone" aria-hidden="true"><span class="sw-shot"><img src="work/dunzo/address.png" alt="" loading="lazy"><span class="sw-over" style="left:4%;top:51%;width:92%;aspect-ratio:857/378"><video src="work/dunzo/address.mp4#t=0.1" muted loop playsinline autoplay preload="metadata"></video></span></span></span></a></div>
-        <div class="sw-slot"><a class="case sw-card" href="#order-tracking-page" style="--ink-c:#5a1fb0;--tint:#eef0fb"><span class="sw-eyebrow"><img class="case-icon" src="logos/zepto.png" alt="Zepto logo"><span>Zepto</span></span><span class="case-title">Order Tracking Page</span><span class="case-sub"><b>4 days</b> from idea to handoff.</span><span class="case-hero sw-media is-phone" aria-hidden="true"><img src="work/order-tracking/state-way.png" alt="" loading="lazy"></span></a></div>
+        <div class="sw-slot"><a class="case sw-card" href="#dunzo-visuals" style="--ink-c:#00875a;--tint:#e8f7f0"><span class="sw-eyebrow"><img class="case-icon" src="logos/dunzo.png" alt="Dunzo logo"><span>Dunzo</span></span><span class="case-title">Dunzo Visuals</span><span class="case-sub">Empathetic motion that <b>moved the numbers</b>.</span><span class="case-hero sw-media is-phone" aria-hidden="true"><span class="sw-shot"><img src="work/dunzo/address.png" alt="" loading="lazy"><span class="sw-over" style="left:4%;top:51%;width:92%;aspect-ratio:857/378"><video src="work/dunzo/address.mp4#t=0.1" muted loop playsinline autoplay preload="metadata"></video></span></span></span></a></div>
+        <div class="sw-slot"><a class="case sw-card" href="#order-tracking-page" style="--ink-c:#5a1fb0;--tint:#eef0fb"><span class="sw-eyebrow"><img class="case-icon" src="logos/zepto.png" alt="Zepto logo"><span>Zepto</span></span><span class="case-title">Order Tracking Page</span><span class="case-sub">A tracking screen <b>people talked about</b>.</span><span class="case-hero sw-media is-phone" aria-hidden="true"><img src="work/order-tracking/state-way.png" alt="" loading="lazy"></span></a></div>
         <div class="sw-slot"><a class="case sw-card" href="#everything-visuals" style="--ink-c:#d4600c;--tint:#fdeee8"><span class="sw-eyebrow"><img class="case-icon" src="logos/swiggy.png" alt="Swiggy logo"><span>Swiggy</span></span><span class="case-title">Everything Visuals</span><span class="case-sub"><b>4 to 7% higher</b> click-through on banners.</span><span class="case-hero sw-media is-lottie" aria-hidden="true"><span class="case-lottie" data-lottie="work/swiggy-visuals/l/pan.json"></span></span></a></div>
       </div>
     </section>
