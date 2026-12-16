@@ -8,8 +8,8 @@
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/glass/glass.css">
-<script defer src="/glass/glass.js"></script>
+<link rel="stylesheet" href="/glass/glass.css?v=2">
+<script defer src="/glass/glass.js?v=2"></script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://harin.design/">
 <meta property="og:title" content="Harin Nitisvaar · Interaction Design">
@@ -20,13 +20,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://unpkg.com/three@0.162.0/build/three.module.js"
-  }
-}
-</script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -2846,7 +2839,8 @@ a.cs-pill { text-decoration: none; }
 </script>
 
 <script type="module">
-import * as THREE from 'three';
+// three.js draws the loader's particles; fetched only when the loader is on the page
+const THREE = document.getElementById('canvas-container') ? await import(['https://unpkg.com/three@0.162.0/build', 'three.module.js'].join('/')) : null;
 
 const vertexShader = `
 uniform float uTime;
@@ -3084,7 +3078,7 @@ init();
   </main>
 </div>
 
-<div class="buddy" id="buddy" aria-hidden="true"><div class="buddy-body"><img src="me.png" alt=""></div><div class="buddy-bubble"></div></div>
+<div class="buddy" id="buddy" aria-hidden="true"><div class="buddy-body"><img src="me.png" alt="" loading="lazy"></div><div class="buddy-bubble"></div></div>
 
 <div class="story" id="story" role="dialog" aria-modal="true" aria-labelledby="storyTitle" aria-hidden="true">
   <div class="story-backdrop" data-story-close></div>
@@ -3103,6 +3097,13 @@ init();
 
 <script>
 const works = [
+  { title: 'Stoned: pick a rock', context: '2026', video: 'videos/19.mp4', poster: 'thumbs/19.jpg',
+    story: 'Texts get read and forgotten. I wanted a message with some weight to it. Stoned starts with a pile of real-looking slabs: travertine, jade, marble. Pick one.' },
+  { title: 'Carve it like you mean it', context: '2026', video: 'videos/20.mp4', poster: 'thumbs/20.jpg',
+    story: 'Carve, type or stamp. Your words get chiselled into the stone with real depth, so a note finally feels permanent.' },
+  { title: 'Sealed, stamped, sent', context: '2026', video: 'videos/21.mp4', poster: 'thumbs/21.jpg',
+    story: 'Then the stone gets vacuum-sealed, labelled like fragile cargo and sent across the map to your friend.',
+    fun: 'Handle with care. It\u2019s a rock 🪨' },
   { title: 'Throw a letter, literally', context: '2026', video: 'videos/15.mp4', poster: 'thumbs/15.jpg', framed: true, scale: 0.72,
     story: 'My friend used to write me letters. Real ones, on paper. I loved that feeling, and texts never had it. So I made Throw: write a note, fold it into a paper plane, and throw it at someone you love.',
     fun: 'Pull down to fold. Let go to throw. It lands right on their face ✈️' },
@@ -3860,9 +3861,9 @@ renderFeatured();
               </div>
             </div>
             <div class="cs-stats">
-              <div class="cs-stat"><img class="cs-ill" src="work/zepto-cafe/fluent/seedling.png" alt="" loading="lazy"><b>0 → 40</b><span>stores at launch</span></div>
-              <div class="cs-stat"><img class="cs-ill" src="work/zepto-cafe/fluent/pin.png" alt="" loading="lazy"><b>650+</b><span>stores across India</span></div>
-              <div class="cs-stat"><img class="cs-ill" src="work/zepto-cafe/fluent/stopwatch.png" alt="" loading="lazy"><b>10 min</b><span>the promise we had to keep</span></div>
+              <div class="cs-stat"><img class="cs-ill" data-src="work/zepto-cafe/fluent/seedling.png" alt="" loading="lazy"><b>0 → 40</b><span>stores at launch</span></div>
+              <div class="cs-stat"><img class="cs-ill" data-src="work/zepto-cafe/fluent/pin.png" alt="" loading="lazy"><b>650+</b><span>stores across India</span></div>
+              <div class="cs-stat"><img class="cs-ill" data-src="work/zepto-cafe/fluent/stopwatch.png" alt="" loading="lazy"><b>10 min</b><span>the promise we had to keep</span></div>
             </div>
           </div>
         </section>
@@ -3905,9 +3906,9 @@ renderFeatured();
           <div class="cs-card cs-step">
             <div class="cs-step-text"><span class="cs-num">01</span><h3 class="cs-h2">Getting found</h3><p class="cs-p">We started where grocery users already were. A tooltip on the Cafe tab, a sheet that said hello when Cafe reached your area, and a small "hungry? your food is here" card in the home feed.</p><p class="cs-p">Present everywhere, never in the way of the grocery run.</p></div>
             <div class="cs-phones">
-              <figure class="cs-phone"><img src="work/zepto-cafe/s-crosssell-01.png" alt="Tooltip introducing Cafe on the Cafe tab" loading="lazy"></figure>
-              <figure class="cs-phone"><img src="work/zepto-cafe/s-crosssell-02.png" alt="Sheet introducing Zepto Cafe" loading="lazy"></figure>
-              <figure class="cs-phone"><img src="work/zepto-cafe/s-crosssell-03.png" alt="Hungry? your food is here card on the grocery home" loading="lazy"></figure>
+              <figure class="cs-phone"><img data-src="work/zepto-cafe/s-crosssell-01.png" alt="Tooltip introducing Cafe on the Cafe tab" loading="lazy"></figure>
+              <figure class="cs-phone"><img data-src="work/zepto-cafe/s-crosssell-02.png" alt="Sheet introducing Zepto Cafe" loading="lazy"></figure>
+              <figure class="cs-phone"><img data-src="work/zepto-cafe/s-crosssell-03.png" alt="Hungry? your food is here card on the grocery home" loading="lazy"></figure>
             </div>
           </div>
         </section>
@@ -3940,7 +3941,7 @@ renderFeatured();
               <p class="cs-scroll-hint">Scroll the phone to see the whole page</p>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone cs-phone-scroll"><div class="cs-scroller" tabindex="0" aria-label="Cafe home, full page. Scroll to read."><img src="work/zepto-cafe/s-home-long.png" alt="The full Cafe home page" loading="lazy"></div></figure>
+              <figure class="cs-phone cs-phone-scroll"><div class="cs-scroller" tabindex="0" aria-label="Cafe home, full page. Scroll to read."><img data-src="work/zepto-cafe/s-home-long.png" alt="The full Cafe home page" loading="lazy"></div></figure>
             </div>
           </div>
         </section>
@@ -3955,24 +3956,24 @@ renderFeatured();
               <p class="cs-p">Tap the trust strip and a sheet answers it: made after you order, chefs who know the drill, clean kitchens, real ratings.</p>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone"><img src="work/zepto-cafe/trust-tap.png" alt="Tapping the trust strip on the cafe home" loading="lazy"><figcaption>Tap the strip</figcaption></figure>
-              <figure class="cs-phone ts-phone ts-open" aria-label="Trust sheet opening over the cafe home"><div class="ts-clip"><div class="ts-stage"><img class="ts-bg" src="work/zepto-cafe/trust-tap.png" alt=""><div class="ts-scrim"></div><span class="ts-x"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></span>
+              <figure class="cs-phone"><img data-src="work/zepto-cafe/trust-tap.png" alt="Tapping the trust strip on the cafe home" loading="lazy"><figcaption>Tap the strip</figcaption></figure>
+              <figure class="cs-phone ts-phone ts-open" aria-label="Trust sheet opening over the cafe home"><div class="ts-clip"><div class="ts-stage"><img loading="lazy" decoding="async" class="ts-bg" data-src="work/zepto-cafe/trust-tap.png" alt=""><div class="ts-scrim"></div><span class="ts-x"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></span>
                 <div class="ts">
                   <div class="ts-grab"></div>
                   <h4 class="ts-title">Fresh food you can trust</h4>
                   <div class="ts-stats">
-                    <div><small>Orders</small><b>1 Cr+</b><img src="work/zepto-cafe/sheet/bag.png" alt=""></div>
+                    <div><small>Orders</small><b>1 Cr+</b><img loading="lazy" decoding="async" data-src="work/zepto-cafe/sheet/bag.png" alt=""></div>
                     <div><small>Rating</small><b>4.6</b><span class="ts-stars"><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg></span></div>
-                    <div><small>Chefs</small><b>Top</b><img src="work/zepto-cafe/sheet/hat.png" alt=""></div>
+                    <div><small>Chefs</small><b>Top</b><img loading="lazy" decoding="async" data-src="work/zepto-cafe/sheet/hat.png" alt=""></div>
                   </div>
                   <div class="ts-body">
-                    <h5>Made fresh, never stored</h5><div class="ts-group ts-flow"><ol><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></i><b>You order</b><span>Nothing cooked before this</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3.6 0-6-2.4-6-5.6 0-3.4 2.6-5 3.6-8.4 2 1.4 2.4 3.2 2.4 4.6 1-.6 1.6-1.8 1.8-3 2 1.8 4.2 4 4.2 6.8 0 3.2-2.4 5.6-6 5.6z"/></svg></i><b>Chef cooks</b><span>In a kitchen near you</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg></i><b>Packed hot</b><span>Sealed the moment it's ready</span></li><li class="end"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5 20 11v8.5H4z"/><path d="M10 19.5V14h4v5.5"/></svg></i><b>At your door</b><span>In about 10 min</span></li></ol><p class="ts-flow-foot">Nothing frozen or reheated</p></div><h5>Chefs who know the drill</h5><div class="ts-group ts-chef"><ul><li><i class="ts-ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 6.2 2 2 4-4.4"/></svg></i>Trained on every recipe</li><li><i class="ts-ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 6.2 2 2 4-4.4"/></svg></i>Same taste, every city</li><li><i class="ts-ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 6.2 2 2 4-4.4"/></svg></i>Checked before packing</li></ul><img class="ts-chef-hat" src="work/zepto-cafe/sheet/hat.png" alt=""></div><h5>Clean kitchens, every day</h5><div class="ts-clean"><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></i><b>FSSAI licensed</b></div><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.5 14.5l1.8 1.8 3.4-3.4"/></svg></i><b>Audited daily</b></div><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5V6.8a1.4 1.4 0 0 1 2.8 0v4.7M10.8 11V5.4a1.4 1.4 0 0 1 2.8 0V11M13.6 11V6.6a1.4 1.4 0 0 1 2.8 0v6.6c0 4-2.3 6.8-5.6 6.8-2.4 0-3.8-1.2-5.2-3.4l-1.7-2.8a1.4 1.4 0 0 1 2.3-1.6L8 12.5"/></svg></i><b>Caps and gloves</b></div><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5"/></svg></i><b>Sealed packs</b></div></div><h5>Ratings and reviews</h5>
+                    <h5>Made fresh, never stored</h5><div class="ts-group ts-flow"><ol><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></i><b>You order</b><span>Nothing cooked before this</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3.6 0-6-2.4-6-5.6 0-3.4 2.6-5 3.6-8.4 2 1.4 2.4 3.2 2.4 4.6 1-.6 1.6-1.8 1.8-3 2 1.8 4.2 4 4.2 6.8 0 3.2-2.4 5.6-6 5.6z"/></svg></i><b>Chef cooks</b><span>In a kitchen near you</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg></i><b>Packed hot</b><span>Sealed the moment it's ready</span></li><li class="end"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5 20 11v8.5H4z"/><path d="M10 19.5V14h4v5.5"/></svg></i><b>At your door</b><span>In about 10 min</span></li></ol><p class="ts-flow-foot">Nothing frozen or reheated</p></div><h5>Chefs who know the drill</h5><div class="ts-group ts-chef"><ul><li><i class="ts-ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 6.2 2 2 4-4.4"/></svg></i>Trained on every recipe</li><li><i class="ts-ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 6.2 2 2 4-4.4"/></svg></i>Same taste, every city</li><li><i class="ts-ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 6.2 2 2 4-4.4"/></svg></i>Checked before packing</li></ul><img loading="lazy" decoding="async" class="ts-chef-hat" data-src="work/zepto-cafe/sheet/hat.png" alt=""></div><h5>Clean kitchens, every day</h5><div class="ts-clean"><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></i><b>FSSAI licensed</b></div><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.5 14.5l1.8 1.8 3.4-3.4"/></svg></i><b>Audited daily</b></div><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5V6.8a1.4 1.4 0 0 1 2.8 0v4.7M10.8 11V5.4a1.4 1.4 0 0 1 2.8 0V11M13.6 11V6.6a1.4 1.4 0 0 1 2.8 0v6.6c0 4-2.3 6.8-5.6 6.8-2.4 0-3.8-1.2-5.2-3.4l-1.7-2.8a1.4 1.4 0 0 1 2.3-1.6L8 12.5"/></svg></i><b>Caps and gloves</b></div><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5"/></svg></i><b>Sealed packs</b></div></div><h5>Ratings and reviews</h5>
                     <div class="ts-group ts-rate">
                       <div class="ts-score"><b>4.6</b><span>out of 5</span></div>
                       <div class="ts-bars"><div class="ts-bar"><i>★★★★★</i><span><em style="width:72%"></em></span></div><div class="ts-bar"><i>★★★★</i><span><em style="width:16%"></em></span></div><div class="ts-bar"><i>★★★</i><span><em style="width:6%"></em></span></div><div class="ts-bar"><i>★★</i><span><em style="width:3%"></em></span></div><div class="ts-bar"><i>★</i><span><em style="width:3%"></em></span></div><small>1 crore+ orders</small></div>
                     </div>
                     <div class="ts-group ts-review">
-                      <div class="ts-rv-top"><b>Tasted like home, and actually hot!</b><img src="work/zepto-cafe/sheet/dish.png" alt=""></div>
+                      <div class="ts-rv-top"><b>Tasted like home, and actually hot!</b><img loading="lazy" decoding="async" data-src="work/zepto-cafe/sheet/dish.png" alt=""></div>
                       <span class="ts-stars sm"><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg></span>
                       <small>Ananya · Koramangala</small>
                     </div>
@@ -3984,18 +3985,18 @@ renderFeatured();
                   <div class="ts-grab"></div>
                   <h4 class="ts-title">Fresh food you can trust</h4>
                   <div class="ts-stats">
-                    <div><small>Orders</small><b>1 Cr+</b><img src="work/zepto-cafe/sheet/bag.png" alt=""></div>
+                    <div><small>Orders</small><b>1 Cr+</b><img loading="lazy" decoding="async" data-src="work/zepto-cafe/sheet/bag.png" alt=""></div>
                     <div><small>Rating</small><b>4.6</b><span class="ts-stars"><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg></span></div>
-                    <div><small>Chefs</small><b>Top</b><img src="work/zepto-cafe/sheet/hat.png" alt=""></div>
+                    <div><small>Chefs</small><b>Top</b><img loading="lazy" decoding="async" data-src="work/zepto-cafe/sheet/hat.png" alt=""></div>
                   </div>
                   <div class="ts-body">
-                    <h5>Made fresh, never stored</h5><div class="ts-group ts-flow"><ol><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></i><b>You order</b><span>Nothing cooked before this</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3.6 0-6-2.4-6-5.6 0-3.4 2.6-5 3.6-8.4 2 1.4 2.4 3.2 2.4 4.6 1-.6 1.6-1.8 1.8-3 2 1.8 4.2 4 4.2 6.8 0 3.2-2.4 5.6-6 5.6z"/></svg></i><b>Chef cooks</b><span>In a kitchen near you</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg></i><b>Packed hot</b><span>Sealed the moment it's ready</span></li><li class="end"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5 20 11v8.5H4z"/><path d="M10 19.5V14h4v5.5"/></svg></i><b>At your door</b><span>In about 10 min</span></li></ol><p class="ts-flow-foot">Nothing frozen or reheated</p></div><h5>Chefs who know the drill</h5><div class="ts-group ts-chef"><ul><li><i class="ts-ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 6.2 2 2 4-4.4"/></svg></i>Trained on every recipe</li><li><i class="ts-ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 6.2 2 2 4-4.4"/></svg></i>Same taste, every city</li><li><i class="ts-ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 6.2 2 2 4-4.4"/></svg></i>Checked before packing</li></ul><img class="ts-chef-hat" src="work/zepto-cafe/sheet/hat.png" alt=""></div><h5>Clean kitchens, every day</h5><div class="ts-clean"><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></i><b>FSSAI licensed</b></div><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.5 14.5l1.8 1.8 3.4-3.4"/></svg></i><b>Audited daily</b></div><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5V6.8a1.4 1.4 0 0 1 2.8 0v4.7M10.8 11V5.4a1.4 1.4 0 0 1 2.8 0V11M13.6 11V6.6a1.4 1.4 0 0 1 2.8 0v6.6c0 4-2.3 6.8-5.6 6.8-2.4 0-3.8-1.2-5.2-3.4l-1.7-2.8a1.4 1.4 0 0 1 2.3-1.6L8 12.5"/></svg></i><b>Caps and gloves</b></div><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5"/></svg></i><b>Sealed packs</b></div></div><h5>Ratings and reviews</h5>
+                    <h5>Made fresh, never stored</h5><div class="ts-group ts-flow"><ol><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></i><b>You order</b><span>Nothing cooked before this</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3.6 0-6-2.4-6-5.6 0-3.4 2.6-5 3.6-8.4 2 1.4 2.4 3.2 2.4 4.6 1-.6 1.6-1.8 1.8-3 2 1.8 4.2 4 4.2 6.8 0 3.2-2.4 5.6-6 5.6z"/></svg></i><b>Chef cooks</b><span>In a kitchen near you</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg></i><b>Packed hot</b><span>Sealed the moment it's ready</span></li><li class="end"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5 20 11v8.5H4z"/><path d="M10 19.5V14h4v5.5"/></svg></i><b>At your door</b><span>In about 10 min</span></li></ol><p class="ts-flow-foot">Nothing frozen or reheated</p></div><h5>Chefs who know the drill</h5><div class="ts-group ts-chef"><ul><li><i class="ts-ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 6.2 2 2 4-4.4"/></svg></i>Trained on every recipe</li><li><i class="ts-ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 6.2 2 2 4-4.4"/></svg></i>Same taste, every city</li><li><i class="ts-ck"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 6.2 2 2 4-4.4"/></svg></i>Checked before packing</li></ul><img loading="lazy" decoding="async" class="ts-chef-hat" data-src="work/zepto-cafe/sheet/hat.png" alt=""></div><h5>Clean kitchens, every day</h5><div class="ts-clean"><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></i><b>FSSAI licensed</b></div><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.5 14.5l1.8 1.8 3.4-3.4"/></svg></i><b>Audited daily</b></div><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5V6.8a1.4 1.4 0 0 1 2.8 0v4.7M10.8 11V5.4a1.4 1.4 0 0 1 2.8 0V11M13.6 11V6.6a1.4 1.4 0 0 1 2.8 0v6.6c0 4-2.3 6.8-5.6 6.8-2.4 0-3.8-1.2-5.2-3.4l-1.7-2.8a1.4 1.4 0 0 1 2.3-1.6L8 12.5"/></svg></i><b>Caps and gloves</b></div><div class="ts-group"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2.5"/></svg></i><b>Sealed packs</b></div></div><h5>Ratings and reviews</h5>
                     <div class="ts-group ts-rate">
                       <div class="ts-score"><b>4.6</b><span>out of 5</span></div>
                       <div class="ts-bars"><div class="ts-bar"><i>★★★★★</i><span><em style="width:72%"></em></span></div><div class="ts-bar"><i>★★★★</i><span><em style="width:16%"></em></span></div><div class="ts-bar"><i>★★★</i><span><em style="width:6%"></em></span></div><div class="ts-bar"><i>★★</i><span><em style="width:3%"></em></span></div><div class="ts-bar"><i>★</i><span><em style="width:3%"></em></span></div><small>1 crore+ orders</small></div>
                     </div>
                     <div class="ts-group ts-review">
-                      <div class="ts-rv-top"><b>Tasted like home, and actually hot!</b><img src="work/zepto-cafe/sheet/dish.png" alt=""></div>
+                      <div class="ts-rv-top"><b>Tasted like home, and actually hot!</b><img loading="lazy" decoding="async" data-src="work/zepto-cafe/sheet/dish.png" alt=""></div>
                       <span class="ts-stars sm"><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg><svg viewBox="0 0 12 12"><path d="M6 .8l1.6 3.4 3.7.4-2.8 2.5.8 3.7L6 8.9 2.7 10.8l.8-3.7L.7 4.6l3.7-.4z"/></svg></span>
                       <small>Ananya · Koramangala</small>
                     </div>
@@ -4015,7 +4016,7 @@ renderFeatured();
             <div class="cs-step-text"><span class="cs-num">04</span><h3 class="cs-h2">The menu, upfront</h3><p class="cs-p">Inside the multitab app, Cafe sits next to groceries, electronics and beauty. A long scroll there feels like a supermarket aisle, not a cafe.</p><p class="cs-p">So the menu is one tap away. The floating button <span class="e">🍴</span> opens every section, breakfast, snacks, coffee, pizza, and people jump straight to what they came for, like at a cafe counter.</p></div>
             <div class="cs-phones">
               <figure class="cs-phone"><img src="work/zepto-cafe/02-cafe-home.png" alt="Cafe home with the floating menu button" loading="lazy"></figure>
-              <figure class="cs-phone"><img src="work/zepto-cafe/03-menu.png" alt="Menu open with all sections" loading="lazy"></figure>
+              <figure class="cs-phone"><img data-src="work/zepto-cafe/03-menu.png" alt="Menu open with all sections" loading="lazy"></figure>
             </div>
           </div>
         </section>
@@ -4031,8 +4032,8 @@ renderFeatured();
               <p class="cs-p">We tried more than a dozen sheets: sizes and sugar, "complete your dish", add-on lists, price-drop banners, out-of-stock states. What shipped puts discounted add-ons right where you pick your Maggi, with a "price drop unlocked" <span class="e">🔓</span> moment and a tooltip that explains the deal once.</p>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone"><img src="work/zepto-cafe/09-addons.png" alt="Customisation sheet with discounted add-ons" loading="lazy"></figure>
-              <figure class="cs-phone"><img src="work/zepto-cafe/10-addons-tooltip.png" alt="Tooltip explaining exclusive add-on prices" loading="lazy"></figure>
+              <figure class="cs-phone"><img data-src="work/zepto-cafe/09-addons.png" alt="Customisation sheet with discounted add-ons" loading="lazy"></figure>
+              <figure class="cs-phone"><img data-src="work/zepto-cafe/10-addons-tooltip.png" alt="Tooltip explaining exclusive add-on prices" loading="lazy"></figure>
             </div>
           </div>
         </section>
@@ -4052,15 +4053,15 @@ renderFeatured();
               <div class="ck-labels"><span>Result</span><span>What the PM said</span></div>
               <div class="ck-row">
                 <div class="cs-mini"><b>+20%</b><span>add-ons clicked</span></div>
-                <figure class="ck-note"><img src="work/zepto-cafe/impact-slack-1-blur.jpg" alt="" loading="lazy"><figcaption><span>“Add-to-cart with an add-on jumped to 7.52% overnight!”</span><small>PM, Zepto Cafe</small></figcaption></figure>
+                <figure class="ck-note"><img data-src="work/zepto-cafe/impact-slack-1-blur.jpg" alt="" loading="lazy"><figcaption><span>“Add-to-cart with an add-on jumped to 7.52% overnight!”</span><small>PM, Zepto Cafe</small></figcaption></figure>
               </div>
               <div class="ck-row">
                 <div class="cs-mini"><b>+13%</b><span>customisation viewed → order placed</span></div>
-                <figure class="ck-note"><img src="work/zepto-cafe/impact-slack-2-blur.jpg" alt="" loading="lazy"><figcaption><span>“+20% add-ons clicked, +13% more orders. Early results look great!”</span><small>PM, Zepto Cafe</small></figcaption></figure>
+                <figure class="ck-note"><img data-src="work/zepto-cafe/impact-slack-2-blur.jpg" alt="" loading="lazy"><figcaption><span>“+20% add-ons clicked, +13% more orders. Early results look great!”</span><small>PM, Zepto Cafe</small></figcaption></figure>
               </div>
               <div class="ck-row">
                 <div class="cs-mini"><b>189</b><span>combo orders in 12 hours, at a 20% rollout</span></div>
-                <figure class="ck-note"><img src="work/zepto-cafe/impact-slack-3-blur.jpg" alt="" loading="lazy"><figcaption><span>“189 combo orders in 12 hours at just 20%. 1000 at full scale?!”</span><small>PM, Zepto Cafe</small></figcaption></figure>
+                <figure class="ck-note"><img data-src="work/zepto-cafe/impact-slack-3-blur.jpg" alt="" loading="lazy"><figcaption><span>“189 combo orders in 12 hours at just 20%. 1000 at full scale?!”</span><small>PM, Zepto Cafe</small></figcaption></figure>
               </div>
             </div>
           </div>
@@ -4074,10 +4075,10 @@ renderFeatured();
           <div class="cs-card cs-step">
             <div class="cs-step-text"><span class="cs-num">06</span><h3 class="cs-h2">Make it feel alive</h3><p class="cs-p">A cafe changes with the season. Festive takeovers turned the home into an event: Cafe Carnival <span class="e">🎪</span>, Christmas, New Year. Launch moments like a free Vietnamese cold coffee gave people a reason to try Cafe for the first time.</p></div>
             <div class="cs-phones">
-              <figure class="cs-phone"><img src="work/zepto-cafe/e-moment-04.png" alt="Free Vietnamese cold coffee launch" loading="lazy"></figure>
-              <figure class="cs-phone"><img src="work/zepto-cafe/e-moment-01.png" alt="Cafe Carnival takeover" loading="lazy"></figure>
-              <figure class="cs-phone"><img src="work/zepto-cafe/e-moment-02.png" alt="Christmas takeover" loading="lazy"></figure>
-              <figure class="cs-phone"><img src="work/zepto-cafe/e-home-03.png" alt="New Year takeover" loading="lazy"></figure>
+              <figure class="cs-phone"><img data-src="work/zepto-cafe/e-moment-04.png" alt="Free Vietnamese cold coffee launch" loading="lazy"></figure>
+              <figure class="cs-phone"><img data-src="work/zepto-cafe/e-moment-01.png" alt="Cafe Carnival takeover" loading="lazy"></figure>
+              <figure class="cs-phone"><img data-src="work/zepto-cafe/e-moment-02.png" alt="Christmas takeover" loading="lazy"></figure>
+              <figure class="cs-phone"><img data-src="work/zepto-cafe/e-home-03.png" alt="New Year takeover" loading="lazy"></figure>
             </div>
           </div>
         </section>
@@ -4091,10 +4092,10 @@ renderFeatured();
             <div class="cs-step-text"><span class="cs-num">07</span><h3 class="cs-h2">Shop by mood</h3><p class="cs-p">Nobody searches for "beverages". They want something crispy <span class="e">🍿</span> at 1 AM. So the menu is grouped by moments, late night, gourmet, healthy, each with its own look, plans like Bold Brews and Sassy Sweets, and its own deals.</p>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone"><img src="work/zepto-cafe/04-mood-entry.png" alt="Explore by mood tiles" loading="lazy"></figure>
-              <figure class="cs-phone"><img src="work/zepto-cafe/s-cat-01.png" alt="Late night munchies" loading="lazy"></figure>
-              <figure class="cs-phone"><img src="work/zepto-cafe/s-cat-02.png" alt="Gourmet" loading="lazy"></figure>
-              <figure class="cs-phone"><img src="work/zepto-cafe/s-cat-03.png" alt="Healthy" loading="lazy"></figure>
+              <figure class="cs-phone"><img data-src="work/zepto-cafe/04-mood-entry.png" alt="Explore by mood tiles" loading="lazy"></figure>
+              <figure class="cs-phone"><img data-src="work/zepto-cafe/s-cat-01.png" alt="Late night munchies" loading="lazy"></figure>
+              <figure class="cs-phone"><img data-src="work/zepto-cafe/s-cat-02.png" alt="Gourmet" loading="lazy"></figure>
+              <figure class="cs-phone"><img data-src="work/zepto-cafe/s-cat-03.png" alt="Healthy" loading="lazy"></figure>
             </div>
           </div>
         </section>
@@ -4116,7 +4117,7 @@ renderFeatured();
               </div>
             </div>
             <div class="cs-cimpact-proof">
-              <button class="cs-chart cs-chart-lg" type="button" data-full="work/zepto-cafe/impact-mood-overall.png" aria-label="Mood collections funnel, April to June 2025"><img src="work/zepto-cafe/impact-mood-overall.png" alt="" loading="lazy"></button>
+              <button class="cs-chart cs-chart-lg" type="button" data-full="work/zepto-cafe/impact-mood-overall.png" aria-label="Mood collections funnel, April to June 2025"><img data-src="work/zepto-cafe/impact-mood-overall.png" alt="" loading="lazy"></button>
             </div>
           </div>
         </section>
@@ -4130,12 +4131,12 @@ renderFeatured();
             <div>
               <h3 class="cs-h2">What changed</h3>
               <div class="cs-impact-grid cs-impact-6">
-                <div><img class="cs-ill" src="work/zepto-cafe/fluent/store.png" alt="" loading="lazy"><b>40 → 650</b><span>Cafe stores, from launch to today</span></div>
-                <div><img class="cs-ill" src="work/zepto-cafe/fluent/moon.png" alt="" loading="lazy"><b>60K</b><span>orders straight from mood collections in their first two months</span></div>
-                <div><img class="cs-ill" src="work/zepto-cafe/fluent/cart.png" alt="" loading="lazy"><b>1 in 3</b><span>people who tapped a mood added something to their cart</span></div>
-                <div><img class="cs-ill" src="work/zepto-cafe/fluent/drink.png" alt="" loading="lazy"><b>+20%</b><span>more add-ons picked with the new customisation sheet</span></div>
-                <div><img class="cs-ill" src="work/zepto-cafe/fluent/chart.png" alt="" loading="lazy"><b>+13%</b><span>more people went from customising to ordering</span></div>
-                <div><img class="cs-ill" src="work/zepto-cafe/fluent/plate.png" alt="" loading="lazy"><b>189</b><span>combo orders in the first 12 hours, with only a fifth of users seeing it</span></div>
+                <div><img class="cs-ill" data-src="work/zepto-cafe/fluent/store.png" alt="" loading="lazy"><b>40 → 650</b><span>Cafe stores, from launch to today</span></div>
+                <div><img class="cs-ill" data-src="work/zepto-cafe/fluent/moon.png" alt="" loading="lazy"><b>60K</b><span>orders straight from mood collections in their first two months</span></div>
+                <div><img class="cs-ill" data-src="work/zepto-cafe/fluent/cart.png" alt="" loading="lazy"><b>1 in 3</b><span>people who tapped a mood added something to their cart</span></div>
+                <div><img class="cs-ill" data-src="work/zepto-cafe/fluent/drink.png" alt="" loading="lazy"><b>+20%</b><span>more add-ons picked with the new customisation sheet</span></div>
+                <div><img class="cs-ill" data-src="work/zepto-cafe/fluent/chart.png" alt="" loading="lazy"><b>+13%</b><span>more people went from customising to ordering</span></div>
+                <div><img class="cs-ill" data-src="work/zepto-cafe/fluent/plate.png" alt="" loading="lazy"><b>189</b><span>combo orders in the first 12 hours, with only a fifth of users seeing it</span></div>
               </div>
             </div>
             <p class="cs-foot">Mood numbers from April 12 to June 11, 2025. Customisation numbers from an A/B test against the old design.</p>
@@ -4225,7 +4226,7 @@ renderFeatured();
               </dl>
             </div>
             <div class="cs-hero-shots" aria-hidden="true">
-              <figure class="cs-phone sq"><video src="work/tipping-widget/hero.mp4#t=0.1" muted loop playsinline preload="metadata"></video></figure>
+              <figure class="cs-phone sq"><video src="work/tipping-widget/hero.mp4#t=0.1" muted loop playsinline preload="none"></video></figure>
             </div>
           </div>
         </section>
@@ -4244,9 +4245,9 @@ renderFeatured();
               </div>
             </div>
             <div class="cs-stats">
-              <div class="cs-stat"><img class="cs-ill" src="work/zepto-cafe/fluent/stopwatch.png" alt="" loading="lazy"><b>4 days</b><span>from idea to handoff</span></div>
-              <div class="cs-stat"><img class="cs-ill" src="work/zepto-cafe/fluent/palette.png" alt="" loading="lazy"><b>64 px</b><span>to tell each story</span></div>
-              <div class="cs-stat"><img class="cs-ill" src="work/zepto-cafe/fluent/eyes.png" alt="" loading="lazy"><b>3 to 10 s</b><span>people spend on this widget</span></div>
+              <div class="cs-stat"><img class="cs-ill" data-src="work/zepto-cafe/fluent/stopwatch.png" alt="" loading="lazy"><b>4 days</b><span>from idea to handoff</span></div>
+              <div class="cs-stat"><img class="cs-ill" data-src="work/zepto-cafe/fluent/palette.png" alt="" loading="lazy"><b>64 px</b><span>to tell each story</span></div>
+              <div class="cs-stat"><img class="cs-ill" data-src="work/zepto-cafe/fluent/eyes.png" alt="" loading="lazy"><b>3 to 10 s</b><span>people spend on this widget</span></div>
             </div>
           </div>
         </section>
@@ -4262,7 +4263,7 @@ renderFeatured();
               <p class="cs-p">The answers were very similar. Rain, festivals, long distances, no lift. People tip when they can <em>see</em> the effort.</p>
             </div>
             <div class="cs-wide-pic">
-              <button class="cs-proof-img" type="button" data-full="work/tipping-widget/why-people-tip.png" aria-label="What people told me about tipping"><img src="work/tipping-widget/why-people-tip.png" alt="" loading="lazy"></button>
+              <button class="cs-proof-img" type="button" data-full="work/tipping-widget/why-people-tip.png" aria-label="What people told me about tipping"><img data-src="work/tipping-widget/why-people-tip.png" alt="" loading="lazy"></button>
             </div>
           </div>
         </section>
@@ -4276,9 +4277,9 @@ renderFeatured();
             <span class="cs-num">02</span>
             <h3 class="cs-h2">A few things partners deal with daily</h3>
             <div class="cs-ideas-row">
-              <div class="cs-idea"><small>No lift, fourth floor</small><b>Climbing tall buildings</b><img class="a" src="work/tipping-widget/e-building.png" alt="" loading="lazy"></div>
-              <div class="cs-idea"><small>Wet roads, still on time</small><b>Braving the rain</b><img class="a" src="work/tipping-widget/e-rain.png" alt="" loading="lazy"></div>
-              <div class="cs-idea"><small>Water cans, big grocery runs</small><b>Carrying heavy loads</b><img class="a" src="work/tipping-widget/e-tired.png" alt="" loading="lazy"></div>
+              <div class="cs-idea"><small>No lift, fourth floor</small><b>Climbing tall buildings</b><img class="a" data-src="work/tipping-widget/e-building.png" alt="" loading="lazy"></div>
+              <div class="cs-idea"><small>Wet roads, still on time</small><b>Braving the rain</b><img class="a" data-src="work/tipping-widget/e-rain.png" alt="" loading="lazy"></div>
+              <div class="cs-idea"><small>Water cans, big grocery runs</small><b>Carrying heavy loads</b><img class="a" data-src="work/tipping-widget/e-tired.png" alt="" loading="lazy"></div>
             </div>
           </div>
         </section>
@@ -4294,10 +4295,10 @@ renderFeatured();
               <p class="cs-p">Simple shapes, clean forms, and just enough detail to say "this isn't easy", without making anyone feel guilty.</p>
             </div>
             <div class="cs-tiles">
-              <figure class="cs-tile big"><img src="work/tipping-widget/ill-building.png" alt="Partner looking up at a tall building" loading="lazy"></figure>
+              <figure class="cs-tile big"><img data-src="work/tipping-widget/ill-building.png" alt="Partner looking up at a tall building" loading="lazy"></figure>
               <div class="cs-tiles-col">
-                <figure class="cs-tile"><img src="work/tipping-widget/ill-stairs.png" alt="Partner climbing stairs" loading="lazy"></figure>
-                <figure class="cs-tile"><img src="work/tipping-widget/ill-rain.png" alt="Partner riding a scooter in the rain" loading="lazy"></figure>
+                <figure class="cs-tile"><img data-src="work/tipping-widget/ill-stairs.png" alt="Partner climbing stairs" loading="lazy"></figure>
+                <figure class="cs-tile"><img data-src="work/tipping-widget/ill-rain.png" alt="Partner riding a scooter in the rain" loading="lazy"></figure>
               </div>
             </div>
           </div>
@@ -4314,7 +4315,7 @@ renderFeatured();
               <p class="cs-p">A tired leg, one more step, and the quiet message: "this isn't always easy."</p>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone sq cs-anim"><div class="cs-anim-clip"><video src="work/tipping-widget/micro-animation.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="Animated illustrations of a partner's day"></video></div></figure>
+              <figure class="cs-phone sq cs-anim"><div class="cs-anim-clip"><video src="work/tipping-widget/micro-animation.mp4#t=0.1" muted loop playsinline preload="none" aria-label="Animated illustrations of a partner's day"></video></div></figure>
             </div>
           </div>
         </section>
@@ -4330,7 +4331,7 @@ renderFeatured();
               <p class="cs-p">No guilt trip, no big banner. Just a small, kind nudge at the right moment.</p>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone sq"><video src="work/tipping-widget/in-checkout.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="The tipping widget inside the checkout"></video></figure>
+              <figure class="cs-phone sq"><video src="work/tipping-widget/in-checkout.mp4#t=0.1" muted loop playsinline preload="none" aria-label="The tipping widget inside the checkout"></video></figure>
             </div>
           </div>
         </section>
@@ -4344,9 +4345,9 @@ renderFeatured();
             <div>
               <h3 class="cs-h2">What changed</h3>
               <div class="cs-impact-grid">
-                <div><img class="cs-ill" src="work/tipping-widget/e-happy.png" alt="" loading="lazy"><b>+3%</b><span>more people tipped, taking the tip rate to 5.2%</span></div>
-                <div><img class="cs-ill" src="work/tipping-widget/e-money.png" alt="" loading="lazy"><b>~₹820</b><span>extra a week for delivery partners</span></div>
-                <div style="grid-column: 1 / -1"><img class="cs-ill" src="work/tipping-widget/e-handshake.png" alt="" loading="lazy"><b>Closer</b><span>People said they felt more connected to the person bringing their order. Some started tipping more than they used to.</span></div>
+                <div><img class="cs-ill" data-src="work/tipping-widget/e-happy.png" alt="" loading="lazy"><b>+3%</b><span>more people tipped, taking the tip rate to 5.2%</span></div>
+                <div><img class="cs-ill" data-src="work/tipping-widget/e-money.png" alt="" loading="lazy"><b>~₹820</b><span>extra a week for delivery partners</span></div>
+                <div style="grid-column: 1 / -1"><img class="cs-ill" data-src="work/tipping-widget/e-handshake.png" alt="" loading="lazy"><b>Closer</b><span>People said they felt more connected to the person bringing their order. Some started tipping more than they used to.</span></div>
               </div>
             </div>
             <p class="cs-foot">Tip numbers compared with the old widget.</p>
@@ -4364,8 +4365,8 @@ renderFeatured();
               <p class="cs-p">People shared it, LottieFiles loved it, and folks reminded each other to tip on rainy days <span class="e">🌧️</span>.</p>
             </div>
             <div class="cs-reacts">
-              <div class="cs-reacts-col"><button class="cs-thumb" type="button" data-full="work/tipping-widget/reaction-04.png" aria-label="A post sharing the widget"><img src="work/tipping-widget/reaction-04.png" alt="" loading="lazy"></button><button class="cs-thumb" type="button" data-full="work/tipping-widget/reaction-03.png" aria-label="It made me tip 50 instead of 30"><img src="work/tipping-widget/reaction-03.png" alt="" loading="lazy"></button></div>
-              <div class="cs-reacts-col"><button class="cs-thumb" type="button" data-full="work/tipping-widget/reaction-05.png" aria-label="A LinkedIn post about the widget"><img src="work/tipping-widget/reaction-05.png" alt="" loading="lazy"></button><button class="cs-thumb" type="button" data-full="work/tipping-widget/reaction-01.png" aria-label="Always tip on a rainy day"><img src="work/tipping-widget/reaction-01.png" alt="" loading="lazy"></button><button class="cs-thumb" type="button" data-full="work/tipping-widget/reaction-02.png" aria-label="LottieFiles reacted"><img src="work/tipping-widget/reaction-02.png" alt="" loading="lazy"></button><button class="cs-thumb" type="button" data-full="work/tipping-widget/reaction-06.png" aria-label="I could stare at this all day"><img src="work/tipping-widget/reaction-06.png" alt="" loading="lazy"></button><button class="cs-thumb" type="button" data-full="work/tipping-widget/reaction-07.png" aria-label="Beautiful storytelling"><img src="work/tipping-widget/reaction-07.png" alt="" loading="lazy"></button></div>
+              <div class="cs-reacts-col"><button class="cs-thumb" type="button" data-full="work/tipping-widget/reaction-04.png" aria-label="A post sharing the widget"><img data-src="work/tipping-widget/reaction-04.png" alt="" loading="lazy"></button><button class="cs-thumb" type="button" data-full="work/tipping-widget/reaction-03.png" aria-label="It made me tip 50 instead of 30"><img data-src="work/tipping-widget/reaction-03.png" alt="" loading="lazy"></button></div>
+              <div class="cs-reacts-col"><button class="cs-thumb" type="button" data-full="work/tipping-widget/reaction-05.png" aria-label="A LinkedIn post about the widget"><img data-src="work/tipping-widget/reaction-05.png" alt="" loading="lazy"></button><button class="cs-thumb" type="button" data-full="work/tipping-widget/reaction-01.png" aria-label="Always tip on a rainy day"><img data-src="work/tipping-widget/reaction-01.png" alt="" loading="lazy"></button><button class="cs-thumb" type="button" data-full="work/tipping-widget/reaction-02.png" aria-label="LottieFiles reacted"><img data-src="work/tipping-widget/reaction-02.png" alt="" loading="lazy"></button><button class="cs-thumb" type="button" data-full="work/tipping-widget/reaction-06.png" aria-label="I could stare at this all day"><img data-src="work/tipping-widget/reaction-06.png" alt="" loading="lazy"></button><button class="cs-thumb" type="button" data-full="work/tipping-widget/reaction-07.png" aria-label="Beautiful storytelling"><img data-src="work/tipping-widget/reaction-07.png" alt="" loading="lazy"></button></div>
             </div>
           </div>
         </section>
@@ -4376,7 +4377,7 @@ renderFeatured();
         <section class="cs-frame">
           <span class="cs-frame-name">End</span>
           <div class="cs-card cs-end" style="position:relative">
-            <img class="cs-ill" src="work/tipping-widget/partner-sticker.png" alt="" loading="lazy" style="top:32px;right:32px;width:88px;height:88px">
+            <img class="cs-ill" data-src="work/tipping-widget/partner-sticker.png" alt="" loading="lazy" style="top:32px;right:32px;width:88px;height:88px">
             <span class="cs-num">Behind the scenes</span>
             <h3 class="cs-h2">What I learned</h3>
             <div class="cs-notes">
@@ -4444,7 +4445,7 @@ renderFeatured();
               </dl>
             </div>
             <div class="cs-hero-shots" aria-hidden="true">
-              <figure class="cs-phone ot-hero"><img src="work/order-tracking/state-way.png" alt=""><div class="cs-over ot"><div class="cs-lottie" data-lottie="work/order-tracking/l-way.json"></div></div></figure>
+              <figure class="cs-phone ot-hero"><img loading="lazy" decoding="async" data-src="work/order-tracking/state-way.png" alt=""><div class="cs-over ot"><div class="cs-lottie" data-lottie="work/order-tracking/l-way.json"></div></div></figure>
             </div>
           </div>
         </section>
@@ -4463,9 +4464,9 @@ renderFeatured();
               </div>
             </div>
             <div class="cs-stats">
-              <div class="cs-stat"><img class="cs-ill" src="work/zepto-cafe/fluent/package.png" alt="" loading="lazy"><b>1 → many</b><span>shipments in a single order</span></div>
-              <div class="cs-stat"><img class="cs-ill" src="work/zepto-cafe/fluent/stopwatch.png" alt="" loading="lazy"><b>4 days</b><span>from first sketch to handoff</span></div>
-              <div class="cs-stat"><img class="cs-ill" src="work/zepto-cafe/fluent/eyes.png" alt="" loading="lazy"><b>1 question</b><span>"when will it get here?"</span></div>
+              <div class="cs-stat"><img class="cs-ill" data-src="work/zepto-cafe/fluent/package.png" alt="" loading="lazy"><b>1 → many</b><span>shipments in a single order</span></div>
+              <div class="cs-stat"><img class="cs-ill" data-src="work/zepto-cafe/fluent/stopwatch.png" alt="" loading="lazy"><b>4 days</b><span>from first sketch to handoff</span></div>
+              <div class="cs-stat"><img class="cs-ill" data-src="work/zepto-cafe/fluent/eyes.png" alt="" loading="lazy"><b>1 question</b><span>"when will it get here?"</span></div>
             </div>
           </div>
         </section>
@@ -4481,9 +4482,9 @@ renderFeatured();
             </div>
             <div class="cs-ba">
               <div class="cs-ba-col">
-                <figure class="cs-phone"><img src="work/order-tracking/old.png" alt="The old dark order tracking page" loading="lazy"><figcaption>Before</figcaption></figure>
+                <figure class="cs-phone"><img data-src="work/order-tracking/old.png" alt="The old dark order tracking page" loading="lazy"><figcaption>Before</figcaption></figure>
                 <div class="cs-ba-list">
-                  <h4><img src="work/order-tracking/e-cross.png" alt="">What hurt</h4>
+                  <h4><img loading="lazy" decoding="async" data-src="work/order-tracking/e-cross.png" alt="">What hurt</h4>
                   <p><b>Hierarchy.</b> Timer, avatar and banners all feel equally loud.</p>
                   <p><b>Clutter.</b> Lots of noise makes it hard to focus on the status.</p>
                   <p><b>Multiple shipments</b> would be overwhelming here.</p>
@@ -4505,11 +4506,11 @@ renderFeatured();
               <p class="cs-p">The rule I landed on: the time and the status go on top, big and bold. Everything else supports them.</p>
             </div>
             <div class="cs-cards">
-              <button class="cs-thumb" type="button" data-full="work/order-tracking/eta-01.png" aria-label="ETA card with delivery partner"><span class="cs-tag">Exploration 01</span><img src="work/order-tracking/eta-01.png" alt="" loading="lazy"></button>
-              <button class="cs-thumb" type="button" data-full="work/order-tracking/eta-02.png" aria-label="ETA card with packing status"><span class="cs-tag">Exploration 02</span><img src="work/order-tracking/eta-02.png" alt="" loading="lazy"></button>
-              <button class="cs-thumb" type="button" data-full="work/order-tracking/eta-04.png" aria-label="ETA card with an illustration"><span class="cs-tag">Exploration 03</span><img src="work/order-tracking/eta-04.png" alt="" loading="lazy"></button>
-              <button class="cs-thumb" type="button" data-full="work/order-tracking/eta-05.png" aria-label="ETA card with an early badge"><span class="cs-tag">Exploration 04</span><img src="work/order-tracking/eta-05.png" alt="" loading="lazy"></button>
-              <button class="cs-thumb" type="button" data-full="work/order-tracking/eta-03.png" aria-label="Dark ETA card"><span class="cs-tag">Exploration 05</span><img src="work/order-tracking/eta-03.png" alt="" loading="lazy"></button>
+              <button class="cs-thumb" type="button" data-full="work/order-tracking/eta-01.png" aria-label="ETA card with delivery partner"><span class="cs-tag">Exploration 01</span><img data-src="work/order-tracking/eta-01.png" alt="" loading="lazy"></button>
+              <button class="cs-thumb" type="button" data-full="work/order-tracking/eta-02.png" aria-label="ETA card with packing status"><span class="cs-tag">Exploration 02</span><img data-src="work/order-tracking/eta-02.png" alt="" loading="lazy"></button>
+              <button class="cs-thumb" type="button" data-full="work/order-tracking/eta-04.png" aria-label="ETA card with an illustration"><span class="cs-tag">Exploration 03</span><img data-src="work/order-tracking/eta-04.png" alt="" loading="lazy"></button>
+              <button class="cs-thumb" type="button" data-full="work/order-tracking/eta-05.png" aria-label="ETA card with an early badge"><span class="cs-tag">Exploration 04</span><img data-src="work/order-tracking/eta-05.png" alt="" loading="lazy"></button>
+              <button class="cs-thumb" type="button" data-full="work/order-tracking/eta-03.png" aria-label="Dark ETA card"><span class="cs-tag">Exploration 05</span><img data-src="work/order-tracking/eta-03.png" alt="" loading="lazy"></button>
             </div>
           </div>
         </section>
@@ -4525,9 +4526,9 @@ renderFeatured();
               <p class="cs-p">Cards won. Each shipment gets its own card, and the next one peeks in, so you know there's more without being told.</p>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone"><img src="work/order-tracking/ship-01.png" alt="Shipments as tabs" loading="lazy"><figcaption>Exploration 01 · Tabs</figcaption></figure>
-              <figure class="cs-phone"><img src="work/order-tracking/ship-02.png" alt="Shipments as pills" loading="lazy"><figcaption>Exploration 02 · Pills</figcaption></figure>
-              <figure class="cs-phone"><img src="work/order-tracking/ship-03.png" alt="Shipments as dark peeking cards" loading="lazy"><figcaption>Exploration 03 · Peeking cards</figcaption></figure>
+              <figure class="cs-phone"><img data-src="work/order-tracking/ship-01.png" alt="Shipments as tabs" loading="lazy"><figcaption>Exploration 01 · Tabs</figcaption></figure>
+              <figure class="cs-phone"><img data-src="work/order-tracking/ship-02.png" alt="Shipments as pills" loading="lazy"><figcaption>Exploration 02 · Pills</figcaption></figure>
+              <figure class="cs-phone"><img data-src="work/order-tracking/ship-03.png" alt="Shipments as dark peeking cards" loading="lazy"><figcaption>Exploration 03 · Peeking cards</figcaption></figure>
             </div>
           </div>
         </section>
@@ -4543,9 +4544,9 @@ renderFeatured();
             </div>
             <div class="cs-ba">
               <div class="cs-ba-col">
-                <figure class="cs-phone"><img src="work/order-tracking/new.png" alt="The new order tracking page" loading="lazy"><figcaption>After</figcaption></figure>
+                <figure class="cs-phone"><img data-src="work/order-tracking/new.png" alt="The new order tracking page" loading="lazy"><figcaption>After</figcaption></figure>
                 <div class="cs-ba-list">
-                  <h4><img src="work/order-tracking/e-check.png" alt="">What changed</h4>
+                  <h4><img loading="lazy" decoding="async" data-src="work/order-tracking/e-check.png" alt="">What changed</h4>
                   <p><b>Clear hierarchy.</b> Time and status are bold and separated cleanly.</p>
                   <p><b>A message from your partner</b> shows up only when it matters, and makes it feel human.</p>
                   <p><b>A calmer tone.</b> Flatter illustrations and more white space.</p>
@@ -4567,11 +4568,11 @@ renderFeatured();
               <p class="cs-p">They pack your bag, hold a leaf over their heads in the rain, spot your building, and do a little dance at your door.</p>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone"><img src="work/order-tracking/state-packed.png" alt="Order getting packed" loading="lazy"><div class="cs-over ot"><div class="cs-lottie" data-lottie="work/order-tracking/l-packed.json"></div></div><figcaption>Packing</figcaption></figure>
-              <figure class="cs-phone"><img src="work/order-tracking/state-rain.png" alt="Slight delay due to rain" loading="lazy"><div class="cs-over ot"><div class="cs-lottie" data-lottie="work/order-tracking/l-rain.json"></div></div><figcaption>Rain delay</figcaption></figure>
-              <figure class="cs-phone"><img src="work/order-tracking/state-way.png" alt="Order on the way" loading="lazy"><div class="cs-over ot"><div class="cs-lottie" data-lottie="work/order-tracking/l-way.json"></div></div><figcaption>On the way</figcaption></figure>
-              <figure class="cs-phone"><img src="work/order-tracking/state-arrived.png" alt="Partner arrived" loading="lazy"><div class="cs-over ot"><div class="cs-lottie" data-lottie="work/order-tracking/l-arrived.json"></div></div><figcaption>Arrived</figcaption></figure>
-              <figure class="cs-phone"><img src="work/order-tracking/state-delivered.png" alt="Order delivered" loading="lazy"><div class="cs-over ot"><div class="cs-lottie" data-lottie="work/order-tracking/l-delivered.json"></div></div><figcaption>Delivered</figcaption></figure>
+              <figure class="cs-phone"><img data-src="work/order-tracking/state-packed.png" alt="Order getting packed" loading="lazy"><div class="cs-over ot"><div class="cs-lottie" data-lottie="work/order-tracking/l-packed.json"></div></div><figcaption>Packing</figcaption></figure>
+              <figure class="cs-phone"><img data-src="work/order-tracking/state-rain.png" alt="Slight delay due to rain" loading="lazy"><div class="cs-over ot"><div class="cs-lottie" data-lottie="work/order-tracking/l-rain.json"></div></div><figcaption>Rain delay</figcaption></figure>
+              <figure class="cs-phone"><img data-src="work/order-tracking/state-way.png" alt="Order on the way" loading="lazy"><div class="cs-over ot"><div class="cs-lottie" data-lottie="work/order-tracking/l-way.json"></div></div><figcaption>On the way</figcaption></figure>
+              <figure class="cs-phone"><img data-src="work/order-tracking/state-arrived.png" alt="Partner arrived" loading="lazy"><div class="cs-over ot"><div class="cs-lottie" data-lottie="work/order-tracking/l-arrived.json"></div></div><figcaption>Arrived</figcaption></figure>
+              <figure class="cs-phone"><img data-src="work/order-tracking/state-delivered.png" alt="Order delivered" loading="lazy"><div class="cs-over ot"><div class="cs-lottie" data-lottie="work/order-tracking/l-delivered.json"></div></div><figcaption>Delivered</figcaption></figure>
             </div>
           </div>
         </section>
@@ -4587,7 +4588,7 @@ renderFeatured();
               <p class="cs-p">The gang still shows up, a little sad, with a clear line on what happened. Bad news, said calmly.</p>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone"><img src="work/order-tracking/state-cancelled.png" alt="Shipment cancelled" loading="lazy"><figcaption>Cancelled</figcaption></figure>
+              <figure class="cs-phone"><img data-src="work/order-tracking/state-cancelled.png" alt="Shipment cancelled" loading="lazy"><figcaption>Cancelled</figcaption></figure>
             </div>
           </div>
         </section>
@@ -4603,7 +4604,7 @@ renderFeatured();
               <p class="cs-p">One person said it reminded them of the OG Dunzo tracking page. Fun fact: I worked on that one too <span class="e">😄</span>.</p>
             </div>
             <div class="cs-wide-pic">
-              <button class="cs-proof-img" type="button" data-full="work/order-tracking/reactions-dark.png" aria-label="Posts reacting to the new tracking page"><img src="work/order-tracking/reactions-dark.png" alt="" loading="lazy"></button>
+              <button class="cs-proof-img" type="button" data-full="work/order-tracking/reactions-dark.png" aria-label="Posts reacting to the new tracking page"><img data-src="work/order-tracking/reactions-dark.png" alt="" loading="lazy"></button>
             </div>
           </div>
         </section>
@@ -4682,9 +4683,9 @@ renderFeatured();
               </dl>
             </div>
             <div class="cs-hero-shots" aria-hidden="true">
-              <figure class="cs-phone r37"><img src="work/dunzo/address.png" alt=""><div class="cs-over" style="left:4%;top:51%;width:92%;aspect-ratio:857/378"><video src="work/dunzo/address.mp4#t=0.1" muted loop playsinline preload="metadata"></video></div></figure>
-              <figure class="cs-phone r916"><img src="work/dunzo/onb-01.png" alt=""><div class="cs-over dz-onb"><video src="work/dunzo/onb-01.mp4#t=0.1" muted loop playsinline preload="metadata"></video></div></figure>
-              <figure class="cs-phone r36"><img src="work/dunzo/peak.png" alt=""><div class="cs-over dz-peak"><video src="work/dunzo/peak.mp4#t=0.1" muted loop playsinline preload="metadata"></video></div></figure>
+              <figure class="cs-phone r37"><img loading="lazy" decoding="async" data-src="work/dunzo/address.png" alt=""><div class="cs-over" style="left:4%;top:51%;width:92%;aspect-ratio:857/378"><video src="work/dunzo/address.mp4#t=0.1" muted loop playsinline preload="none"></video></div></figure>
+              <figure class="cs-phone r916"><img loading="lazy" decoding="async" data-src="work/dunzo/onb-01.png" alt=""><div class="cs-over dz-onb"><video src="work/dunzo/onb-01.mp4#t=0.1" muted loop playsinline preload="none"></video></div></figure>
+              <figure class="cs-phone r36"><img loading="lazy" decoding="async" data-src="work/dunzo/peak.png" alt=""><div class="cs-over dz-peak"><video src="work/dunzo/peak.mp4#t=0.1" muted loop playsinline preload="none"></video></div></figure>
             </div>
           </div>
         </section>
@@ -4704,9 +4705,9 @@ renderFeatured();
               </div>
             </div>
             <div class="cs-stats">
-              <div class="cs-stat"><img class="cs-ill" src="work/zepto-cafe/fluent/palette.png" alt="" loading="lazy"><b>3 flows</b><span>one illustration style</span></div>
-              <div class="cs-stat"><img class="cs-ill" src="work/zepto-cafe/fluent/film.png" alt="" loading="lazy"><b>Animated</b><span>every state, not just the hero</span></div>
-              <div class="cs-stat"><img class="cs-ill" src="work/zepto-cafe/fluent/heart.png" alt="" loading="lazy"><b>1 mascot</b><span>to guide people through it</span></div>
+              <div class="cs-stat"><img class="cs-ill" data-src="work/zepto-cafe/fluent/palette.png" alt="" loading="lazy"><b>3 flows</b><span>one illustration style</span></div>
+              <div class="cs-stat"><img class="cs-ill" data-src="work/zepto-cafe/fluent/film.png" alt="" loading="lazy"><b>Animated</b><span>every state, not just the hero</span></div>
+              <div class="cs-stat"><img class="cs-ill" data-src="work/zepto-cafe/fluent/heart.png" alt="" loading="lazy"><b>1 mascot</b><span>to guide people through it</span></div>
             </div>
           </div>
         </section>
@@ -4722,9 +4723,9 @@ renderFeatured();
               <p class="cs-p">Our shopkeeper character holds up her phone while you type your number, waves while you wait for the OTP, and welcomes you in like a regular <span class="e">👋</span>. The animations are subtle, so they guide you without getting in the way.</p>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone r916"><img src="work/dunzo/onb-01.png" alt="Verify your phone number" loading="lazy"><div class="cs-over dz-onb"><video src="work/dunzo/onb-01.mp4#t=0.1" muted loop playsinline preload="metadata"></video></div><figcaption>Your number</figcaption></figure>
-              <figure class="cs-phone r916"><img src="work/dunzo/onb-02.png" alt="Enter the OTP" loading="lazy"><div class="cs-over dz-onb"><video src="work/dunzo/onb-02.mp4#t=0.1" muted loop playsinline preload="metadata"></video></div><figcaption>The OTP</figcaption></figure>
-              <figure class="cs-phone r916"><img src="work/dunzo/onb-03.png" alt="Welcome to the store" loading="lazy"><div class="cs-over dz-onb3"><video src="work/dunzo/onb-03.mp4#t=0.1" muted loop playsinline preload="metadata"></video></div><figcaption>You're in</figcaption></figure>
+              <figure class="cs-phone r916"><img data-src="work/dunzo/onb-01.png" alt="Verify your phone number" loading="lazy"><div class="cs-over dz-onb"><video src="work/dunzo/onb-01.mp4#t=0.1" muted loop playsinline preload="none"></video></div><figcaption>Your number</figcaption></figure>
+              <figure class="cs-phone r916"><img data-src="work/dunzo/onb-02.png" alt="Enter the OTP" loading="lazy"><div class="cs-over dz-onb"><video src="work/dunzo/onb-02.mp4#t=0.1" muted loop playsinline preload="none"></video></div><figcaption>The OTP</figcaption></figure>
+              <figure class="cs-phone r916"><img data-src="work/dunzo/onb-03.png" alt="Welcome to the store" loading="lazy"><div class="cs-over dz-onb3"><video src="work/dunzo/onb-03.mp4#t=0.1" muted loop playsinline preload="none"></video></div><figcaption>You're in</figcaption></figure>
             </div>
           </div>
         </section>
@@ -4741,7 +4742,7 @@ renderFeatured();
               <p class="cs-p">Not scary, just hard to ignore.</p>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone r37"><img src="work/dunzo/address.png" alt="Confirm order with an address check banner" loading="lazy"><div class="cs-over" style="left:4%;top:51%;width:92%;aspect-ratio:857/378"><video src="work/dunzo/address.mp4#t=0.1" muted loop playsinline preload="metadata"></video></div></figure>
+              <figure class="cs-phone r37"><img data-src="work/dunzo/address.png" alt="Confirm order with an address check banner" loading="lazy"><div class="cs-over" style="left:4%;top:51%;width:92%;aspect-ratio:857/378"><video src="work/dunzo/address.mp4#t=0.1" muted loop playsinline preload="none"></video></div></figure>
             </div>
           </div>
         </section>
@@ -4757,7 +4758,7 @@ renderFeatured();
               <p class="cs-p">So I gave the wait a face. The shopkeeper is busy packing orders, one by one. You know what's happening, you know you're next, and somehow the wait feels shorter.</p>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone r36"><img src="work/dunzo/peak.png" alt="Waiting for the store to accept" loading="lazy"><div class="cs-over dz-peak"><video src="work/dunzo/peak.mp4#t=0.1" muted loop playsinline preload="metadata"></video></div></figure>
+              <figure class="cs-phone r36"><img data-src="work/dunzo/peak.png" alt="Waiting for the store to accept" loading="lazy"><div class="cs-over dz-peak"><video src="work/dunzo/peak.mp4#t=0.1" muted loop playsinline preload="none"></video></div></figure>
             </div>
           </div>
         </section>
@@ -4773,7 +4774,7 @@ renderFeatured();
               <p class="cs-p">"Better saaf than sorry", "Come on yaar", "Adi poli!". Little things people actually say <span class="e">🎉</span>.</p>
             </div>
             <div class="cs-wide-pic">
-              <button class="cs-proof-img" type="button" data-full="work/dunzo/stickers.png" aria-label="Dunzo sticker pack"><img src="work/dunzo/stickers.png" alt="" loading="lazy"></button>
+              <button class="cs-proof-img" type="button" data-full="work/dunzo/stickers.png" aria-label="Dunzo sticker pack"><img data-src="work/dunzo/stickers.png" alt="" loading="lazy"></button>
             </div>
           </div>
         </section>
@@ -4792,7 +4793,7 @@ renderFeatured();
                 </a>
               </div>
             </div>
-            <div class="dz-gifs"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/6552ca129978385.617a69f218b06.gif" alt="" loading="lazy" referrerpolicy="no-referrer"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/8efff5129978385.617a68fddbe48.gif" alt="" loading="lazy" referrerpolicy="no-referrer"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/c2dafc129978385.617a68fe4a302.gif" alt="" loading="lazy" referrerpolicy="no-referrer"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/6a241e129978385.6177a0a32b104.gif" alt="" loading="lazy" referrerpolicy="no-referrer"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/5831da129978385.617a8fd1383f1.gif" alt="" loading="lazy" referrerpolicy="no-referrer"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/687836129978385.617a8fd1916b9.gif" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
+            <div class="dz-gifs"><img data-src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/6552ca129978385.617a69f218b06.gif" alt="" loading="lazy" referrerpolicy="no-referrer"><img data-src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/8efff5129978385.617a68fddbe48.gif" alt="" loading="lazy" referrerpolicy="no-referrer"><img data-src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/c2dafc129978385.617a68fe4a302.gif" alt="" loading="lazy" referrerpolicy="no-referrer"><img data-src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/6a241e129978385.6177a0a32b104.gif" alt="" loading="lazy" referrerpolicy="no-referrer"><img data-src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/5831da129978385.617a8fd1383f1.gif" alt="" loading="lazy" referrerpolicy="no-referrer"><img data-src="https://mir-s3-cdn-cf.behance.net/project_modules/disp/687836129978385.617a8fd1916b9.gif" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
           </div>
         </section>
 
@@ -4867,9 +4868,9 @@ renderFeatured();
               </dl>
             </div>
             <div class="cs-hero-shots" aria-hidden="true">
-              <figure class="cs-phone rgenie"><video src="work/swiggy-visuals/genie-01.mp4#t=0.1" muted loop playsinline preload="metadata"></video></figure>
-              <figure class="cs-phone r9208"><img src="work/swiggy-visuals/landmark.png" alt=""><div class="cs-over sw-land"><div class="cs-lottie" data-lottie="work/swiggy-visuals/l/landmark-scooter.json"></div></div></figure>
-              <figure class="cs-phone r9195"><video src="work/swiggy-visuals/toggle-02.mp4#t=0.1" muted loop playsinline preload="metadata"></video></figure>
+              <figure class="cs-phone rgenie"><video src="work/swiggy-visuals/genie-01.mp4#t=0.1" muted loop playsinline preload="none"></video></figure>
+              <figure class="cs-phone r9208"><img loading="lazy" decoding="async" data-src="work/swiggy-visuals/landmark.png" alt=""><div class="cs-over sw-land"><div class="cs-lottie" data-lottie="work/swiggy-visuals/l/landmark-scooter.json"></div></div></figure>
+              <figure class="cs-phone r9195"><video src="work/swiggy-visuals/toggle-02.mp4#t=0.1" muted loop playsinline preload="none"></video></figure>
             </div>
           </div>
         </section>
@@ -4912,7 +4913,7 @@ renderFeatured();
               <p class="cs-p">Same offers, same spots on the page. The only change was that they moved.</p>
             </div>
             <div class="cs-big">
-              <img src="work/zepto-cafe/fluent/chart-up.png" alt="" loading="lazy">
+              <img data-src="work/zepto-cafe/fluent/chart-up.png" alt="" loading="lazy">
               <b>+4 to 7%</b>
               <span>higher click-through on animated banners and tiles</span>
             </div>
@@ -4935,9 +4936,9 @@ renderFeatured();
               </div>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone rgenie"><video src="work/swiggy-visuals/genie-01.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="Looking for a delivery partner"></video><figcaption>Looking for a partner</figcaption></figure>
-              <figure class="cs-phone rgenie"><video src="work/swiggy-visuals/genie-03.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="Partner arrived at the pickup location"></video><figcaption>At pickup</figcaption></figure>
-              <figure class="cs-phone rgenie"><video src="work/swiggy-visuals/genie-02.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="Partner is almost at the doorstep"></video><figcaption>Almost at your door</figcaption></figure>
+              <figure class="cs-phone rgenie"><video src="work/swiggy-visuals/genie-01.mp4#t=0.1" muted loop playsinline preload="none" aria-label="Looking for a delivery partner"></video><figcaption>Looking for a partner</figcaption></figure>
+              <figure class="cs-phone rgenie"><video src="work/swiggy-visuals/genie-03.mp4#t=0.1" muted loop playsinline preload="none" aria-label="Partner arrived at the pickup location"></video><figcaption>At pickup</figcaption></figure>
+              <figure class="cs-phone rgenie"><video src="work/swiggy-visuals/genie-02.mp4#t=0.1" muted loop playsinline preload="none" aria-label="Partner is almost at the doorstep"></video><figcaption>Almost at your door</figcaption></figure>
             </div>
           </div>
         </section>
@@ -4953,9 +4954,9 @@ renderFeatured();
               <p class="cs-p">Simple, on brand, tiny in file size. Nothing flashy, it just quietly does its job.</p>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone"><video src="work/swiggy-visuals/splash-01.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="Splash animation, version 1"></video></figure>
-              <figure class="cs-phone"><video src="work/swiggy-visuals/splash-02.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="Splash animation, version 2"></video></figure>
-              <figure class="cs-phone"><video src="work/swiggy-visuals/splash-03.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="Splash animation, version 3"></video></figure>
+              <figure class="cs-phone"><video src="work/swiggy-visuals/splash-01.mp4#t=0.1" muted loop playsinline preload="none" aria-label="Splash animation, version 1"></video></figure>
+              <figure class="cs-phone"><video src="work/swiggy-visuals/splash-02.mp4#t=0.1" muted loop playsinline preload="none" aria-label="Splash animation, version 2"></video></figure>
+              <figure class="cs-phone"><video src="work/swiggy-visuals/splash-03.mp4#t=0.1" muted loop playsinline preload="none" aria-label="Splash animation, version 3"></video></figure>
             </div>
           </div>
         </section>
@@ -4971,7 +4972,7 @@ renderFeatured();
               <p class="cs-p">So right at delivery time, we ask for a landmark, with a partner riding around the block looking for you <span class="e">🛵</span>. Fewer calls, faster drops.</p>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone r9208"><img src="work/swiggy-visuals/landmark.png" alt="Add a nearby landmark sheet" loading="lazy"><div class="cs-over sw-land"><div class="cs-lottie" data-lottie="work/swiggy-visuals/l/landmark-scooter.json"></div></div></figure>
+              <figure class="cs-phone r9208"><img data-src="work/swiggy-visuals/landmark.png" alt="Add a nearby landmark sheet" loading="lazy"><div class="cs-over sw-land"><div class="cs-lottie" data-lottie="work/swiggy-visuals/l/landmark-scooter.json"></div></div></figure>
             </div>
           </div>
         </section>
@@ -4987,8 +4988,8 @@ renderFeatured();
               <p class="cs-p">A small micro-interaction makes the switch obvious, and a little satisfying.</p>
             </div>
             <div class="cs-phones">
-              <figure class="cs-phone r9195"><video src="work/swiggy-visuals/toggle-01.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="Delivery type toggle, version 1"></video></figure>
-              <figure class="cs-phone r9195"><video src="work/swiggy-visuals/toggle-02.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="Delivery type toggle, version 2"></video></figure>
+              <figure class="cs-phone r9195"><video src="work/swiggy-visuals/toggle-01.mp4#t=0.1" muted loop playsinline preload="none" aria-label="Delivery type toggle, version 1"></video></figure>
+              <figure class="cs-phone r9195"><video src="work/swiggy-visuals/toggle-02.mp4#t=0.1" muted loop playsinline preload="none" aria-label="Delivery type toggle, version 2"></video></figure>
             </div>
           </div>
         </section>
@@ -5004,13 +5005,13 @@ renderFeatured();
               <p class="cs-p">A few more favourites from those two years. Most of them move.</p>
             </div>
             <div class="cs-wall">
-              <figure><img class="pic" src="work/swiggy-visuals/live-01.png" alt="Live activity: restaurant is preparing your order" loading="lazy"><figcaption>Live activity · preparing</figcaption></figure>
+              <figure><img class="pic" data-src="work/swiggy-visuals/live-01.png" alt="Live activity: restaurant is preparing your order" loading="lazy"><figcaption>Live activity · preparing</figcaption></figure>
               <figure><div class="cs-lottie" data-lottie="work/swiggy-visuals/l/not-serviceable.json"></div><figcaption>Not serviceable</figcaption></figure>
               <figure><div class="cs-lottie" data-lottie="work/swiggy-visuals/l/partner-water.json"></div><figcaption>Water break</figcaption></figure>
-              <figure><img class="pic" src="work/swiggy-visuals/live-02.png" alt="Live activity: order received" loading="lazy"><figcaption>Live activity · received</figcaption></figure>
+              <figure><img class="pic" data-src="work/swiggy-visuals/live-02.png" alt="Live activity: order received" loading="lazy"><figcaption>Live activity · received</figcaption></figure>
               <figure><div class="cs-lottie" data-lottie="work/swiggy-visuals/l/restaurant-awards.json"></div><figcaption>Restaurant awards</figcaption></figure>
               <figure><div class="cs-lottie" data-lottie="work/swiggy-visuals/l/call-partner.json"></div><figcaption>Call your partner</figcaption></figure>
-              <figure><img class="pic" src="work/swiggy-visuals/food-ready.png" alt="Food will be ready by 12:40 pm" loading="lazy"><figcaption>Takeaway timer</figcaption></figure>
+              <figure><img class="pic" data-src="work/swiggy-visuals/food-ready.png" alt="Food will be ready by 12:40 pm" loading="lazy"><figcaption>Takeaway timer</figcaption></figure>
               <figure><div class="cs-lottie" data-lottie="work/swiggy-visuals/l/instamart-lite.json"></div><figcaption>Instamart Lite</figcaption></figure>
               <figure><div class="cs-lottie" data-lottie="work/swiggy-visuals/l/take-bag.json"></div><figcaption>Bag handover</figcaption></figure>
               <figure class="w2"><div class="cs-lottie" data-lottie="work/swiggy-visuals/l/sweetest-fruits.json"></div><figcaption>Instamart · fresh fruits</figcaption></figure>
@@ -6385,6 +6386,77 @@ document.querySelectorAll('.cs-nav').forEach(function (n) { ElasticNav(n, [].sli
     // a tap or click presses it back down for a moment
     card.addEventListener('pointerdown', function () { S.l[1] -= 0.35; kick(); });
   });
+})();
+</script>
+<script>
+/* ── Smooth scroll (the soft, eased wheel scroll of interactiondesign.framer.website, same feel as Lenis lerp 0.1).
+   Desktop wheel only: touch, keyboard and the scrollbar stay native. Written here instead of Lenis on purpose:
+   Lenis toggles classes on <html>, and the Liquid Glass engine redraws every glass piece on each <html> class change. */
+(function () {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var cur = 0, target = 0, raf = 0, last = 0, set = -1;
+  var LERP = 0.1; // per 60fps frame
+  function maxY() { return document.documentElement.scrollHeight - innerHeight; }
+  function locked() {
+    var h = document.documentElement, b = document.body;
+    return h.style.overflow === 'hidden' || getComputedStyle(h).overflowY === 'hidden' || getComputedStyle(b).overflowY === 'hidden';
+  }
+  function nestedCanTake(el, dy) {
+    for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      if (el.matches('.cs, .story, [role="dialog"], [data-lenis-prevent]')) return true;
+      if (el.scrollHeight > el.clientHeight + 1) {
+        var oy = getComputedStyle(el).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0)) return true;
+      }
+    }
+    return false;
+  }
+  function frame(now) {
+    var dt = last ? Math.min(64, now - last) : 16.7; last = now;
+    if (set >= 0 && Math.abs(scrollY - set) > 3) { stop(); return; } // something else moved the page
+    cur += (target - cur) * (1 - Math.pow(1 - LERP, dt / 16.7));
+    if (Math.abs(target - cur) < 0.4) cur = target;
+    set = Math.round(cur);
+    window.scrollTo({ top: cur, behavior: 'instant' });
+    set = scrollY;
+    raf = cur === target ? 0 : requestAnimationFrame(frame);
+    if (!raf) { last = 0; set = -1; }
+  }
+  function stop() { cancelAnimationFrame(raf); raf = 0; last = 0; set = -1; }
+  addEventListener('wheel', function (e) {
+    if (calm.matches || e.ctrlKey || e.defaultPrevented || locked()) return;
+    var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+    if (!dy || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (nestedCanTake(e.target, dy)) return;
+    e.preventDefault();
+    if (!raf) { cur = target = scrollY; }
+    target = Math.max(0, Math.min(maxY(), target + dy));
+    if (!raf) raf = requestAnimationFrame(frame);
+  }, { passive: false });
+  addEventListener('pointerdown', stop, true);
+  addEventListener('keydown', stop, true);
+  addEventListener('resize', function () { target = Math.min(target, maxY()); });
+})();
+
+/* ── Case studies warm up the moment a card is pointed at: their first pictures and videos start loading then,
+   so nothing in a case study is downloaded on page load, yet it opens ready. */
+(function () {
+  function warm(cs, all) {
+    if (!cs || cs.dataset.warm === (all ? '2' : '1') || cs.dataset.warm === '2') return;
+    cs.dataset.warm = all ? '2' : '1';
+    [].slice.call(cs.querySelectorAll('img[data-src]'), 0, all ? undefined : 10).forEach(function (i) { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+    [].slice.call(cs.querySelectorAll('video[preload="none"]'), 0, 4).forEach(function (v) { v.preload = 'metadata'; });
+  }
+  function fromCard(e) {
+    var a = e.target.closest && e.target.closest('a.case[href^="#"], a.tile-case[href^="#"]');
+    if (a) warm(document.querySelector('.cs[data-hash="' + a.getAttribute('href').slice(1) + '"]'));
+  }
+  document.addEventListener('pointerover', fromCard, { passive: true });
+  document.addEventListener('focusin', fromCard);
+  document.addEventListener('touchstart', fromCard, { passive: true });
+  var mo = new MutationObserver(function (ms) { ms.forEach(function (m) { var c = m.target.classList; if (c.contains('is-open')) warm(m.target, true); else if (c.contains('warm')) warm(m.target); }); });
+  document.querySelectorAll('.cs').forEach(function (cs) { mo.observe(cs, { attributes: true, attributeFilter: ['class'] }); });
 })();
 </script>
 </body>
