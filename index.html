@@ -308,9 +308,12 @@ body:not(.cs-page) { background: #fff; }
 @media (max-width: 860px) { .lay .tile-play > .tcap { font-size: 10.5px; } }
 /* videos at 80% of the column, centred, with the caption the same width under them */
 .lay .tile-play > .tbox, .lay .tile-play > .tcap { width: 80%; margin-left: auto; margin-right: auto; }
-/* explorations sit straight on the page: no container */
-.lay .tile-play { background: none; box-shadow: none; border-radius: 0; padding: 0; }
-.lay .tile-play.framed .tbox, .lay .tile-play.framed .card-media { background: transparent; }
+/* explorations: each video and its caption sit together in a large white container with a 5% grey stroke, same padding on every side */
+.lay .tile-play { box-sizing: border-box; padding: 9%; background: #fff; border: 1px solid rgba(0, 0, 0, 0.05); border-radius: 32px; box-shadow: none; }
+.lay .tile-play > .tbox { width: 100%; padding: 0; background: none; border: 0; border-radius: 0; }
+.lay .tile-play > .tcap { width: 100%; padding: 16px 0 0; }
+.lay .tile-play .card-media { flex: 1 0 auto; border-radius: 20px; mix-blend-mode: normal; }
+.lay .tile-play.framed .tbox { background: #fff; } .lay .tile-play.framed .card-media { background: transparent; }
 /* work cards: white with a soft grey outline */
 .lay .sw-card { background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
 .lay { --side: 312px; display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh; }
