@@ -8,8 +8,8 @@
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/glass/glass.css?v=2">
-<script defer src="/glass/glass.js?v=2"></script>
+<link rel="stylesheet" href="/glass/glass.css?v=3">
+<script defer src="/glass/glass.js?v=3"></script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://harin.design/">
 <meta property="og:title" content="Harin Nitisvaar · Interaction Design">
@@ -320,7 +320,7 @@ body:not(.cs-page) { background: #fff; }
 /* the info panel floats: an inset rounded card, like the Apple TV sidebar */
 .side {
   position: sticky; top: 12px; height: calc(100vh - 24px); margin: 12px 0 12px 12px; overflow-y: auto; scrollbar-width: none;
-  display: flex; flex-direction: column; padding: 16px 24px 22px 18px;
+  display: flex; flex-direction: column; padding: 44px 24px 22px 18px;
   background: transparent; border-radius: 0;
 }
 .side::-webkit-scrollbar { display: none; }
@@ -2769,16 +2769,48 @@ a.cs-pill { text-decoration: none; }
 .ab-xp em { font-style: normal; font-size: 11px; color: var(--g400); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* side panel sign-off, pinned to the bottom */
-.ab-foot { margin: auto 0 0; padding: 28px 4px 0; display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--g400); }
+.ab-foot { margin: auto 0 0; padding: 28px 4px 0; max-width: 240px; font-size: 11.5px; line-height: 1.5; color: var(--g400); text-wrap: pretty; }
+.ab-foot svg { display: inline-block; vertical-align: -1px; margin-left: 2px; }
 .ab-foot svg { width: 12px; height: 12px; fill: #ff5a6e; transition: transform 0.35s var(--spring); }
 .ab-foot:hover svg { transform: scale(1.25); }
 
+/* ─── Zepto work lock ─── */
+.case-lock { width: 12px; height: 12px; margin-left: 2px; color: var(--g400); }
+.wl { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 20px; visibility: hidden; }
+.wl.show { visibility: visible; }
+.wl-dim { position: absolute; inset: 0; background: rgba(15, 29, 58, 0.18); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transition: opacity 0.3s ease; }
+.wl.show .wl-dim { opacity: 1; }
+.wl-card { position: relative; width: min(340px, 100%); padding: 28px 24px 22px; border-radius: 28px; background: #fff; border: 1px solid rgba(0, 0, 0, 0.05); text-align: center; opacity: 0; transform: translateY(12px) scale(0.96); transition: opacity 0.25s ease, transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.wl.show .wl-card { opacity: 1; transform: none; }
+.wl-ico { width: 44px; height: 44px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 14px; background: #f1ebfb; color: #5a1fb0; }
+.wl-ico svg { width: 20px; height: 20px; }
+.wl-h { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.wl-p { margin-top: 6px; font-size: 12.5px; line-height: 1.5; color: var(--g500); text-wrap: pretty; }
+.wl-f { margin-top: 18px; display: flex; gap: 8px; }
+.wl-in { flex: 1; min-width: 0; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(0, 0, 0, 0.1); background: #fafafa; font: inherit; font-size: 13px; color: var(--ink); outline: none; transition: border-color 0.2s; }
+.wl-in:focus { border-color: rgba(15, 29, 58, 0.35); background: #fff; }
+.wl-go { height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.wl-go:active { transform: scale(0.96); }
+.wl-err { height: 16px; margin-top: 8px; font-size: 11.5px; color: #d43b3b; opacity: 0; transition: opacity 0.2s; }
+.wl.bad .wl-err { opacity: 1; }
+.wl.bad .wl-card { animation: wl-shake 0.4s; }
+@keyframes wl-shake { 20%, 60% { translate: -6px 0; } 40%, 80% { translate: 6px 0; } }
+.wl-x { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.05); color: var(--g700); cursor: pointer; display: grid; place-items: center; }
+.wl-x svg { width: 14px; height: 14px; }
+@media (prefers-reduced-motion: reduce) { .wl-card { transition: opacity 0.2s ease; transform: none; } .wl.bad .wl-card { animation: none; } }
 /* ─── Liquid Glass UI (glass/glass.js, MIT): the kit's glass takes over these spots ─── */
 .lg-icon { display: inline-flex; }
 .lg-icon svg { width: 16px; height: 16px; }
 /* case study section nav → GlassTabs */
 .cs-nav.lg { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; padding: 0; overflow: visible; }
 .cs-nav.lg > :not(.lg-tabs) { display: none !important; }
+/* homepage section nav → the same GlassTabs */
+.fnav.lg { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; padding: 0; }
+.fnav.lg > :not(.lg-tabs) { display: none !important; }
+.fnav.lg button { flex: none; padding: 8px 14px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 11.5px; font-weight: 500; letter-spacing: -0.01em; line-height: 1; color: var(--g700); cursor: pointer; transition: color 0.25s; -webkit-tap-highlight-color: transparent; }
+.fnav.lg button:hover { color: var(--ink); }
+/* the track is a solid fill so the page never shows through behind the labels */
+.fnav.lg .lg-tabs > div { background: #efeff1; }
 /* social pill → GlassButtonGroup */
 .lay .side.chat-side .ph-links.lg-replaced, .side .ph-links.lg-replaced { display: none !important; }
 .lg-socials { display: flex; padding: 2px 0 6px; }
@@ -3052,7 +3084,7 @@ init();
       <ol class="ab-xp"><li><img src="logos/cred.png" alt=""><span class="ab-r"><b>CRED</b><span>Product Designer</span></span></li><li><img src="logos/zepto.png" alt=""><span class="ab-r"><b>Zepto</b><span>Product Designer</span></span></li><li><img src="logos/swiggy.png" alt=""><span class="ab-r"><b>Swiggy</b><span>Visual Experience Designer</span></span></li><li><img src="logos/meesho.png" alt=""><span class="ab-r"><b>Meesho</b><span>Visual Designer</span></span></li><li><img src="logos/dunzo.png" alt=""><span class="ab-r"><b>Dunzo</b><span>Brand Designer</span></span></li></ol>
       <a class="ab-cv" href="/resume.pdf" download="Harin-Nitisvaar-Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download resume</a>
     </div>
-    <p class="ab-foot">Made with <svg viewBox="0 0 24 24" aria-label="love" role="img"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg> in Bengaluru</p>
+    <p class="ab-foot">Forever grateful to my mentors, for pushing me this far and trusting me along the way <svg viewBox="0 0 24 24" aria-label="love" role="img"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7-1.8 4.7-9.3 9.3-9.3 9.3z"/></svg></p>
   </aside>
   <main class="main">
     <section class="msec" id="play" data-nav="play" aria-labelledby="h-play">
@@ -3062,10 +3094,10 @@ init();
     <section class="msec sw" id="work" data-nav="work" aria-labelledby="h-work">
       <header class="msec-head"><h2 id="h-work">Proudest work so far</h2></header>
       <div class="sw-grid" id="swTrack">
-        <div class="sw-slot wide"><button class="case sw-card" type="button" id="csOpen" data-cs-open="cs" aria-haspopup="dialog" aria-controls="cs" style="--ink-c:#5a1fb0;--tint:#f1ebfb"><span class="sw-eyebrow"><img class="case-icon" src="logos/zepto.png" alt="Zepto logo"><span>Zepto</span></span><span class="case-title">Zepto Cafe</span><span class="case-sub">Contributed to taking Cafe from <b>0&nbsp;to&nbsp;1</b> and growing sales, from 40 to <b>650+</b> stores.</span><span class="case-hero sw-media is-phone" aria-hidden="true"><img src="work/zepto-cafe/02-cafe-home.png" alt="" loading="lazy"></span></button></div>
+        <div class="sw-slot wide"><button class="case sw-card" type="button" id="csOpen" data-cs-open="cs" aria-haspopup="dialog" aria-controls="cs" style="--ink-c:#5a1fb0;--tint:#f1ebfb"><span class="sw-eyebrow"><img class="case-icon" src="logos/zepto.png" alt="Zepto logo"><span>Zepto</span><svg class="case-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Password protected" role="img"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></span><span class="case-title">Zepto Cafe</span><span class="case-sub">Contributed to taking Cafe from <b>0&nbsp;to&nbsp;1</b> and growing sales, from 40 to <b>650+</b> stores.</span><span class="case-hero sw-media is-phone" aria-hidden="true"><img src="work/zepto-cafe/02-cafe-home.png" alt="" loading="lazy"></span></button></div>
         <div class="sw-slot"><a class="case sw-card" href="#tipping-widget" style="--ink-c:#d4600c;--tint:#fdf0e6"><span class="sw-eyebrow"><img class="case-icon" src="logos/swiggy.png" alt="Swiggy logo"><span>Swiggy</span></span><span class="case-title">Tipping Widget</span><span class="case-sub"><b>3% more</b> people tipped their delivery partner.</span><span class="case-hero sw-media is-card" aria-hidden="true"><img src="work/tipping-widget/tip-card.png" alt="" loading="lazy"></span></a></div>
         <div class="sw-slot"><a class="case sw-card" href="#dunzo-visuals" style="--ink-c:#00875a;--tint:#e8f7f0"><span class="sw-eyebrow"><img class="case-icon" src="logos/dunzo.png" alt="Dunzo logo"><span>Dunzo</span></span><span class="case-title">Dunzo Visuals</span><span class="case-sub">Empathetic motion that <b>moved the numbers</b>.</span><span class="case-hero sw-media is-phone" aria-hidden="true"><span class="sw-shot"><img src="work/dunzo/address.png" alt="" loading="lazy"><span class="sw-over" style="left:4%;top:51%;width:92%;aspect-ratio:857/378"><video src="work/dunzo/address.mp4#t=0.1" muted loop playsinline autoplay preload="metadata"></video></span></span></span></a></div>
-        <div class="sw-slot"><a class="case sw-card" href="#order-tracking-page" style="--ink-c:#5a1fb0;--tint:#eef0fb"><span class="sw-eyebrow"><img class="case-icon" src="logos/zepto.png" alt="Zepto logo"><span>Zepto</span></span><span class="case-title">Order Tracking Page</span><span class="case-sub">A tracking screen <b>people talked about</b>.</span><span class="case-hero sw-media is-phone" aria-hidden="true"><img src="work/order-tracking/state-way.png" alt="" loading="lazy"></span></a></div>
+        <div class="sw-slot"><a class="case sw-card" href="#order-tracking-page" style="--ink-c:#5a1fb0;--tint:#eef0fb"><span class="sw-eyebrow"><img class="case-icon" src="logos/zepto.png" alt="Zepto logo"><span>Zepto</span><svg class="case-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Password protected" role="img"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></span><span class="case-title">Order Tracking Page</span><span class="case-sub">A tracking screen <b>people talked about</b>.</span><span class="case-hero sw-media is-phone" aria-hidden="true"><img src="work/order-tracking/state-way.png" alt="" loading="lazy"></span></a></div>
         <div class="sw-slot"><a class="case sw-card" href="#everything-visuals" style="--ink-c:#d4600c;--tint:#fdeee8"><span class="sw-eyebrow"><img class="case-icon" src="logos/swiggy.png" alt="Swiggy logo"><span>Swiggy</span></span><span class="case-title">Everything Visuals</span><span class="case-sub"><b>4 to 7% higher</b> click-through on banners.</span><span class="case-hero sw-media is-lottie" aria-hidden="true"><span class="case-lottie" data-lottie="work/swiggy-visuals/l/pan.json"></span></span></a></div>
       </div>
     </section>
@@ -3083,6 +3115,12 @@ init();
     </section>
   </main>
 </div>
+
+<nav class="fnav" id="fnav" aria-label="Sections">
+  <a href="#play" data-to="play"><span>Explorations</span></a>
+  <a href="#work" data-to="work"><span>Selected work</span></a>
+  <a href="#featured" data-to="featured"><span>Featured</span></a>
+</nav>
 
 <div class="buddy" id="buddy" aria-hidden="true"><div class="buddy-body"><img src="me.png" alt="" loading="lazy"></div><div class="buddy-bubble"></div></div>
 
@@ -3814,7 +3852,52 @@ renderFeatured();
 </script>
 
 <!-- CASE STUDY: ZEPTO CAFE (horizontal canvas) -->
-<div class="cs" id="cs" data-hash="zepto-cafe" role="dialog" aria-modal="true" aria-labelledby="csTitle" aria-hidden="true">
+<div class="wl" id="workLock" role="dialog" aria-modal="true" aria-labelledby="wlH" aria-hidden="true">
+  <div class="wl-dim" data-wl-close></div>
+  <form class="wl-card" autocomplete="off">
+    <button class="wl-x" type="button" data-wl-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="wl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></div>
+    <h2 class="wl-h" id="wlH">Zepto work is private</h2>
+    <p class="wl-p">Enter the password to see it. Don't have one? Say hi and I'll share it.</p>
+    <div class="wl-f"><input class="wl-in" type="password" aria-label="Password" placeholder="Password"><button class="wl-go" type="submit">Unlock</button></div>
+    <p class="wl-err" role="alert">That's not it. Try again?</p>
+  </form>
+</div>
+<script>
+/* Zepto case studies sit behind a password. A static site can only keep them out of casual view:
+   the check runs in the browser against a SHA-256 hash, and an unlock is remembered on this device. */
+window.WorkLock = (function () {
+  var HASH = 'c45d5211983473cab244f93e040526faf8e36ebddce6f40d918d7eb18ed80000', KEY = 'hd-work-unlocked';
+  var el = document.getElementById('workLock'), form = el.querySelector('form'), input = el.querySelector('.wl-in');
+  var onOk = null, onCancel = null, lastFocus = null;
+  function ok() { try { return localStorage.getItem(KEY) === HASH; } catch (e) { return false; } }
+  function hide() { el.classList.remove('show', 'bad'); el.setAttribute('aria-hidden', 'true'); if (lastFocus) lastFocus.focus({ preventScroll: true }); }
+  function ask(yes, no) {
+    onOk = yes; onCancel = no; lastFocus = document.activeElement;
+    input.value = ''; el.classList.remove('bad'); el.classList.add('show'); el.setAttribute('aria-hidden', 'false');
+    setTimeout(function () { input.focus(); }, 80);
+  }
+  function sha(t) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) {
+      return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    });
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    sha(input.value.trim().toLowerCase()).then(function (h) {
+      if (h === HASH) { try { localStorage.setItem(KEY, HASH); } catch (e) {} var f = onOk; onOk = onCancel = null; hide(); f && f(); }
+      else { el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad'); input.select(); }
+    });
+  });
+  function cancel() { var f = onCancel; onOk = onCancel = null; hide(); f && f(); }
+  el.querySelectorAll('[data-wl-close]').forEach(function (b) { b.addEventListener('click', cancel); });
+  el.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); cancel(); } });
+  input.addEventListener('input', function () { el.classList.remove('bad'); });
+  return { ok: ok, ask: ask };
+})();
+</script>
+
+<div class="cs" id="cs" data-lock="zepto" data-hash="zepto-cafe" role="dialog" aria-modal="true" aria-labelledby="csTitle" aria-hidden="true">
   <div class="cs-backdrop" data-cs-close></div>
   <article class="cs-sheet" tabindex="-1">
     <div class="cs-top">
@@ -4418,7 +4501,7 @@ renderFeatured();
   </article>
 </div>
 
-<div class="cs" id="csTrack" data-hash="order-tracking-page" role="dialog" aria-modal="true" aria-labelledby="csTrackTitle" aria-hidden="true">
+<div class="cs" id="csTrack" data-lock="zepto" data-hash="order-tracking-page" role="dialog" aria-modal="true" aria-labelledby="csTrackTitle" aria-hidden="true">
   <div class="cs-backdrop" data-cs-close></div>
   <article class="cs-sheet" tabindex="-1">
     <div class="cs-top">
@@ -5380,6 +5463,10 @@ renderFeatured();
     [].slice.call(cs.querySelectorAll('.cs-track > *')).forEach(function(el, i){ el.style.setProperty('--si', Math.min(i, 8)); });
     function open(push){
       if (cs.classList.contains('is-open')) return;
+      if (cs.dataset.lock && window.WorkLock && !WorkLock.ok()) {
+        WorkLock.ask(function(){ open(push); }, function(){ if (location.hash === HASH) history.replaceState(null, '', location.pathname + location.search); });
+        return;
+      }
       cs.classList.remove('closing');
       var morph = !vertical() && window.NavMorph ? NavMorph.from() : null;
       lastFocus = document.activeElement;
@@ -5440,7 +5527,7 @@ renderFeatured();
 
     openers.forEach(function(el){
       el.addEventListener('click', function(e){ e.preventDefault(); cs._src = el.closest('.case') || null; open(true); });
-      ['pointerenter', 'pointerdown', 'focus'].forEach(function(ev){ el.addEventListener(ev, function(){ if (!vertical()) cs.classList.add('warm'); }); });
+      ['pointerenter', 'pointerdown', 'focus'].forEach(function(ev){ el.addEventListener(ev, function(){ if (!vertical() && (!cs.dataset.lock || !window.WorkLock || WorkLock.ok())) cs.classList.add('warm'); }); });
       el.addEventListener('pointerleave', function(){ setTimeout(function(){ if (!cs.classList.contains('is-open')) cs.classList.remove('warm'); }, 300); });
     });
     cs.querySelectorAll('[data-cs-close]').forEach(function(el){
@@ -5721,7 +5808,6 @@ document.querySelectorAll('.cs-nav').forEach(function (n) { ElasticNav(n, [].sli
     if (locked >= 0) return;
     var line = window.innerHeight * 0.4, cur = 0;
     targets.forEach(function (el, i) { if (i && el && el.getBoundingClientRect().top <= line) cur = i; });
-    if (window.innerWidth > 860 && cur === 0 && window.scrollY > 4) cur = 1;
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = targets.length - 1;
     setActive(cur);
   }
