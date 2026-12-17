@@ -304,9 +304,10 @@ body:not(.cs-page) { background: #fff; }
 .lay .tile-play.framed { --vk: 1; }
 .lay .tile-play:not(.framed) { --vk: 1.08; }   /* these recordings carry their own white margins; on a white page scaling up only trims white */
 .lay .tile-play.framed .card-media video, .lay .tile-play.framed .card-media .card-poster { border-radius: 26px; }
-.lay .tile-play > .tcap { padding-top: 10px; justify-content: center; text-align: center; }
-/* videos at 70% of the column, centred, with the caption the same width under them */
-.lay .tile-play > .tbox, .lay .tile-play > .tcap { width: 70%; margin-left: auto; margin-right: auto; }
+.lay .tile-play > .tcap { padding-top: 10px; justify-content: center; text-align: center; font-size: 11.5px; opacity: 0.6; }
+@media (max-width: 860px) { .lay .tile-play > .tcap { font-size: 10.5px; } }
+/* videos at 80% of the column, centred, with the caption the same width under them */
+.lay .tile-play > .tbox, .lay .tile-play > .tcap { width: 80%; margin-left: auto; margin-right: auto; }
 /* explorations sit straight on the page: no container */
 .lay .tile-play { background: none; box-shadow: none; border-radius: 0; padding: 0; }
 .lay .tile-play.framed .tbox, .lay .tile-play.framed .card-media { background: transparent; }
@@ -3185,7 +3186,7 @@ function makeTiles(items) {
 }
 const RATIO = { case: 1, press: 1.25, play: 16 / 9 };
 const sections = [];
-function colsFor(W) { return W >= 760 ? 3 : W >= 520 ? 2 : 1; }   // phones: one video per row   // 18 tall tiles: 3 or 2 columns divide evenly, so columns end flush
+function colsFor(W) { return W >= 520 ? 2 : 1; }   // two videos per row at most, one on phones; 18 tall tiles divide evenly, so columns end flush
 // shortest-column masonry; ratio comes from the image itself when it has loaded
 function layoutSection(sec, animate) {
   const el = sec.el, cols = colsFor(el.clientWidth || window.innerWidth);
