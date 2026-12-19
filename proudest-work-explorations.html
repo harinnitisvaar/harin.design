@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 :root {
   --ink: #0f1d3a; --g700: #3f5072; --g500: #74839e; --g400: #a2b0c8; --g100: #eef1f6; --g50: #f6f7fa;
@@ -264,6 +264,91 @@ img, video { display: block; max-width: 100%; }
   .g-eyes-in { transform: translate(110%, -120%) scale(0.72); }
 }
 @media (prefers-reduced-motion: reduce) { .g-glow, .g-glow::before { animation: none; } .g-card.wave .g-title .ch, .g-card.hot .g-eyes i { animation: none; } }
+
+/* ─── G · Layered bento: 2 by 2, alternating wide and narrow, phones with UI cards floating over them ─── */
+.h-head { text-align: center; margin-bottom: 26px; }
+.h-head h3 { font-size: 40px; font-weight: 500; line-height: 1.12; letter-spacing: -0.035em; color: #111; }
+.h-head h3 em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; font-size: 1.08em; }
+.h-head p { margin: 12px auto 0; max-width: 380px; font-size: 13px; line-height: 1.6; color: #8a8f98; }
+.h-seg { position: relative; display: inline-flex; margin-top: 22px; padding: 4px; border-radius: 999px; background: #f1f1f3; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04); }
+.h-seg button { position: relative; z-index: 1; height: 32px; padding: 0 18px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 12.5px; font-weight: 500; color: #8a8f98; cursor: pointer; transition: color 0.3s; }
+.h-seg button.on { color: #111; }
+.h-seg i { position: absolute; top: 4px; bottom: 4px; left: 4px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -4px rgba(0, 0, 0, 0.12); transition: transform 0.55s var(--spring), width 0.55s var(--spring); }
+.h-rows { display: grid; gap: 14px; }
+.h-row { display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); gap: 14px; }
+.h-row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr); }
+.h-tile {
+  --px: 0; --py: 0;
+  position: relative; height: 400px; border-radius: 26px; overflow: hidden; isolation: isolate; cursor: pointer;
+  background: var(--bg); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.035);
+  transition: opacity 0.5s var(--ease), transform 0.7s var(--spring), filter 0.5s;
+}
+.h-tile.out { opacity: 0; transform: translateY(18px) scale(0.97); filter: blur(6px); }
+.h-tile::after { content: ""; position: absolute; inset: 0; z-index: 9; border-radius: inherit; pointer-events: none; background: radial-gradient(600px circle at calc(50% + var(--px) * 100%) calc(50% + var(--py) * 100%), rgba(255, 255, 255, 0.35), transparent 40%); opacity: 0; transition: opacity 0.4s; }
+.h-tile:hover::after { opacity: 1; }
+.h-copy { position: absolute; z-index: 5; left: 26px; top: 26px; max-width: 46%; }
+.h-copy.bottom { top: auto; bottom: 26px; }
+.h-copy h4 { font-size: 19px; font-weight: 600; letter-spacing: -0.03em; color: #111; }
+.h-copy p { margin-top: 6px; font-size: 12.5px; line-height: 1.5; color: #8a8f98; }
+.h-copy .lock { width: 12px; height: 12px; margin-left: 4px; vertical-align: 1px; }
+.lyr { position: absolute; transition: transform 0.9s var(--spring); transform: translate(calc(var(--px) * var(--z, 0) * 1px), calc(var(--py) * var(--z, 0) * 1px)) var(--t, ); will-change: transform; }
+
+/* device */
+.dev { position: relative; width: 100%; padding: 6px; border-radius: 40px; background: #121214; box-shadow: 0 0 0 1.5px #3a3a3e inset, 0 30px 60px -28px rgba(0, 0, 0, 0.45); }
+.dev::before { content: ""; position: absolute; z-index: 2; left: 50%; top: 13px; width: 30%; height: 18px; translate: -50% 0; border-radius: 99px; background: #000; }
+.dev img, .dev video { display: block; width: 100%; border-radius: 34px; }
+.dev .ov { position: absolute; left: calc(6px + 4%); top: 51%; width: calc((100% - 12px) * 0.92); aspect-ratio: 857 / 378; object-fit: cover; border-radius: 0; }
+
+/* floating ui cards */
+.fc { border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 22px 44px -18px rgba(15, 20, 40, 0.28); }
+.fc-list { width: 250px; padding: 6px 0; }
+.fc-list div { display: grid; grid-template-columns: 22px 1fr 12px; align-items: center; gap: 10px; padding: 11px 14px; font-size: 12.5px; color: #111; }
+.fc-list div + div { border-top: 1px solid #f0f0f2; }
+.fc-list small { display: block; margin-top: 2px; font-size: 11px; color: #9a9ea6; }
+.fc-list svg { width: 18px; height: 18px; color: #3d3f45; }
+.fc-list .chev { width: 12px; height: 12px; color: #c4c7cd; }
+.fc-row { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 10px; width: 290px; padding: 14px; }
+.fc-row img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.fc-row b { display: block; font-size: 13.5px; font-weight: 600; color: #111; }
+.fc-row span { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.4; color: #6b7079; }
+.fc-row time { align-self: start; font-size: 11px; color: #9a9ea6; }
+.fc-row .badge { justify-self: end; margin-top: 6px; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: #0a8f4a; color: #fff; font-size: 10px; font-weight: 600; }
+.fc-note { width: 250px; padding: 16px; }
+.fc-note .stars { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #7a5af8; }
+.fc-note .stars::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(122,90,248,0.18); }
+.fc-note p { margin-top: 8px; font-size: 12.5px; line-height: 1.5; color: #111; }
+.fc-note .who { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.fc-note .who img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.fc-note .who b { display: block; font-size: 12.5px; font-weight: 600; }
+.fc-note .who span { font-size: 11px; color: #8a8f98; }
+.fc-pill { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; background: #fde8ea; color: #c21d3a; font-size: 13px; font-weight: 600; box-shadow: 0 12px 24px -14px rgba(194, 29, 58, 0.5); }
+.fc-pill.green { background: #e3f6ec; color: #0a7d42; box-shadow: 0 12px 24px -14px rgba(10, 125, 66, 0.5); }
+.fc-pill.orange { background: #ffeadb; color: #c2500a; box-shadow: 0 12px 24px -14px rgba(194, 80, 10, 0.5); }
+.fc-pill.ink { background: #111; color: #fff; box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.6); }
+.fc-pill svg { width: 14px; height: 14px; }
+.fc-img { display: block; border-radius: 18px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 26px 50px -22px rgba(15, 20, 40, 0.38); }
+.fc-back { border-radius: 20px; background: rgba(255, 255, 255, 0.55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7); }
+.ill { width: 120px; border-radius: 26px; box-shadow: 0 22px 40px -18px rgba(15, 40, 90, 0.35); }
+.ill-cap { position: absolute; left: 50%; top: calc(100% + 10px); translate: -50% 0; white-space: nowrap; font-size: 11.5px; font-weight: 500; color: #4a5a78; }
+
+/* hover choreography: each layer has its own move, all on springs */
+.h-tile:hover .up { --t: translateY(-14px); }
+.h-tile:hover .up-sm { --t: translateY(-8px) rotate(-1deg); }
+.h-tile:hover .slide-l { --t: translateX(-14px) rotate(-2deg); }
+.h-tile:hover .slide-r { --t: translateX(14px) rotate(2deg); }
+.h-tile:hover .fan-a { --t: rotate(-12deg) translate(-26px, 6px); }
+.h-tile:hover .fan-b { --t: rotate(6deg) translate(18px, -12px) scale(1.03); }
+.h-tile:hover .pop { --t: scale(1.12) rotate(-6deg); }
+.h-tile:hover .ill-a { --t: translateY(-18px) rotate(-8deg); transition-delay: 0s; }
+.h-tile:hover .ill-b { --t: translateY(-26px) rotate(4deg); transition-delay: 0.06s; }
+.h-tile:hover .ill-c { --t: translateY(-18px) rotate(-3deg); transition-delay: 0.12s; }
+.h-tile:active { transform: scale(0.99); }
+@media (max-width: 900px) {
+  .h-head h3 { font-size: 28px; }
+  .h-row, .h-row.flip { grid-template-columns: minmax(0, 1fr); }
+  .h-tile { height: 380px; }
+  .h-copy { max-width: 70%; }
+}
 @media (max-width: 900px) {
   .page { padding: 40px 18px 80px; }
   .intro h1 { font-size: 30px; }
@@ -293,13 +378,23 @@ img, video { display: block; max-width: 100%; }
 <main class="page">
   <header class="intro">
     <small>harin.design · design explorations</small>
-    <h1>Proudest work so far, six ways</h1>
-    <p>Six directions for the "Proudest work so far" section, built with the real screens. Every card responds to hover. Each one comes with what it's good at and what to watch for.</p>
+    <h1>Proudest work so far, seven ways</h1>
+    <p>Seven directions for the "Proudest work so far" section, built with the real screens. Every card responds to hover. Each one comes with what it's good at and what to watch for.</p>
   </header>
   <nav class="toc" id="toc">
-    <a href="#f">F · Glow cards</a><a href="#a">A · Metric first</a><a href="#b">B · Bento</a><a href="#c">C · Index</a><a href="#d">D · Shelf</a><a href="#e">E · Spotlight</a>
+    <a href="#g">G · Layered bento</a><a href="#f">F · Glow cards</a><a href="#a">A · Metric first</a><a href="#b">B · Bento</a><a href="#c">C · Index</a><a href="#d">D · Shelf</a><a href="#e">E · Spotlight</a>
   </nav>
 
+
+  <section class="dir" id="g">
+    <div class="dir-head"><span class="dir-letter">G</span><h2>Layered bento</h2><p>Your latest reference: four tiles in two rows that swap wide and narrow, soft tinted backgrounds, real screens in phone frames with small UI cards floating over them. A toggle splits product work from visual work. Point at a tile and every layer moves on its own spring.</p><div class="dir-tags"><span class="good">Shows real UI</span><span class="good">Premium, calm</span><span class="watch">4 tiles per tab</span></div></div>
+    <div class="h-head">
+      <h3>The work I&rsquo;m <em>proudest</em> of,<br>and what it <em>changed</em></h3>
+      <p>These didn&rsquo;t just move the numbers, they got people talking on social media too.</p>
+      <div class="h-seg" id="hSeg" role="tablist"><i></i><button type="button" class="on" data-tab="product" role="tab">Product</button><button type="button" data-tab="visuals" role="tab">Visuals</button></div>
+    </div>
+    <div class="h-rows" id="hRows"></div>
+  </section>
 
   <section class="dir" id="f">
     <div class="dir-head"><span class="dir-letter">F</span><h2>Glow cards</h2><p>Your reference: a white card with the story and the number, floating over a soft glow in the brand's colour, with a little face keeping you company. Point at a card: it tilts toward you, the glow blooms and follows, the title waves, and the work rises out of the light while the eyes hop aside to watch.</p><div class="dir-tags"><span class="good">Most delightful</span><span class="good">Tall, roomy cards</span><span class="watch">Work shows fully on hover</span></div></div>
@@ -510,6 +605,91 @@ gGrid.querySelectorAll('.g-title').forEach(t => t.querySelectorAll('.ch').forEac
   // cards rise in, and the glow blooms, as they come into view
   const seen = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); seen.unobserve(en.target); } }), { threshold: 0.15 });
   cards.forEach(c => seen.observe(c));
+})();
+
+// G · layered bento
+(function () {
+  const I = {
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+    rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c1.5-3 3-4 5-4.5M14 4c3.5 0 6 2.5 6 6-2 3.5-6 6.5-9 7.5L6.5 13C7.5 10 10.5 6 14 4z"/><circle cx="14.5" cy="9.5" r="1.6"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.6M9.5 3h5"/></svg>',
+    chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>',
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>',
+  };
+  const L = (z, cls, style, inner) => `<div class="lyr ${cls}" style="--z:${z};${style}">${inner}</div>`;
+  const dev = (src, extra = '') => `<div class="dev"><img src="${src}" alt="" loading="lazy">${extra}</div>`;
+  const copy = (t, sub, lock, bottom) => `<div class="h-copy${bottom ? ' bottom' : ''}"><h4>${t}${lock ? LOCK : ''}</h4><p>${sub}</p></div>`;
+  const tile = (href, bg, inner) => `<a class="h-tile" href="${href}" style="--bg:${bg}">${inner}</a>`;
+  const T = {
+    product: [
+      [tile('index.html#zepto-cafe', 'linear-gradient(160deg,#f6f5f3,#ebe9e6)',
+        copy('Zepto Cafe', 'Took Cafe from 0 to 1 inside a grocery app.', true) +
+        L(10, 'up', 'left:47%;top:24%;width:180px', dev('work/zepto-cafe/02-cafe-home.png')) +
+        L(26, 'slide-l', 'left:20%;top:44%', `<div class="fc fc-list"><div>${I.pin}<span>650+ stores<small>Across India, from 40 at launch</small></span>${I.chev}</div><div>${I.rocket}<span>0 to 1<small>V1, shipped in small pieces</small></span>${I.chev}</div><div>${I.clock}<span>+20% add-ons<small>With the new customisation sheet</small></span>${I.chev}</div></div>`) +
+        L(36, 'pop', 'right:5%;top:12%', `<span class="fc-pill">${I.heart} 60K mood orders</span>`)),
+       tile('index.html#tipping-widget', 'linear-gradient(160deg,#f4efff,#e5dbff)',
+        copy('Tipping Widget', 'Showed the person behind the tip.') +
+        L(8, 'fan-a', 'left:20%;top:40%;width:66%;height:56%;--t:rotate(-6deg)', '<div class="fc-back" style="width:100%;height:100%"></div>') +
+        L(20, 'fan-b', 'left:18%;top:46%;width:72%;--t:rotate(3deg)', '<img class="fc-img" src="work/tipping-widget/tip-card.png" alt="" loading="lazy">') +
+        L(40, 'pop', 'right:7%;top:30%;width:58px', '<img src="work/tipping-widget/e-happy.png" alt="" loading="lazy" style="width:100%">') +
+        L(30, 'up-sm', 'left:7%;top:36%', `<span class="fc-pill orange">${I.up} 3% more people tipped</span>`))],
+      [tile('index.html#order-tracking-page', 'linear-gradient(160deg,#e4f6ee,#c8ecdb)',
+        copy('Order Tracking', 'A tracking page people shared.', true) +
+        L(10, 'up', 'left:32%;top:38%;width:170px', dev('work/order-tracking/state-way.png')) +
+        L(28, 'slide-l', 'left:7%;top:56%', `<div class="fc fc-row"><img src="logos/zepto.png" alt=""><div><b>Arriving in 12 mins</b><span>Your order is on the way</span></div><div style="text-align:right"><time>On time</time><span class="badge">3</span></div></div>`)),
+       tile('mailto:snharin99@gmail.com?subject=Walkthrough%20of%20your%20CRED%20work', 'linear-gradient(160deg,#f5f5f6,#e8e8ea)',
+        copy('CRED, right now', 'Credit cards and vehicle insurance. Happy to walk you through it.', false, true) +
+        L(10, 'up', 'left:16%;top:-34%;width:200px', dev('work/cred/cards-home.webp')) +
+        L(26, 'slide-r', 'right:7%;top:20%', `<div class="fc fc-note"><span class="stars">Now building</span><p>The details stay private for now, but I&rsquo;d love to show you what we&rsquo;re making.</p><div class="who"><img src="avatar.jpg" alt=""><div><b>Harin Nitisvaar</b><span>Sr. Product Designer, CRED</span></div></div></div>`) +
+        L(40, 'pop', 'right:5%;bottom:12%', `<span class="fc-pill ink">${I.mail} Email for a walkthrough</span>`))],
+    ],
+    visuals: [
+      [tile('index.html#dunzo-visuals', 'linear-gradient(160deg,#e6f7ef,#cdeedf)',
+        copy('Dunzo Visuals', 'Friendly faces where people got lost.') +
+        L(10, 'up', 'left:56%;top:22%;width:180px', dev('work/dunzo/address.png', '<video class="ov" src="work/dunzo/address.mp4#t=0.1" muted loop playsinline autoplay></video>')) +
+        L(26, 'slide-l', 'left:6%;top:46%;width:300px', '<img class="fc-img" src="work/dunzo/stickers.png" alt="" loading="lazy" style="width:100%">') +
+        L(36, 'pop', 'left:33%;top:30%', `<span class="fc-pill green">Adi poli! 🎉</span>`)),
+       tile('index.html#everything-visuals', 'linear-gradient(160deg,#fff1ea,#ffdccb)',
+        copy('Everything Visuals', 'Motion that earned more taps.') +
+        L(8, 'fan-a', 'left:10%;top:40%;width:74%;--t:rotate(-5deg)', '<img class="fc-img" src="work/swiggy-visuals/live-01.png" alt="" loading="lazy" style="width:100%">') +
+        L(20, 'fan-b', 'left:26%;top:56%;width:66%;--t:rotate(4deg)', '<img class="fc-img" src="work/swiggy-visuals/food-ready.png" alt="" loading="lazy" style="width:100%">') +
+        L(34, 'pop', 'right:6%;top:26%', `<span class="fc-pill orange">${I.up} 4 to 7% CTR</span>`))],
+      [tile('index.html#order-tracking-page', 'linear-gradient(160deg,#eef0ff,#dadeff)',
+        copy('The veggie gang', 'A tiny scene for every tracking state.', true) +
+        L(10, 'up', 'left:34%;top:38%;width:170px', dev('work/order-tracking/state-rain.png')) +
+        L(28, 'slide-l', 'left:6%;top:60%', `<div class="fc fc-row"><img src="logos/zepto.png" alt=""><div><b>Slight delay</b><span>It&rsquo;s raining, so I&rsquo;m riding a little slower</span></div><time>Rain</time></div>`)),
+       tile('index.html#tipping-widget', 'linear-gradient(160deg,#eaf3ff,#d4e6ff)',
+        copy('A whole story in 64 px', 'Illustrations of a partner&rsquo;s day, made to move.', false, true) +
+        L(14, 'ill-a', 'left:16%;top:22%', '<img class="ill" src="work/tipping-widget/ill-building.png" alt=""><span class="ill-cap">Tall buildings</span>') +
+        L(24, 'ill-b', 'left:42%;top:16%', '<img class="ill" src="work/tipping-widget/ill-rain.png" alt=""><span class="ill-cap">The rain</span>') +
+        L(34, 'ill-c', 'left:68%;top:22%', '<img class="ill" src="work/tipping-widget/ill-stairs.png" alt=""><span class="ill-cap">Heavy loads</span>') +
+        L(40, 'pop', 'right:6%;bottom:12%', `<span class="fc-pill">${I.heart} Loved on LottieFiles</span>`))],
+    ],
+  };
+  const rows = document.getElementById('hRows'), seg = document.getElementById('hSeg'), pill = seg.querySelector('i');
+  function render(tab) {
+    rows.innerHTML = T[tab].map((r, i) => `<div class="h-row${i % 2 ? ' flip' : ''}">${r.join('')}</div>`).join('');
+    const tiles = [...rows.querySelectorAll('.h-tile')];
+    tiles.forEach((t, i) => { t.classList.add('out'); t.style.transitionDelay = (i * 0.07) + 's'; });
+    requestAnimationFrame(() => requestAnimationFrame(() => tiles.forEach(t => t.classList.remove('out'))));
+    setTimeout(() => tiles.forEach(t => t.style.transitionDelay = ''), 900);
+    tiles.forEach(t => {
+      t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3)); t.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3)); });
+      t.addEventListener('pointerleave', () => { t.style.setProperty('--px', 0); t.style.setProperty('--py', 0); });
+    });
+  }
+  function movePill(b) { pill.style.width = b.offsetWidth + 'px'; pill.style.transform = `translateX(${b.offsetLeft - 4}px)`; }
+  seg.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.classList.contains('on')) return;
+    seg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); movePill(b);
+    rows.querySelectorAll('.h-tile').forEach((t, i) => { t.style.transitionDelay = (i * 0.04) + 's'; t.classList.add('out'); });
+    setTimeout(() => render(b.dataset.tab), 380);
+  });
+  render('product');
+  requestAnimationFrame(() => movePill(seg.querySelector('.on')));
+  document.fonts && document.fonts.ready.then(() => movePill(seg.querySelector('.on')));
 })();
 
 // table of contents follows the scroll
