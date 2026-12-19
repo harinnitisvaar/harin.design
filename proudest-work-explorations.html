@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proudest work: visual explorations</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root {
+  --ink: #0f1d3a; --g700: #3f5072; --g500: #74839e; --g400: #a2b0c8; --g100: #eef1f6; --g50: #f6f7fa;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1); --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; }
+body { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: var(--ink); background: #fff; letter-spacing: -0.01em; }
+a { color: inherit; text-decoration: none; }
+img, video { display: block; max-width: 100%; }
+
+/* page */
+.page { max-width: 1240px; margin: 0 auto; padding: 72px 48px 120px; }
+.intro { max-width: 620px; margin-bottom: 40px; }
+.intro small { font-size: 12px; font-weight: 500; color: var(--g500); }
+.intro h1 { margin-top: 10px; font-size: 40px; font-weight: 600; line-height: 1.05; letter-spacing: -0.04em; }
+.intro p { margin-top: 14px; font-size: 14.5px; line-height: 1.6; color: var(--g700); }
+.toc { position: sticky; top: 16px; z-index: 20; display: flex; gap: 4px; width: max-content; max-width: 100%; overflow-x: auto; margin: 0 0 56px; padding: 5px; border-radius: 999px; background: rgba(246, 247, 250, 0.82); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 1px rgba(15, 29, 58, 0.06); scrollbar-width: none; }
+.toc a { flex: none; padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--g700); transition: background 0.2s, color 0.2s; }
+.toc a:hover { background: #fff; color: var(--ink); }
+.toc a.on { background: var(--ink); color: #fff; }
+
+.dir { padding-top: 24px; margin-bottom: 120px; scroll-margin-top: 80px; }
+.dir-head { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 6px 20px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid rgba(15, 29, 58, 0.08); }
+.dir-letter { grid-row: span 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--g50); font-size: 22px; font-weight: 700; box-shadow: inset 0 0 0 1px rgba(15, 29, 58, 0.06); }
+.dir-head h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
+.dir-head p { grid-column: 2; font-size: 13px; line-height: 1.55; color: var(--g500); max-width: 640px; }
+.dir-tags { grid-row: 1 / span 2; grid-column: 3; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.dir-tags span { padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 500; color: var(--g700); background: var(--g50); }
+.dir-tags span.good { color: #127a46; background: #e8f7ef; }
+.dir-tags span.watch { color: #9a5b00; background: #fdf3e2; }
+
+/* shared bits */
+.eyebrow { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--c); }
+.eyebrow img { width: 22px; height: 22px; border-radius: 7px; }
+.lock { width: 13px; height: 13px; color: var(--g400); }
+.phone { border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1px rgba(15, 29, 58, 0.07), 0 20px 40px -18px rgba(15, 29, 58, 0.25); background: #fff; }
+.phone img, .phone video { width: 100%; }
+
+/* ─── A · Metric first ─── */
+.a-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.a-card { position: relative; display: flex; flex-direction: column; aspect-ratio: 3 / 4; padding: 26px 26px 0; border-radius: 28px; overflow: hidden; background: var(--t); isolation: isolate; }
+.a-card.wide { grid-column: span 2; aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; padding: 30px 30px 0; }
+.a-num { margin-top: 22px; font-size: 64px; font-weight: 700; line-height: 0.9; letter-spacing: -0.06em; color: var(--c); font-feature-settings: "tnum"; }
+.a-card.wide .a-num { font-size: 92px; }
+.a-label { margin-top: 8px; font-size: 12.5px; line-height: 1.45; color: var(--g700); max-width: 220px; }
+.a-title { margin-top: 18px; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
+.a-media { position: relative; flex: 1; min-height: 0; margin-top: 18px; display: flex; justify-content: center; align-items: flex-start; }
+.a-card.wide .a-media { grid-column: 2; grid-row: 1 / span 5; margin: 0; align-items: flex-start; padding-top: 8px; }
+.a-media .phone { width: 58%; transform: translateY(14px) rotate(-3deg); transition: transform 0.7s var(--spring); }
+.a-card.wide .a-media .phone { width: 46%; }
+.a-card:hover .a-media .phone { transform: translateY(-4px) rotate(0deg); }
+.a-media .card { width: 92%; margin-top: 18px; border-radius: 18px; box-shadow: 0 0 0 1px rgba(15, 29, 58, 0.06), 0 20px 40px -22px rgba(15, 29, 58, 0.3); transition: transform 0.6s var(--spring); }
+.a-card:hover .a-media .card { transform: scale(1.04) rotate(-1deg); }
+.a-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(15, 29, 58, 0.05); pointer-events: none; }
+
+/* ─── B · Bento ─── */
+.b-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 250px; gap: 14px; }
+.b-tile { position: relative; padding: 22px; border-radius: 26px; overflow: hidden; background: var(--t); isolation: isolate; transition: transform 0.5s var(--spring); }
+.b-tile:hover { transform: translateY(-4px); }
+.b-tile h3 { margin-top: 10px; font-size: 17px; font-weight: 600; letter-spacing: -0.025em; }
+.b-tile .sub { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--g700); max-width: 240px; }
+.b-tile .sub b { color: var(--ink); font-weight: 600; }
+.b-zepto { grid-column: span 2; grid-row: span 2; }
+.b-tip { grid-column: span 2; }
+.b-dunzo { grid-column: span 2; }
+.b-cred { grid-column: span 2; background: #111; color: #fff; }
+.b-cred .sub { color: rgba(255, 255, 255, 0.62); }
+.b-cred .sub b { color: #fff; }
+.b-cred .eyebrow { color: #fff; }
+.b-fan { position: absolute; left: 50%; bottom: -60px; width: 78%; height: 66%; transform: translateX(-50%); }
+.b-fan .phone { position: absolute; bottom: 0; width: 40%; transition: transform 0.7s var(--spring); }
+.b-fan .phone:nth-child(1) { left: 2%; transform: rotate(-9deg) translateY(30px); }
+.b-fan .phone:nth-child(2) { left: 30%; z-index: 2; transform: translateY(-6px); }
+.b-fan .phone:nth-child(3) { right: 2%; transform: rotate(9deg) translateY(30px); }
+.b-zepto:hover .b-fan .phone:nth-child(1) { transform: rotate(-14deg) translate(-16px, 24px); }
+.b-zepto:hover .b-fan .phone:nth-child(3) { transform: rotate(14deg) translate(16px, 24px); }
+.b-zepto:hover .b-fan .phone:nth-child(2) { transform: translateY(-18px); }
+.b-tipcard { position: absolute; right: 22px; top: 50%; width: 46%; border-radius: 16px; transform: translateY(-50%) rotate(2deg); box-shadow: 0 0 0 1px rgba(15, 29, 58, 0.06), 0 20px 40px -22px rgba(15, 29, 58, 0.35); }
+.b-emo { position: absolute; width: 58px; transition: transform 0.6s var(--spring); }
+.b-emo.e1 { left: 46%; bottom: 14px; }
+.b-emo.e2 { left: 34%; bottom: 74px; width: 44px; }
+.b-emo.e3 { right: 14px; top: 10px; width: 46px; }
+.b-tip:hover .b-emo.e1 { transform: translateY(-10px) rotate(-8deg); }
+.b-tip:hover .b-emo.e2 { transform: translateY(-14px) rotate(10deg); }
+.b-tip:hover .b-emo.e3 { transform: translateY(8px) rotate(-12deg); }
+.b-solo { position: absolute; left: 50%; bottom: -40px; width: 64%; transform: translateX(-50%); transition: transform 0.7s var(--spring); }
+.b-tile:hover .b-solo { transform: translateX(-50%) translateY(-10px); }
+.b-small .b-solo { width: 50%; bottom: -160px; }
+.b-small .sub { display: none; }
+.b-wide-img { position: absolute; right: -10px; bottom: -10px; width: 52%; border-radius: 18px; box-shadow: 0 0 0 1px rgba(15, 29, 58, 0.06); transition: transform 0.6s var(--spring); }
+.b-tile:hover .b-wide-img { transform: translate(-6px, -6px); }
+.b-cred .b-solo, .b-dunzo .b-solo { left: auto; right: 26px; width: 30%; bottom: -150px; transform: none; }
+.b-cred:hover .b-solo, .b-dunzo:hover .b-solo { transform: translateY(-12px); }
+.pill-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; height: 34px; padding: 0 14px; border-radius: 999px; font-size: 12px; font-weight: 600; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+/* ─── C · Index ─── */
+.c-list { position: relative; border-top: 1px solid rgba(15, 29, 58, 0.08); }
+.c-row { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 1fr) 150px 24px; align-items: center; gap: 24px; padding: 26px 6px; border-bottom: 1px solid rgba(15, 29, 58, 0.08); cursor: pointer; transition: padding 0.4s var(--ease), background 0.3s; }
+.c-row:hover { padding-left: 18px; background: linear-gradient(90deg, var(--t), rgba(255, 255, 255, 0)); }
+.c-i { font-size: 12px; font-weight: 500; color: var(--g400); font-feature-settings: "tnum"; }
+.c-title { font-size: 26px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+.c-title small { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 12px; font-weight: 500; letter-spacing: -0.005em; color: var(--c); }
+.c-title small img { width: 16px; height: 16px; border-radius: 5px; }
+.c-sub { font-size: 12.5px; line-height: 1.5; color: var(--g500); }
+.c-metric { text-align: right; font-size: 30px; font-weight: 700; letter-spacing: -0.05em; color: var(--c); }
+.c-metric small { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--g500); }
+.c-arrow { width: 20px; height: 20px; color: var(--g400); transition: transform 0.4s var(--spring), color 0.2s; }
+.c-row:hover .c-arrow { transform: translate(3px, -3px); color: var(--ink); }
+.c-float { position: fixed; z-index: 30; left: 0; top: 0; width: 190px; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(0.8) rotate(-6deg); transition: opacity 0.25s, transform 0.5s var(--spring); }
+.c-float.show { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-3deg); }
+.c-float .phone { box-shadow: 0 0 0 1px rgba(15, 29, 58, 0.07), 0 40px 60px -24px rgba(15, 29, 58, 0.45); }
+
+/* ─── D · Shelf ─── */
+.d-shelf { display: flex; gap: 22px; overflow-x: auto; padding: 10px 2px 26px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.d-shelf::-webkit-scrollbar { display: none; }
+.d-item { flex: none; width: 240px; scroll-snap-align: start; cursor: pointer; }
+.d-stage { position: relative; height: 380px; display: flex; align-items: flex-end; justify-content: center; }
+.d-stage::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; border-radius: 26px; background: var(--t); transition: height 0.5s var(--spring); }
+.d-item:hover .d-stage::before { height: 70%; }
+.d-stage .phone { position: relative; width: 66%; margin-bottom: 26px; transition: transform 0.6s var(--spring); }
+.d-stage .card { position: relative; width: 86%; margin-bottom: 80px; border-radius: 16px; box-shadow: 0 0 0 1px rgba(15, 29, 58, 0.06), 0 20px 40px -22px rgba(15, 29, 58, 0.3); transition: transform 0.6s var(--spring); }
+.d-item:hover .d-stage .phone, .d-item:hover .d-stage .card { transform: translateY(-14px) rotate(-2deg); }
+.d-meta { padding: 16px 4px 0; }
+.d-meta .eyebrow { font-size: 12px; }
+.d-meta .eyebrow img { width: 18px; height: 18px; border-radius: 6px; }
+.d-meta h3 { margin-top: 8px; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+.chip { display: inline-flex; margin-top: 10px; padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: var(--c); background: var(--t); }
+.d-hint { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--g500); }
+.d-btns { display: flex; gap: 8px; }
+.d-btns button { width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--g50); color: var(--ink); cursor: pointer; box-shadow: inset 0 0 0 1px rgba(15, 29, 58, 0.06); transition: transform 0.3s var(--spring); }
+.d-btns button:hover { transform: scale(1.08); }
+.d-btns svg { width: 16px; height: 16px; }
+
+/* ─── E · Spotlight ─── */
+.e-wrap { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; }
+.e-tabs { display: flex; flex-direction: column; gap: 4px; }
+.e-tab { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; border-radius: 16px; background: none; font: inherit; text-align: left; cursor: pointer; color: var(--g700); transition: background 0.25s; }
+.e-tab img { width: 28px; height: 28px; border-radius: 9px; }
+.e-tab b { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
+.e-tab span span { display: block; margin-top: 2px; font-size: 11.5px; color: var(--g500); }
+.e-tab:hover { background: var(--g50); }
+.e-tab.on { background: var(--g50); box-shadow: inset 0 0 0 1px rgba(15, 29, 58, 0.06); }
+.e-tab .bar { margin-left: auto; width: 3px; height: 26px; border-radius: 3px; background: transparent; }
+.e-tab.on .bar { background: var(--c); }
+.e-stage { position: relative; min-height: 520px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 20px; padding: 40px; border-radius: 32px; background: var(--t); overflow: hidden; transition: background 0.5s var(--ease); }
+.e-copy { display: flex; flex-direction: column; justify-content: center; }
+.e-copy h3 { margin-top: 12px; font-size: 34px; font-weight: 600; line-height: 1.05; letter-spacing: -0.04em; }
+.e-copy p { margin-top: 12px; font-size: 13.5px; line-height: 1.6; color: var(--g700); max-width: 340px; }
+.e-stats { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+.e-stat { padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.7); }
+.e-stat b { display: block; font-size: 22px; font-weight: 700; letter-spacing: -0.04em; color: var(--c); }
+.e-stat span { font-size: 11px; color: var(--g500); }
+.e-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; height: 42px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; transition: transform 0.35s var(--spring); }
+.e-cta:hover { transform: translateY(-2px) scale(1.03); }
+.e-cta svg { width: 14px; height: 14px; }
+.e-phones { position: relative; }
+.e-phones .phone { position: absolute; top: 50%; width: 38%; transition: transform 0.8s var(--spring), opacity 0.4s; }
+.e-phones .phone:nth-child(1) { left: 4%; transform: translateY(-46%) rotate(-7deg); }
+.e-phones .phone:nth-child(2) { left: 31%; z-index: 2; transform: translateY(-54%); }
+.e-phones .phone:nth-child(3) { right: 4%; transform: translateY(-46%) rotate(7deg); }
+.e-phones .phone.solo { left: 31%; }
+.e-stage.swap .e-copy > *, .e-stage.swap .e-phones .phone { opacity: 0; }
+.e-stage.swap .e-phones .phone { transform: translateY(-40%) scale(0.92); }
+.e-copy > * { transition: opacity 0.35s; }
+
+/* notes */
+.note { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.note div { padding: 14px 16px; border-radius: 16px; background: var(--g50); font-size: 12px; line-height: 1.55; color: var(--g700); }
+.note b { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 600; color: var(--g500); }
+
+@media (max-width: 900px) {
+  .page { padding: 40px 18px 80px; }
+  .intro h1 { font-size: 30px; }
+  .dir-head { grid-template-columns: auto 1fr; }
+  .dir-tags { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; }
+  .a-grid { grid-template-columns: minmax(0, 1fr); }
+  .a-card.wide { grid-column: auto; grid-template-columns: 1fr; aspect-ratio: 3 / 4; }
+  .a-card.wide .a-media { grid-column: auto; grid-row: auto; }
+  .b-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 220px; }
+  .c-row { grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .c-sub, .c-arrow { display: none; }
+  .c-title { font-size: 19px; }
+  .c-metric { font-size: 22px; }
+  .e-wrap { grid-template-columns: minmax(0, 1fr); }
+  .e-tabs { flex-direction: row; overflow-x: auto; }
+  .e-tab { flex: none; }
+  .e-tab span span, .e-tab .bar { display: none; }
+  .e-stage { grid-template-columns: minmax(0, 1fr); padding: 26px; }
+  .e-phones { height: 360px; }
+  .note { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="intro">
+    <small>harin.design · design explorations</small>
+    <h1>Proudest work so far, five ways</h1>
+    <p>Five directions for the "Proudest work so far" section, built with the real screens. Every card responds to hover. Each one comes with what it's good at and what to watch for.</p>
+  </header>
+  <nav class="toc" id="toc">
+    <a href="#a">A · Metric first</a><a href="#b">B · Bento</a><a href="#c">C · Index</a><a href="#d">D · Shelf</a><a href="#e">E · Spotlight</a>
+  </nav>
+
+  <section class="dir" id="a">
+    <div class="dir-head"><span class="dir-letter">A</span><h2>Metric first</h2><p>The number leads, in the brand's colour, and the phone rises in on hover. A recruiter gets the result in one glance before reading a single word.</p><div class="dir-tags"><span class="good">Fast to scan</span><span class="good">Close to today's cards</span><span class="watch">Needs a number per project</span></div></div>
+    <div class="a-grid" id="aGrid"></div>
+  </section>
+
+  <section class="dir" id="b">
+    <div class="dir-head"><span class="dir-letter">B</span><h2>Bento</h2><p>Mixed sizes show what matters most: Zepto Cafe gets the big tile with three phones fanned out, Tipping floats its 3D emoji, and CRED sits dark at the end.</p><div class="dir-tags"><span class="good">Most visual</span><span class="good">Clear hierarchy</span><span class="watch">Harder on phones</span></div></div>
+    <div class="b-grid" id="bGrid"></div>
+  </section>
+
+  <section class="dir" id="c">
+    <div class="dir-head"><span class="dir-letter">C</span><h2>Index</h2><p>An editorial list, like a magazine contents page. Calm and confident; the screen floats next to your cursor only when you point at a row.</p><div class="dir-tags"><span class="good">Feels senior</span><span class="good">Scales to many projects</span><span class="watch">Less visual on touch</span></div></div>
+    <div class="c-list" id="cList"></div>
+    <div class="c-float" id="cFloat"><div class="phone"><img alt=""></div></div>
+  </section>
+
+  <section class="dir" id="d">
+    <div class="dir-head"><span class="dir-letter">D</span><h2>Shelf</h2><p>Every project stands on its own tinted pedestal in one swipeable row, like products on a shelf. Hovering lifts the phone off the shelf.</p><div class="dir-tags"><span class="good">Playful</span><span class="good">Great on phones</span><span class="watch">Some cards start off screen</span></div></div>
+    <div class="d-hint"><span>Swipe or use the arrows</span><div class="d-btns"><button type="button" data-d="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+    <div class="d-shelf" id="dShelf"></div>
+  </section>
+
+  <section class="dir" id="e">
+    <div class="dir-head"><span class="dir-letter">E</span><h2>Spotlight</h2><p>One project at a time on a big tinted stage, with the story, the numbers and three screens. The list on the left works like chapters.</p><div class="dir-tags"><span class="good">Most room per project</span><span class="good">Numbers stand out</span><span class="watch">One project visible at a time</span></div></div>
+    <div class="e-wrap"><div class="e-tabs" id="eTabs" role="tablist"></div><div class="e-stage" id="eStage"><div class="e-copy" id="eCopy"></div><div class="e-phones" id="ePhones"></div></div></div>
+    <div class="note">
+      <div><b>My pick</b>B on the homepage, since it shows the most work in the least space and keeps Zepto Cafe on top.</div>
+      <div><b>Runner-up</b>A is the smallest change from today and makes the numbers impossible to miss.</div>
+      <div><b>Mix</b>C works well as a second, compact list under the grid once there are more than six projects.</div>
+    </div>
+  </section>
+</main>
+
+<script>
+const LOCK = '<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Password protected"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>';
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const P = [
+  { id: 'zepto', co: 'Zepto', logo: 'logos/zepto.png', lock: true, c: '#5a1fb0', t: '#f1ebfb', title: 'Zepto Cafe', href: 'index.html#zepto-cafe',
+    sub: 'Took Cafe from <b>0 to 1</b> and grew it from 40 to <b>650+</b> stores.', num: '650+', label: 'Cafe stores across India, from 40 at launch',
+    shots: ['work/zepto-cafe/01-store-picker.png', 'work/zepto-cafe/02-cafe-home.png', 'work/zepto-cafe/03-menu.png'],
+    stats: [['650+', 'stores'], ['+20%', 'add-ons picked'], ['60K', 'mood orders']],
+    story: 'Hot food in 10 minutes, inside a grocery app. Built to answer two questions on every screen: what should I eat, and can I trust it?' },
+  { id: 'tip', co: 'Swiggy', logo: 'logos/swiggy.png', c: '#d4600c', t: '#fdf0e6', title: 'Tipping Widget', href: 'index.html#tipping-widget',
+    sub: '<b>3% more</b> people tipped their delivery partner.', num: '+3%', label: 'more people tipped, taking the tip rate to 5.2%',
+    card: 'work/tipping-widget/tip-card.png', emoji: ['work/tipping-widget/e-rain.png', 'work/tipping-widget/e-building.png', 'work/tipping-widget/e-tired.png'],
+    stats: [['+3%', 'more people tipped'], ['₹820', 'extra a week'], ['4 days', 'idea to handoff']],
+    story: 'Tiny 64px animations of a partner\u2019s day, the rain, the stairs, the heavy bags, right next to the tip buttons.' },
+  { id: 'dunzo', co: 'Dunzo', logo: 'logos/dunzo.png', c: '#00875a', t: '#e8f7f0', title: 'Dunzo Visuals', href: 'index.html#dunzo-visuals',
+    sub: 'Empathetic motion that <b>moved the numbers</b>.', num: '3', label: 'flows where a friendly face did the explaining',
+    shots: ['work/dunzo/address.png', 'work/dunzo/peak.png'], video: 'work/dunzo/address.mp4',
+    stats: [['3', 'flows'], ['1', 'sticker pack'], ['2 yrs', 'of motion']],
+    story: 'A shopkeeper and a rider who guide sign-up, flag a tricky address and explain the rush-hour wait.' },
+  { id: 'track', co: 'Zepto', logo: 'logos/zepto.png', lock: true, c: '#5a1fb0', t: '#eef0fb', title: 'Order Tracking Page', href: 'index.html#order-tracking-page',
+    sub: 'A tracking screen <b>people talked about</b>.', num: '1 → many', label: 'shipments in one calm page',
+    shots: ['work/order-tracking/new.png', 'work/order-tracking/state-way.png', 'work/order-tracking/state-delivered.png'],
+    stats: [['1 → many', 'shipments'], ['4 days', 'sketch to handoff'], ['6', 'animated states']],
+    story: 'Time and status first, a card for every box, and the veggie gang acting out each state while you wait.' },
+  { id: 'swiggy', co: 'Swiggy', logo: 'logos/swiggy.png', c: '#d4600c', t: '#fdeee8', title: 'Everything Visuals', href: 'index.html#everything-visuals',
+    sub: '<b>4 to 7% higher</b> click-through on banners.', num: '4–7%', label: 'higher click-through on animated banners and tiles',
+    shots: ['work/swiggy-visuals/landmark.png'], wide: 'work/swiggy-visuals/live-01.png',
+    stats: [['4–7%', 'higher CTR'], ['2 yrs', 'of visuals'], ['5', 'kinds of motion']],
+    story: 'Banners, nav tiles, tracking states, splash screens and tiny toggles. Small asks that together made the app feel alive.' },
+  { id: 'cred', co: 'CRED', logo: 'logos/cred.png', c: '#111111', t: '#f2f2f2', title: 'Credit cards and vehicle insurance', short: 'CRED, right now', href: 'mailto:snharin99@gmail.com?subject=Walkthrough%20of%20your%20CRED%20work',
+    sub: 'I can\u2019t share the details here yet, but I\u2019d love to <b>walk you through it</b>.', num: 'Now', label: 'what I\u2019m building at CRED',
+    shots: ['work/cred/cards-home.webp'], stats: [['Now', 'in progress']],
+    story: 'What I\u2019m working on at CRED today. The details stay private for now, but I\u2019m happy to walk you through it.', mail: true },
+];
+const eb = p => `<span class="eyebrow"><img src="${p.logo}" alt=""><span>${p.co}</span>${p.lock ? LOCK : ''}</span>`;
+const phone = src => `<div class="phone"><img src="${src}" alt="" loading="lazy"></div>`;
+const style = p => `--c:${p.c};--t:${p.t}`;
+
+// A
+document.getElementById('aGrid').innerHTML = P.map((p, i) => `
+  <a class="a-card${i === 0 ? ' wide' : ''}" href="${p.href}" style="${style(p)}">
+    ${eb(p)}<div class="a-num">${p.num}</div><div class="a-label">${p.label}</div><div class="a-title">${p.title}</div>
+    <div class="a-media">${p.card ? `<img class="card" src="${p.card}" alt="" loading="lazy">` : phone(p.shots[p.id === 'zepto' ? 1 : 0])}</div>
+  </a>`).join('');
+
+// B
+const B = {
+  zepto: p => `<div class="b-fan">${p.shots.map(phone).join('')}</div>`,
+  tip: p => `<img class="b-tipcard" src="${p.card}" alt="" loading="lazy">${p.emoji.map((e, i) => `<img class="b-emo e${i + 1}" src="${e}" alt="" loading="lazy">`).join('')}`,
+  dunzo: p => `<div class="b-solo"><div class="phone" style="position:relative"><img src="${p.shots[0]}" alt="" loading="lazy"><video style="position:absolute;left:4%;top:51%;width:92%;aspect-ratio:857/378;object-fit:cover" src="${p.video}#t=0.1" muted loop playsinline autoplay></video></div></div>`,
+  track: p => `<div class="b-solo">${phone(p.shots[1])}</div>`,
+  swiggy: p => `<img class="b-wide-img" src="${p.wide}" alt="" loading="lazy">`,
+  cred: p => `<span class="pill-cta">Email for a walkthrough ${ARROW.replace('aria-hidden', 'width="13" height="13" aria-hidden')}</span><div class="b-solo">${phone(p.shots[0])}</div>`,
+};
+const bClass = { zepto: 'b-zepto', tip: 'b-tip', dunzo: 'b-dunzo', track: 'b-small', swiggy: 'b-small', cred: 'b-cred' };
+document.getElementById('bGrid').innerHTML = P.map(p => `
+  <a class="b-tile ${bClass[p.id]}" href="${p.href}" style="${style(p)}">${eb(p)}<h3>${p.short || p.title}</h3><p class="sub">${p.sub}</p>${B[p.id](p)}</a>`).join('');
+
+// C
+const fl = document.getElementById('cFloat'), flImg = fl.querySelector('img');
+document.getElementById('cList').innerHTML = P.map((p, i) => `
+  <a class="c-row" href="${p.href}" style="${style(p)}" data-shot="${(p.shots || [p.card])[p.id === 'zepto' ? 1 : 0]}">
+    <span class="c-i">0${i + 1}</span>
+    <span class="c-title"><small><img src="${p.logo}" alt="">${p.co}${p.lock ? LOCK : ''}</small>${p.short || p.title}</span>
+    <span class="c-sub">${p.sub}</span>
+    <span class="c-metric">${p.num}<small>${p.label.split(',')[0]}</small></span>
+    <svg class="c-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+  </a>`).join('');
+let fx = 0, fy = 0, tx = 0, ty = 0, raf = 0;
+const follow = () => { fx += (tx - fx) * 0.18; fy += (ty - fy) * 0.18; fl.style.left = fx + 'px'; fl.style.top = fy + 'px'; raf = Math.abs(tx - fx) + Math.abs(ty - fy) > 0.5 ? requestAnimationFrame(follow) : 0; };
+document.querySelectorAll('.c-row').forEach(r => {
+  r.addEventListener('mouseenter', e => { flImg.src = r.dataset.shot; fl.classList.add('show'); if (!fx) { fx = tx = e.clientX + 150; fy = ty = e.clientY; } });
+  r.addEventListener('mouseleave', () => fl.classList.remove('show'));
+  r.addEventListener('mousemove', e => { tx = e.clientX + 150; ty = e.clientY; if (!raf) raf = requestAnimationFrame(follow); });
+});
+
+// D
+const shelf = document.getElementById('dShelf');
+shelf.innerHTML = P.map(p => `
+  <a class="d-item" href="${p.href}" style="${style(p)}">
+    <div class="d-stage">${p.card ? `<img class="card" src="${p.card}" alt="" loading="lazy">` : phone(p.id === 'swiggy' ? p.shots[0] : p.shots[p.id === 'zepto' ? 1 : 0])}</div>
+    <div class="d-meta">${eb(p)}<h3>${p.short || p.title}</h3><span class="chip">${p.num} · ${p.label.split(',')[0]}</span></div>
+  </a>`).join('');
+document.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => shelf.scrollBy({ left: +b.dataset.d * 262, behavior: 'smooth' })));
+
+// E
+const tabs = document.getElementById('eTabs'), stage = document.getElementById('eStage'), copy = document.getElementById('eCopy'), phones = document.getElementById('ePhones');
+tabs.innerHTML = P.map((p, i) => `<button class="e-tab${i ? '' : ' on'}" type="button" role="tab" data-i="${i}" style="${style(p)}"><img src="${p.logo}" alt=""><span><b>${p.short || p.title}</b><span>${p.co}</span></span><i class="bar"></i></button>`).join('');
+let cur = -1;
+function show(i) {
+  if (i === cur) return; cur = i; const p = P[i];
+  tabs.querySelectorAll('.e-tab').forEach((t, k) => t.classList.toggle('on', k === i));
+  stage.classList.add('swap');
+  setTimeout(() => {
+    stage.style.cssText = style(p);
+    copy.innerHTML = `${eb(p)}<h3>${p.title}</h3><p>${p.story}</p><div class="e-stats">${p.stats.map(s => `<div class="e-stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div><a class="e-cta" href="${p.href}">${p.mail ? 'Email for a walkthrough' : 'Read the case study'} ${ARROW}</a>`;
+    const shots = p.card ? [] : p.shots;
+    phones.innerHTML = p.card ? `<img class="phone solo" style="width:76%;left:12%;border-radius:20px;transform:translateY(-50%) rotate(-2deg)" src="${p.card}" alt="">` : shots.length === 1 ? `<div class="phone solo">${'<img src="' + shots[0] + '" alt="">'}</div>` : shots.map(phone).join('');
+    requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('swap')));
+  }, copy.innerHTML ? 260 : 0);
+}
+tabs.addEventListener('click', e => { const t = e.target.closest('.e-tab'); if (t) show(+t.dataset.i); });
+show(0);
+
+// table of contents follows the scroll
+const links = [...document.querySelectorAll('#toc a')];
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('.dir').forEach(d => io.observe(d));
+</script>
+</body>
+</html>
