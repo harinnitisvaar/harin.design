@@ -314,6 +314,11 @@ body:not(.cs-page) { background: #fff; }
 .lay .tile-play > .tcap { width: 100%; padding: 16px 0 0; }
 .lay .tile-play .card-media { flex: 1 0 auto; border-radius: 20px; mix-blend-mode: normal; }
 .lay .tile-play.framed .tbox { background: #fff; } .lay .tile-play.framed .card-media { background: transparent; }
+/* explorations sit in tiles like the proudest-work cards: the same white card and hairline, the title and one line up top, the video under them */
+.lay .tile-play { display: flex; flex-direction: column; padding: 24px 24px 26px; border: 0; border-radius: 28px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
+.lay .tile-play > .tcap { order: -1; display: block; width: 100%; height: auto; padding: 0 0 18px; text-align: left; white-space: normal; opacity: 1; }
+.lay .tile-play > .tcap b { display: block; overflow: visible; font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
+.lay .tile-play > .tcap i { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 3.1em; margin: 6px 0 0; font-size: 11.5px; line-height: 1.55; letter-spacing: -0.01em; color: var(--g500); text-wrap: pretty; }
 /* subcopy under the section titles */
 .msec-head { flex-direction: column; gap: 6px; }
 .msec-sub { max-width: 420px; font-size: 11.5px; line-height: 1.6; color: var(--g500); text-wrap: balance; }
@@ -1965,6 +1970,23 @@ html { scrollbar-gutter: stable; }
 .cs-intro { flex-direction: row; gap: 48px; width: auto; }
 .cs-intro-text { flex: none; width: 340px; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 0; }
 .cs-intro-text .cs-p { margin-top: 16px; max-width: 360px; font-size: 14.5px; }
+/* intro summary: problem, solution, outcome, impact in a 2 by 2 grid, then a jump to the results */
+.cs-tldr { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(0, 0, 0, 0.07); }
+.cs-tldr dt { font-size: 10.5px; font-weight: 500; color: var(--g400); letter-spacing: 0.01em; }
+.cs-tldr dd { margin-top: 4px; font-size: 11.5px; line-height: 1.5; color: var(--g700); letter-spacing: -0.005em; text-wrap: pretty; }
+.cs-tldr div:last-child dd { color: var(--ink); font-weight: 500; }
+.cs-pill.cs-to-impact { margin-top: 18px; background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+.cs-pill.cs-to-impact:hover { background: var(--ink); color: var(--white); box-shadow: none; }
+@media (min-width: 769px) { .cs-intro-text:has(.cs-tldr) { width: 380px; gap: 24px; } .cs-intro-text:has(.cs-tldr) .cs-p { font-size: 13.5px; } }
+/* shorter screens: the summary already says it, so the second paragraph steps aside, then the credits */
+@media (min-width: 769px) and (max-height: 860px) {
+  .cs-intro-text:has(.cs-tldr) .cs-p + .cs-p { display: none; }
+  #cs .cs-intro-text:has(.cs-tldr) .cs-intro-logo, .cs-intro-text:has(.cs-tldr) .cs-intro-logo { width: 48px; height: 48px; margin-bottom: 10px; }
+  .cs-intro-text:has(.cs-tldr) .cs-tldr { margin-top: 18px; padding-top: 16px; gap: 12px 18px; }
+}
+@media (min-width: 769px) and (max-height: 760px) { .cs-intro-text:has(.cs-tldr) .cs-meta { display: none; } }
+.cs-to-impact svg { transition: transform 0.3s var(--spring); }
+.cs-to-impact:hover svg { transform: translateX(2px); }
 .cs-meta { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; font-size: 11px; max-width: 360px; }
 .cs-meta dt { color: var(--g400); }
 .cs-meta dd { color: var(--g700); }
@@ -3124,7 +3146,7 @@ init();
         <div class="sw-slot"><a class="case sw-card" href="#dunzo-visuals" style="--ink-c:#00875a;--tint:#e8f7f0"><span class="sw-eyebrow"><img class="case-icon" src="logos/dunzo.png" alt="Dunzo logo"><span>Dunzo</span></span><span class="case-title">Dunzo Visuals</span><span class="case-sub">Empathetic motion that <b>moved the numbers</b>.</span><span class="case-hero sw-media is-phone" aria-hidden="true"><span class="sw-shot"><img src="work/dunzo/address.png" alt="" loading="lazy"><span class="sw-over" style="left:4%;top:51%;width:92%;aspect-ratio:857/378"><video src="work/dunzo/address.mp4#t=0.1" muted loop playsinline autoplay preload="metadata"></video></span></span></span></a></div>
         <div class="sw-slot"><a class="case sw-card" href="#order-tracking-page" style="--ink-c:#5a1fb0;--tint:#eef0fb"><span class="sw-eyebrow"><img class="case-icon" src="logos/zepto.png" alt="Zepto logo"><span>Zepto</span><svg class="case-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Password protected" role="img"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></span><span class="case-title">Order Tracking Page</span><span class="case-sub">A tracking screen <b>people talked about</b>.</span><span class="case-hero sw-media is-phone" aria-hidden="true"><img src="work/order-tracking/state-way.png" alt="" loading="lazy"></span></a></div>
         <div class="sw-slot"><a class="case sw-card" href="#everything-visuals" style="--ink-c:#d4600c;--tint:#fdeee8"><span class="sw-eyebrow"><img class="case-icon" src="logos/swiggy.png" alt="Swiggy logo"><span>Swiggy</span></span><span class="case-title">Everything Visuals</span><span class="case-sub"><b>4 to 7% higher</b> click-through on banners.</span><span class="case-hero sw-media is-lottie" aria-hidden="true"><span class="case-lottie" data-lottie="work/swiggy-visuals/l/pan.json"></span></span></a></div>
-        <div class="sw-slot wide full"><a class="case sw-card" href="https://www.linkedin.com/in/harinnitisvaar/" target="_blank" rel="noopener" aria-label="CRED: credit cards and vehicle insurance. Ask me for a walkthrough on LinkedIn (opens in a new tab)" style="--ink-c:#111;--tint:#f2f2f2"><span class="sw-eyebrow"><img class="case-icon" src="logos/cred.png" alt="CRED logo"><span>CRED</span></span><span class="case-title">Credit cards and vehicle insurance</span><span class="case-sub">I can't share the details here yet, but I'd love to <b>walk you through it</b>.</span><span class="cred-cta">DM for walkthrough <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="case-hero sw-media is-phone" aria-hidden="true"><img src="work/cred/cards-home.webp" alt="" loading="lazy"></span></a></div>
+        <div class="sw-slot wide full"><a class="case sw-card" href="mailto:snharin99@gmail.com?subject=Walkthrough%20of%20your%20CRED%20work" aria-label="CRED: credit cards and vehicle insurance. Email me for a walkthrough" style="--ink-c:#111;--tint:#f2f2f2"><span class="sw-eyebrow"><img class="case-icon" src="logos/cred.png" alt="CRED logo"><span>CRED</span></span><span class="case-title">Credit cards and vehicle insurance</span><span class="case-sub">I can't share the details here yet, but I'd love to <b>walk you through it</b>.</span><span class="cred-cta">DM for walkthrough <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="case-hero sw-media is-phone" aria-hidden="true"><img src="work/cred/cards-home.webp" alt="" loading="lazy"></span></a></div>
       </div>
     </section>
     <section class="msec" id="featured" data-nav="featured" aria-labelledby="h-feat">
@@ -3243,7 +3265,7 @@ function tileHTML(t) {
       <div class="tbox"><div class="card-media">
         <video playsinline muted loop preload="none" data-idx="${i}" data-src="${w.video}"><source data-src="${w.video}" type="video/mp4"></video>
         <img class="card-poster" src="${w.poster}" alt="" aria-hidden="true" loading="lazy" decoding="async">
-      </div></div>${cap(w.title)}
+      </div></div>${cap(w.title, (w.story.match(/^.*?[.?!](?=\s|$)/) || [''])[0])}
     </div>`;
 }
 function makeTiles(items) {
@@ -3958,6 +3980,9 @@ window.WorkLock = (function () {
                 <h2 class="cs-h1" id="csTitle">Zepto Cafe</h2>
                 <p class="cs-p">Zepto was the grocery app. The plan was to make it the food app too, and to own one idea: hot food in 10 minutes <span class="e">⏱️</span>.</p>
                 <p class="cs-p">This is V1. We started with zero Cafe kitchens, launched with 40, and grew past 650 across India.</p>
+              
+                <dl class="cs-tldr"><div><dt>Problem</dt><dd>Hot food in 10 minutes sounded too fast to be fresh, and nobody looks for food in a grocery app.</dd></div><div><dt>Solution</dt><dd>Cafe inside Zepto: a front door on the store picker, a home that proves it’s fresh, and quick ways to order.</dd></div><div><dt>Outcome</dt><dd>Launched with 40 kitchens and grew past 650 across India.</dd></div><div><dt>Impact</dt><dd>60K orders from mood collections in two months. +20% add-ons, +13% more orders.</dd></div></dl>
+                <button class="cs-pill cs-ghost cs-to-impact" type="button" data-cs-go="impact">Take me to impact <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
               <dl class="cs-meta">
                 <dt>Role</dt><dd>Taking Cafe from 0 to 1</dd>
@@ -4019,6 +4044,23 @@ window.WorkLock = (function () {
                 <q>For the kids, <mark>I need to know who cooked it and when.</mark></q>
                 <q>10 minutes? <mark>Sounds like it was already sitting somewhere.</mark></q>
               </div>
+            </div>
+          </div>
+        </section>
+
+
+        <div class="cs-link" aria-hidden="true"><i class="cs-link-dot"></i><i class="cs-link-line"></i><svg class="cs-link-head" viewBox="0 0 10 14"><path d="M2 2l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+        <!-- WHAT WE HEARD -->
+        <section class="cs-frame">
+          <span class="cs-frame-name">User research / What we heard</span>
+          <div class="cs-card cs-ideas">
+            <span class="cs-num">Research · what we heard</span>
+            <h3 class="cs-h2">Three groups, the same three worries</h3>
+            <div class="cs-ideas-row">
+              <div class="cs-idea"><small>40-minute lunch breaks, 4 pm desk cravings</small><b>Short on time</b><img class="a" data-src="work/zepto-cafe/fluent/stopwatch.png" alt="" loading="lazy"></div>
+              <div class="cs-idea"><small>&ldquo;Is it fresh, or just heated up?&rdquo;</small><b>Not sure it&rsquo;s fresh</b><img class="a" data-src="work/zepto-cafe/fluent/eyes.png" alt="" loading="lazy"></div>
+              <div class="cs-idea"><small>&ldquo;Who cooked it, and when?&rdquo;</small><b>Want to see the kitchen</b><img class="a" data-src="work/zepto-cafe/fluent/plate.png" alt="" loading="lazy"></div>
             </div>
           </div>
         </section>
@@ -4343,6 +4385,9 @@ window.WorkLock = (function () {
                 <h2 class="cs-h1" id="csTipTitle">Tipping Widget</h2>
                 <p class="cs-p">Tipping is a tiny moment in checkout. Most people scroll right past it.</p>
                 <p class="cs-p">I wanted it to feel like it's about a person, not a button. A few tiny illustrations later, tips went up by 3%.</p>
+              
+                <dl class="cs-tldr"><div><dt>Problem</dt><dd>The tip screen was a cold row of ₹ buttons. Nothing showed the person bringing your order.</dd></div><div><dt>Solution</dt><dd>Tiny animated illustrations of a partner’s day, right next to the tip buttons.</dd></div><div><dt>Outcome</dt><dd>Shipped in 4 days, from idea to handoff.</dd></div><div><dt>Impact</dt><dd>+3% more people tipped, taking the tip rate to 5.2%. About ₹820 extra a week for partners.</dd></div></dl>
+                <button class="cs-pill cs-ghost cs-to-impact" type="button" data-cs-go="impact">Take me to impact <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
               <dl class="cs-meta">
                 <dt>Role</dt><dd>Ideation + motion + execution</dd>
@@ -4562,6 +4607,9 @@ window.WorkLock = (function () {
                 <h2 class="cs-h1" id="csTrackTitle">Order Tracking Page</h2>
                 <p class="cs-p">The tracking page was made for one order and one delivery. Then Zepto started sending one order in many boxes, and the old page couldn't keep up.</p>
                 <p class="cs-p">I cleaned it up, made room for many shipments, and added a little joy while you wait.</p>
+              
+                <dl class="cs-tldr"><div><dt>Problem</dt><dd>You had to hunt for your delivery time, and the page had no room for an order split into many boxes.</dd></div><div><dt>Solution</dt><dd>Time and status first, a card for each shipment, and the veggie gang acting out every state.</dd></div><div><dt>Outcome</dt><dd>A calmer page that also works for scheduled orders and returns.</dd></div><div><dt>Impact</dt><dd>People shared a tracking page: “This is the coolest thing I’ve seen today.”</dd></div></dl>
+                <button class="cs-pill cs-ghost cs-to-impact" type="button" data-cs-go="reactions">Take me to impact <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
               <dl class="cs-meta">
                 <dt>Role</dt><dd>Product design + ideation + motion + illustration</dd>
@@ -4800,6 +4848,8 @@ window.WorkLock = (function () {
                 <h2 class="cs-h1" id="csDunzoTitle">Dunzo Visuals</h2>
                 <p class="cs-p">At Dunzo, I was the person who drew things and made them move.</p>
                 <p class="cs-p">Here are three small problems where a friendly illustration did most of the work, and one sticker pack, just for fun.</p>
+              
+                <dl class="cs-tldr"><div><dt>Problem</dt><dd>Cold sign-up screens, partners lost at the wrong address, and rush-hour waits that sent people to support.</dd></div><div><dt>Solution</dt><dd>A friendly shopkeeper and rider who guide sign-up, flag a tricky address and explain the wait.</dd></div><div><dt>Outcome</dt><dd>Characters only where people dropped off or got confused, plus a sticker pack for fun.</dd></div><div><dt>Impact</dt><dd>Waits and warnings people understood at a glance, without another line of status text.</dd></div></dl>
               </div>
               <dl class="cs-meta">
                 <dt>Role</dt><dd>Motion + ideation</dd>
@@ -4985,6 +5035,9 @@ window.WorkLock = (function () {
                 <h2 class="cs-h1" id="csSwiggyTitle">Everything Visuals</h2>
                 <p class="cs-p">Two years of "can you make this a bit more fun?".</p>
                 <p class="cs-p">Banners, nav tiles, tracking states, splash screens, tiny toggles. None of them is a big project on its own, but together they're what makes an app feel alive.</p>
+              
+                <dl class="cs-tldr"><div><dt>Problem</dt><dd>Lots of small asks: more taps on banners, a dull tracking wait, a blank loading screen.</dd></div><div><dt>Solution</dt><dd>Light motion on banners, nav tiles, tracking states, splash screens and toggles.</dd></div><div><dt>Outcome</dt><dd>Two years of small pieces that gave the app its personality.</dd></div><div><dt>Impact</dt><dd>4 to 7% higher click-through on animated banners and tiles.</dd></div></dl>
+                <button class="cs-pill cs-ghost cs-to-impact" type="button" data-cs-go="banner-impact">Take me to impact <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
               <dl class="cs-meta">
                 <dt>Role</dt><dd>Visual designer</dd>
@@ -5029,7 +5082,7 @@ window.WorkLock = (function () {
         <div class="cs-link" aria-hidden="true"><i class="cs-link-dot"></i><i class="cs-link-line"></i><svg class="cs-link-head" viewBox="0 0 10 14"><path d="M2 2l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
         <!-- CTR IMPACT -->
-        <section class="cs-frame">
+        <section class="cs-frame" data-chapter="banner-impact">
           <span class="cs-frame-name">Banners / Impact</span>
           <div class="cs-card cs-cimpact">
             <div class="cs-cimpact-text">
@@ -6584,7 +6637,12 @@ document.querySelectorAll('.cs-nav').forEach(function (n) { ElasticNav(n, [].sli
   document.addEventListener('focusin', fromCard);
   document.addEventListener('touchstart', fromCard, { passive: true });
   var mo = new MutationObserver(function (ms) { ms.forEach(function (m) { var c = m.target.classList; if (c.contains('is-open')) warm(m.target, true); else if (c.contains('warm')) warm(m.target); }); });
-  document.querySelectorAll('.cs').forEach(function (cs) { mo.observe(cs, { attributes: true, attributeFilter: ['class'] }); });
+  document.querySelectorAll('.cs').forEach(function (cs) {
+    mo.observe(cs, { attributes: true, attributeFilter: ['class'] });
+    // a case study opened straight from the link (or a reload) is already open before this runs: load it now,
+    // or its pictures stay as empty boxes
+    if (cs.classList.contains('is-open')) warm(cs, true);
+  });
 })();
 </script>
 </body>
