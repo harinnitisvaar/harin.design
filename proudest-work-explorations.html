@@ -180,12 +180,97 @@ img, video { display: block; max-width: 100%; }
 .note div { padding: 14px 16px; border-radius: 16px; background: var(--g50); font-size: 12px; line-height: 1.55; color: var(--g700); }
 .note b { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 600; color: var(--g500); }
 
+
+/* ─── F · Glow cards: a white header card floating over a soft brand glow ─── */
+.g-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; perspective: 1600px; }
+.g-card {
+  --rx: 0deg; --ry: 0deg; --gx: 0px; --gy: 0px; --ex: 0px; --ey: 0px; --mx: 50%; --my: 50%;
+  position: relative; display: flex; flex-direction: column; height: 660px; padding: 8px; border-radius: 36px; overflow: hidden; isolation: isolate;
+  background: #f8f6f2; cursor: pointer; transform-style: preserve-3d; -webkit-tap-highlight-color: transparent;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--press, 1));
+  box-shadow: 0 0 0 1px rgba(15, 29, 58, 0.05), 0 30px 60px -50px rgba(15, 29, 58, 0);
+  transition: box-shadow 0.6s var(--ease), --press 0.3s;
+  opacity: 0; translate: 0 40px;
+}
+.g-card.in { opacity: 1; translate: 0 0; transition: opacity 0.8s var(--ease) var(--d, 0s), translate 1s var(--spring) var(--d, 0s), box-shadow 0.6s var(--ease); }
+.g-card.hot { box-shadow: 0 0 0 1px rgba(15, 29, 58, 0.04), 0 50px 90px -40px color-mix(in srgb, var(--c1) 55%, transparent); }
+.g-card.pressed { --press: 0.975; }
+
+.g-top {
+  position: relative; z-index: 3; display: flex; flex-direction: column; min-height: 236px; padding: 22px 24px 20px; border-radius: 29px; overflow: hidden;
+  background: #fff; box-shadow: 0 1px 2px rgba(15, 29, 58, 0.04), 0 14px 34px -16px rgba(15, 29, 58, 0.16);
+  transform: translateZ(14px); transition: transform 0.9s var(--spring), box-shadow 0.6s;
+}
+.g-card.hot .g-top { transform: translateZ(14px) translateY(-4px); box-shadow: 0 1px 2px rgba(15, 29, 58, 0.04), 0 26px 50px -20px rgba(15, 29, 58, 0.22); }
+/* a soft light that follows the pointer across the white card */
+.g-top::before { content: ""; position: absolute; inset: -40%; background: radial-gradient(circle at var(--mx) var(--my), color-mix(in srgb, var(--c3) 70%, transparent), transparent 34%); opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+.g-card.hot .g-top::before { opacity: 0.7; }
+.g-eb { position: relative; display: flex; align-items: center; gap: 6px; font-size: 14px; letter-spacing: -0.01em; color: #9b9fa7; }
+.g-eb .lock { width: 12px; height: 12px; }
+.g-title { position: relative; margin-top: auto; font-size: 36px; font-weight: 500; line-height: 1.02; letter-spacing: -0.05em; color: #15171c; }
+.g-title .w { display: inline-block; white-space: nowrap; }
+.g-title .ch { display: inline-block; transform-origin: 50% 100%; }
+.g-card.wave .g-title .ch { animation: g-wave 0.9s var(--spring) calc(var(--i) * 26ms) both; }
+@keyframes g-wave { 0% { transform: none; } 30% { transform: translateY(-9px) rotate(-4deg) scaleY(1.06); } 60% { transform: translateY(1px) scaleY(0.97); } 100% { transform: none; } }
+.g-meta { position: relative; display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 14.5px; letter-spacing: -0.015em; color: #15171c; }
+.g-meta > span:first-child { display: flex; align-items: center; gap: 7px; }
+.g-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--c1); }
+.g-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--c1); opacity: 0; }
+.g-card.hot .g-dot::after { animation: g-ping 1.4s ease-out infinite; }
+@keyframes g-ping { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(3.4); opacity: 0; } }
+.g-open { display: inline-flex; align-items: center; gap: 4px; color: #9b9fa7; transition: color 0.3s; }
+.g-open svg { width: 14px; height: 14px; opacity: 0; transform: translateX(-8px); transition: transform 0.5s var(--spring), opacity 0.3s; }
+.g-card.hot .g-open { color: #15171c; }
+.g-card.hot .g-open svg { opacity: 1; transform: none; }
+
+.g-stage { position: relative; flex: 1; margin-top: -70px; transform-style: preserve-3d; }
+.g-bloom { position: absolute; left: 50%; bottom: -46%; width: 160%; aspect-ratio: 1; translate: -50% 0; transform: scale(0.35); transition: transform 1.4s var(--spring); pointer-events: none; }
+.g-card.in .g-bloom { transform: scale(1); }
+.g-card.in.hot .g-bloom { transform: scale(1.16); }
+.g-glow {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--c1) 0%, var(--c2) 24%, var(--c3) 46%, color-mix(in srgb, var(--c3) 35%, transparent) 60%, transparent 70%);
+  transform: translate(var(--gx), var(--gy)); filter: blur(4px) saturate(1); transition: filter 0.6s;
+  animation: g-breathe 7s ease-in-out infinite;
+}
+.g-card.hot .g-glow { filter: blur(4px) saturate(1.35) brightness(1.04); }
+@keyframes g-breathe { 0%, 100% { scale: 1; rotate: 0deg; } 50% { scale: 1.05; rotate: 8deg; } }
+/* the wobbly, sun-like edge from the reference: a second ring of soft lobes that slowly turns */
+.g-glow::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--c3) 80%, transparent) 0 6deg, transparent 6deg 12deg); filter: blur(10px); opacity: 0.55; animation: g-spin 40s linear infinite; mask: radial-gradient(circle, transparent 52%, #000 60%, transparent 72%); }
+.g-card.hot .g-glow::before { animation-duration: 8s; }
+@keyframes g-spin { to { rotate: 360deg; } }
+.g-grain { position: absolute; inset: 0; z-index: 1; opacity: 0.22; mix-blend-mode: overlay; pointer-events: none; border-radius: 0 0 28px 28px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+.g-obj { position: absolute; z-index: 2; left: 50%; bottom: 0; width: 46%; transform: translate(-50%, 80%) rotate(-6deg) translateZ(20px); transition: transform 1s var(--spring); }
+.g-obj.card-obj { width: 80%; transform: translate(-50%, 92%) rotate(-6deg); }
+.g-obj .phone { border-radius: 24px; box-shadow: 0 0 0 1px rgba(15, 29, 58, 0.06), 0 30px 50px -22px rgba(15, 29, 58, 0.45); }
+.g-obj img.tcard { width: 100%; border-radius: 18px; box-shadow: 0 0 0 1px rgba(15, 29, 58, 0.06), 0 30px 50px -22px rgba(15, 29, 58, 0.4); }
+.g-card.hot .g-obj { transform: translate(-50%, 6%) rotate(0deg) translateZ(60px); }
+.g-card.hot .g-obj.card-obj { transform: translate(-50%, -40%) rotate(-2deg) translateZ(60px); }
+
+.g-eyes { position: absolute; z-index: 3; left: 50%; top: 46%; transform: translate(calc(-50% + var(--ex)), calc(-50% + var(--ey))) translateZ(80px); pointer-events: none; }
+.g-eyes-in { display: flex; align-items: flex-start; gap: 14px; transition: transform 1s var(--spring); }
+.g-card.hot .g-eyes-in { transform: translate(118%, -150%) scale(0.72) rotate(8deg); }
+.g-eyes i { display: block; width: 30px; height: 42px; border-radius: 48% / 46%; background: #fff; rotate: -16deg; box-shadow: 0 8px 18px -8px rgba(15, 29, 58, 0.35), inset 0 -3px 0 rgba(15, 29, 58, 0.05); transition: transform 0.11s ease-in; }
+.g-eyes i + i { margin-top: 10px; rotate: -12deg; }
+.g-card.blink .g-eyes i { transform: scaleY(0.12); }
+.g-card.hot .g-eyes i { animation: g-hop 0.7s var(--spring) both; }
+.g-card.hot .g-eyes i + i { animation-delay: 0.06s; }
+@keyframes g-hop { 0% { transform: none; } 40% { transform: translateY(-10px) scaleY(1.12) scaleX(0.92); } 70% { transform: translateY(2px) scaleY(0.9) scaleX(1.06); } 100% { transform: none; } }
+@media (hover: none) {
+  .g-obj { transform: translate(-50%, 42%) rotate(-3deg); }
+  .g-obj.card-obj { transform: translate(-50%, 30%) rotate(-3deg); }
+  .g-eyes-in { transform: translate(110%, -120%) scale(0.72); }
+}
+@media (prefers-reduced-motion: reduce) { .g-glow, .g-glow::before { animation: none; } .g-card.wave .g-title .ch, .g-card.hot .g-eyes i { animation: none; } }
 @media (max-width: 900px) {
   .page { padding: 40px 18px 80px; }
   .intro h1 { font-size: 30px; }
   .dir-head { grid-template-columns: auto 1fr; }
   .dir-tags { grid-column: 1 / -1; grid-row: auto; justify-content: flex-start; }
-  .a-grid { grid-template-columns: minmax(0, 1fr); }
+  .a-grid, .g-grid { grid-template-columns: minmax(0, 1fr); }
+  .g-card { height: 600px; }
   .a-card.wide { grid-column: auto; grid-template-columns: 1fr; aspect-ratio: 3 / 4; }
   .a-card.wide .a-media { grid-column: auto; grid-row: auto; }
   .b-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 220px; }
@@ -208,12 +293,18 @@ img, video { display: block; max-width: 100%; }
 <main class="page">
   <header class="intro">
     <small>harin.design · design explorations</small>
-    <h1>Proudest work so far, five ways</h1>
-    <p>Five directions for the "Proudest work so far" section, built with the real screens. Every card responds to hover. Each one comes with what it's good at and what to watch for.</p>
+    <h1>Proudest work so far, six ways</h1>
+    <p>Six directions for the "Proudest work so far" section, built with the real screens. Every card responds to hover. Each one comes with what it's good at and what to watch for.</p>
   </header>
   <nav class="toc" id="toc">
-    <a href="#a">A · Metric first</a><a href="#b">B · Bento</a><a href="#c">C · Index</a><a href="#d">D · Shelf</a><a href="#e">E · Spotlight</a>
+    <a href="#f">F · Glow cards</a><a href="#a">A · Metric first</a><a href="#b">B · Bento</a><a href="#c">C · Index</a><a href="#d">D · Shelf</a><a href="#e">E · Spotlight</a>
   </nav>
+
+
+  <section class="dir" id="f">
+    <div class="dir-head"><span class="dir-letter">F</span><h2>Glow cards</h2><p>Your reference: a white card with the story and the number, floating over a soft glow in the brand's colour, with a little face keeping you company. Point at a card: it tilts toward you, the glow blooms and follows, the title waves, and the work rises out of the light while the eyes hop aside to watch.</p><div class="dir-tags"><span class="good">Most delightful</span><span class="good">Tall, roomy cards</span><span class="watch">Work shows fully on hover</span></div></div>
+    <div class="g-grid" id="gGrid"></div>
+  </section>
 
   <section class="dir" id="a">
     <div class="dir-head"><span class="dir-letter">A</span><h2>Metric first</h2><p>The number leads, in the brand's colour, and the phone rises in on hover. A recruiter gets the result in one glance before reading a single word.</p><div class="dir-tags"><span class="good">Fast to scan</span><span class="good">Close to today's cards</span><span class="watch">Needs a number per project</span></div></div>
@@ -351,6 +442,75 @@ function show(i) {
 }
 tabs.addEventListener('click', e => { const t = e.target.closest('.e-tab'); if (t) show(+t.dataset.i); });
 show(0);
+
+
+// F · glow cards
+const G = {
+  zepto: { c: ['#7b2ff0', '#b77bff', '#ecdcff'], eb: 'zepto • cafe • 0 to 1', k: 'impact', v: '650+ stores', shot: 'work/zepto-cafe/02-cafe-home.png' },
+  tip: { c: ['#ec6a1f', '#f6a944', '#fbe3b8'], eb: 'swiggy • checkout • 4 days', k: 'impact', v: '+3% more tips', card: 'work/tipping-widget/tip-card.png' },
+  dunzo: { c: ['#00a86b', '#5fdcaa', '#d3f6e5'], eb: 'dunzo • motion • 2020–22', k: 'impact', v: 'fewer lost partners', shot: 'work/dunzo/address.png', video: 'work/dunzo/address.mp4' },
+  track: { c: ['#4f46e5', '#9aa1ff', '#e2e4ff'], eb: 'zepto • tracking • 4 days', k: 'impact', v: 'people shared it', shot: 'work/order-tracking/state-way.png' },
+  swiggy: { c: ['#ff4f2e', '#ff9a6a', '#ffe1d3'], eb: 'swiggy • visuals • 2022–24', k: 'impact', v: '4–7% higher ctr', shot: 'work/swiggy-visuals/landmark.png' },
+  cred: { c: ['#2b2b2e', '#9b9ba3', '#ececef'], eb: 'cred • cards + insurance • now', k: 'status', v: 'in progress', shot: 'work/cred/cards-home.webp', open: 'email' },
+};
+const split = t => t.split(' ').map((w, wi, a) => `<span class="w">${[...w].map(ch => `<span class="ch">${ch}</span>`).join('')}</span>${wi < a.length - 1 ? ' ' : ''}`).join('');
+const gGrid = document.getElementById('gGrid');
+gGrid.innerHTML = P.map((p, i) => { const g = G[p.id];
+  const obj = g.card ? `<div class="g-obj card-obj"><img class="tcard" src="${g.card}" alt="" loading="lazy"></div>`
+    : `<div class="g-obj"><div class="phone" style="position:relative"><img src="${g.shot}" alt="" loading="lazy">${g.video ? `<video style="position:absolute;left:4%;top:51%;width:92%;aspect-ratio:857/378;object-fit:cover" src="${g.video}#t=0.1" muted loop playsinline autoplay></video>` : ''}</div></div>`;
+  return `<a class="g-card" href="${p.href}" style="--c1:${g.c[0]};--c2:${g.c[1]};--c3:${g.c[2]};--d:${i * 0.08}s" aria-label="${p.title}">
+    <div class="g-top"><span class="g-eb">${g.eb}${p.lock ? LOCK : ''}</span><h3 class="g-title">${split(p.short || p.title)}</h3>
+      <div class="g-meta"><span>${g.k} <i class="g-dot"></i> ${g.v}</span><span class="g-open">${g.open || 'read'} ${ARROW}</span></div></div>
+    <div class="g-stage"><div class="g-bloom"><div class="g-glow"></div></div><div class="g-grain"></div>${obj}<div class="g-eyes"><div class="g-eyes-in"><i></i><i></i></div></div></div>
+  </a>`; }).join('');
+gGrid.querySelectorAll('.g-title').forEach(t => t.querySelectorAll('.ch').forEach((c, i) => c.style.setProperty('--i', i)));
+
+(function () {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cards = [...gGrid.querySelectorAll('.g-card')];
+  // springs: every value chases its target with a little overshoot
+  const KEYS = ['rx', 'ry', 'gx', 'gy', 'ex', 'ey'];
+  const st = new Map(cards.map(c => [c, { x: Object.fromEntries(KEYS.map(k => [k, 0])), v: Object.fromEntries(KEYS.map(k => [k, 0])), t: Object.fromEntries(KEYS.map(k => [k, 0])) }]));
+  let running = false;
+  function tick() {
+    let busy = false;
+    st.forEach((s, c) => {
+      KEYS.forEach(k => {
+        s.v[k] += (s.t[k] - s.x[k]) * 0.09; s.v[k] *= 0.78; s.x[k] += s.v[k];
+        if (Math.abs(s.t[k] - s.x[k]) > 0.01 || Math.abs(s.v[k]) > 0.01) busy = true;
+      });
+      c.style.setProperty('--rx', s.x.rx.toFixed(3) + 'deg'); c.style.setProperty('--ry', s.x.ry.toFixed(3) + 'deg');
+      c.style.setProperty('--gx', s.x.gx.toFixed(2) + 'px'); c.style.setProperty('--gy', s.x.gy.toFixed(2) + 'px');
+      c.style.setProperty('--ex', s.x.ex.toFixed(2) + 'px'); c.style.setProperty('--ey', s.x.ey.toFixed(2) + 'px');
+    });
+    running = busy; if (busy) requestAnimationFrame(tick);
+  }
+  const kick = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+  cards.forEach(c => {
+    const s = st.get(c);
+    c.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse') return;
+      c.classList.add('hot'); c.classList.remove('wave'); void c.offsetWidth; c.classList.add('wave');
+    });
+    c.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || reduce) return;
+      const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      s.t.rx = -py * 6; s.t.ry = px * 8; s.t.gx = px * 90; s.t.gy = py * 40; s.t.ex = px * 26; s.t.ey = py * 18;
+      const top = c.querySelector('.g-top').getBoundingClientRect();
+      c.style.setProperty('--mx', ((e.clientX - top.left) / top.width * 100) + '%'); c.style.setProperty('--my', ((e.clientY - top.top) / top.height * 100) + '%');
+      kick();
+    });
+    c.addEventListener('pointerleave', () => { c.classList.remove('hot', 'pressed'); KEYS.forEach(k => s.t[k] = 0); kick(); });
+    c.addEventListener('pointerdown', () => c.classList.add('pressed'));
+    c.addEventListener('pointerup', () => c.classList.remove('pressed'));
+    c.querySelector('.g-title').addEventListener('animationend', () => {}, { passive: true });
+  });
+  // the eyes blink now and then, each card on its own clock
+  if (!reduce) cards.forEach(c => { const blink = () => { c.classList.add('blink'); setTimeout(() => c.classList.remove('blink'), 130); if (Math.random() < 0.3) setTimeout(() => { c.classList.add('blink'); setTimeout(() => c.classList.remove('blink'), 120); }, 260); setTimeout(blink, 2200 + Math.random() * 3800); }; setTimeout(blink, 800 + Math.random() * 3000); });
+  // cards rise in, and the glow blooms, as they come into view
+  const seen = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); seen.unobserve(en.target); } }), { threshold: 0.15 });
+  cards.forEach(c => seen.observe(c));
+})();
 
 // table of contents follows the scroll
 const links = [...document.querySelectorAll('#toc a')];
